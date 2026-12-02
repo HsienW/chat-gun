@@ -14,6 +14,14 @@ import {
 } from '@/lib/agent-runtime-events';
 import type { RuntimeEventEnvelope } from '@/lib/runtime-event-envelope';
 
+import { renderLocalizedText } from '@/i18n/localized-text';
+
+function renderedEvent(event: Parameters<typeof runtimeEventToProcessedEvent>[0]) {
+  const processed = runtimeEventToProcessedEvent(event);
+  const title = typeof processed.title === 'string' ? processed.title : renderLocalizedText(processed.title, 'zh-TW');
+  return { ...processed, title };
+}
+
 describe('image recognition activity', () => {
   const model = 'qwen3.5-flash';
   it.each([
@@ -26,13 +34,17 @@ describe('image recognition activity', () => {
       } },
     });
     expect(events).toHaveLength(1);
-    expect(runtimeEventToProcessedEvent(events[0])).toMatchObject({ title });
+    expect(runtimeEventToProcessedEvent(events[0]).title).toEqual({
+      key: status === 'succeeded' ? 'runtimeEvents:imageRecognitionSucceeded' : 'runtimeEvents:imageRecognitionFailed',
+      params: { model },
+    });
+    expect(renderedEvent(events[0])).toMatchObject({ title });
     expect(JSON.stringify(events)).not.toContain('private provider diagnostic');
   });
   it('keeps existing tool titles', () => {
-    expect(runtimeEventToProcessedEvent({ type: 'agent.tool.success', toolName: 'search', costMs: 0, ts: 1 }).title)
+    expect(renderedEvent({ type: 'agent.tool.success', toolName: 'search', costMs: 0, ts: 1 }).title)
       .toBe('工具完成：search');
-    expect(runtimeEventToProcessedEvent({ type: 'agent.tool.error', toolName: 'search', error: 'failure', ts: 1 }).title)
+    expect(renderedEvent({ type: 'agent.tool.error', toolName: 'search', error: 'failure', ts: 1 }).title)
       .toBe('工具錯誤：search');
   });
   it('preserves other events beside malformed image results', () => {
@@ -146,7 +158,9 @@ describe('agent runtime event extraction', () => {
       plan_research: { plan: { answerMode: 'fast' } },
     });
 
-    expect(events).toEqual([
+    const rendered = events.map(event => event.type === 'agent.plan.start' && typeof event.title !== 'string'
+      ? { ...event, title: renderLocalizedText(event.title, 'zh-TW') } : event);
+    expect(rendered).toEqual([
       {
         type: 'agent.plan.start',
         title: '研究規劃: fast',
@@ -217,7 +231,7 @@ describe('agent runtime event extraction', () => {
       ts: 500,
     });
 
-    expect(runtimeEventToProcessedEvent(event)).toEqual({
+    expect(renderedEvent(event)).toEqual({
       title: '未知流程事件：agent.future.event',
       data: {
         originalType: 'agent.future.event',
@@ -306,7 +320,7 @@ describe('versioned runtime event presentation', () => {
       payload: { status, reasonCode: 'TERMINAL_REASON' },
     });
 
-    expect(runtimeEventToProcessedEvent(event).title).toContain(label);
+    expect(renderedEvent(event).title).toContain(label);
   });
 
   it('maps invalid known payloads to a safe generic event', () => {

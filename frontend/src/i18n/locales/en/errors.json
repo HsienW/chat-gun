@@ -1,0 +1,62 @@
+{
+  "errorEnvelope": {
+    "source": "Source",
+    "stage": "Stage",
+    "provider": "Provider",
+    "code": "Code",
+    "message": "Message",
+    "raw": "Raw message",
+    "details": "Details",
+    "cause": "Cause",
+    "formatted": "{{lines}}"
+  },
+  "stream": {
+    "genericFallback": "Source: {{source}}\nStage: {{stage}}\nCode: {{code}}\nMessage: {{message}}"
+  },
+  "answerStream": {
+    "interrupted": "The response was interrupted. The text received so far is shown above.",
+    "timeout": "The response timed out. The text received so far is shown above.",
+    "refused": "This response cannot be displayed due to the content policy.",
+    "regenerate": "Regenerate"
+  },
+  "rateLimit": {
+    "title": "Too many requests",
+    "message_other": "Please try again in {{count}} seconds.",
+    "message_one": "Please try again in {{count}} second.",
+    "notice_other": "Too many requests. Please try again in {{count}} seconds.",
+    "notice_one": "Too many requests. Please try again in {{count}} second."
+  },
+  "imageUpload": {
+    "dialogTitle": "Image processing failed",
+    "close": "Close",
+    "invalidImage": "Invalid image format or content.",
+    "uploadingStatus": {
+      "queued": "Queued",
+      "processing": "Processing",
+      "completed": "Completed",
+      "failed": "Failed",
+      "unknown": "Unknown"
+    },
+    "uploadButtonTitle_other": "Upload up to {{count}} images",
+    "removeImageLabel": "Remove {{fileName}}",
+    "tooManyImages_other": "You can upload up to {{count}} images.",
+    "remainingSlots_other": "You can add {{count}} more images.",
+    "unsupportedExtension": "Unsupported image extension: {{extension}}.",
+    "noExtension": "no extension",
+    "unsupportedMimeType": "Unsupported image MIME type: {{mimeType}}.",
+    "unknownMimeType": "unknown",
+    "emptyFile": "The image file is empty.",
+    "imageTooLarge": "The image is too large: {{actual}}. The limit is {{max}}.",
+    "processedImageTooLarge": "The processed image is too large: {{actual}}. The limit is {{max}}.",
+    "dimensionsTooLarge": "Image dimensions are too large: {{width}}x{{height}}.",
+    "readFailed": "Could not read the processed image.",
+    "encodeFailed": "Could not encode the image.",
+    "contextUnavailable": "The browser could not initialize image processing.",
+    "uploadButtonTitle_one": "Upload up to {{count}} image",
+    "tooManyImages_one": "You can upload up to {{count}} image.",
+    "remainingSlots_one": "You can add {{count}} more image.",
+    "unsupportedEmptyExtension": "Unsupported image extension: no extension.",
+    "unsupportedEmptyMime": "Unsupported image MIME type: unknown."
+  },
+  "rawMessage": "{{message}}"
+}

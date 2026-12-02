@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+import { translateEnumLabel } from '@/i18n/localized-text';
 // Frontend WeatherToolResult types — Task 6.1
 // Replicates the backend types for frontend consumption with runtime parser.
 
@@ -269,7 +271,7 @@ export function getWeatherDisplayStatus(result?: WeatherToolResult): WeatherDisp
  */
 export function getWeatherSummary(result?: WeatherToolResult): string {
   if (!result) {
-    return 'Waiting for weather data...';
+    return i18n.t('weather:waiting');
   }
   if ('summary' in result && typeof result.summary === 'string') {
     return result.summary;
@@ -278,24 +280,26 @@ export function getWeatherSummary(result?: WeatherToolResult): string {
   try {
     return JSON.stringify(result, null, 2);
   } catch {
-    return 'Weather result (could not parse)';
+    return i18n.t('weather:invalidResult');
   }
 }
 
 /**
  * Get error code from a WeatherToolResult for display
  */
+const WEATHER_ERROR_LABELS = {
+  weather_invalid_input: 'weather:errors.weather_invalid_input',
+  weather_geocoding_provider_error: 'weather:errors.weather_geocoding_provider_error',
+  weather_forecast_provider_error: 'weather:errors.weather_forecast_provider_error',
+  weather_timeout: 'weather:errors.weather_timeout',
+  weather_cancelled: 'weather:errors.weather_cancelled',
+  weather_unknown_error: 'weather:errors.weather_unknown_error',
+  unknown: 'weather:errors.unknown',
+} as const;
+
 export function getWeatherErrorLabel(result?: WeatherToolResult): string | undefined {
   if (!result || result.status !== 'error') {
     return undefined;
   }
-  const errorLabels: Record<string, string> = {
-    weather_invalid_input: 'Invalid Location',
-    weather_geocoding_provider_error: 'Location Service Error',
-    weather_forecast_provider_error: 'Weather Service Error',
-    weather_timeout: 'Timeout',
-    weather_cancelled: 'Cancelled',
-    weather_unknown_error: 'Unknown Error',
-  };
-  return errorLabels[result.code] ?? 'Error';
+  return translateEnumLabel(WEATHER_ERROR_LABELS, result.code);
 }

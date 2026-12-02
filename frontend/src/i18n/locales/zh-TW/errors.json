@@ -1,0 +1,57 @@
+{
+  "errorEnvelope": {
+    "source": "來源",
+    "stage": "階段",
+    "provider": "服務",
+    "code": "代碼",
+    "message": "訊息",
+    "raw": "原始訊息",
+    "details": "詳細資料",
+    "cause": "原因",
+    "formatted": "{{lines}}"
+  },
+  "stream": {
+    "genericFallback": "來源: {{source}}\n階段: {{stage}}\n代碼: {{code}}\n訊息: {{message}}"
+  },
+  "answerStream": {
+    "interrupted": "回答已中斷，以上是中斷前收到的內容。",
+    "timeout": "回答逾時，以上是逾時前收到的內容。",
+    "refused": "這個回答因內容政策無法顯示。",
+    "regenerate": "重新生成"
+  },
+  "rateLimit": {
+    "title": "請求過於頻繁",
+    "message_other": "請稍後再試。（{{count}} 秒後可重試）",
+    "notice_other": "請求過於頻繁，請稍後再試。（{{count}} 秒後可重試）"
+  },
+  "imageUpload": {
+    "dialogTitle": "圖片處理失敗",
+    "close": "關閉",
+    "invalidImage": "圖片格式或內容無效。",
+    "uploadingStatus": {
+      "queued": "等待處理",
+      "processing": "處理中",
+      "completed": "已完成",
+      "failed": "處理失敗",
+      "unknown": "未知"
+    },
+    "uploadButtonTitle_other": "最多可上傳 {{count}} 張圖片",
+    "removeImageLabel": "移除 {{fileName}}",
+    "tooManyImages_other": "最多只能上傳 {{count}} 張圖片。",
+    "remainingSlots_other": "目前只能再新增 {{count}} 張圖片。",
+    "unsupportedExtension": "不支援的圖片副檔名：{{extension}}。",
+    "noExtension": "無副檔名",
+    "unsupportedMimeType": "不支援的圖片 MIME 類型：{{mimeType}}。",
+    "unknownMimeType": "未知",
+    "emptyFile": "圖片檔案是空的。",
+    "imageTooLarge": "圖片檔案過大：{{actual}}，上限為 {{max}}。",
+    "processedImageTooLarge": "處理後的圖片過大：{{actual}}，上限為 {{max}}。",
+    "dimensionsTooLarge": "圖片尺寸過大：{{width}}x{{height}}。",
+    "readFailed": "讀取處理後的圖片失敗。",
+    "encodeFailed": "圖片編碼失敗。",
+    "contextUnavailable": "瀏覽器無法建立圖片處理環境。",
+    "unsupportedEmptyExtension": "不支援的圖片副檔名：無副檔名。",
+    "unsupportedEmptyMime": "不支援的圖片 MIME 類型：未知。"
+  },
+  "rawMessage": "{{message}}"
+}

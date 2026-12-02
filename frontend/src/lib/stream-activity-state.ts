@@ -1,3 +1,4 @@
+import type { LocalizedText } from '@/i18n/localized-text';
 import type { ProcessedEvent } from '@/components/ActivityTimeline';
 
 export type StreamLifecycle = 'idle' | 'running' | 'finished' | 'error' | 'cancelled';
@@ -17,7 +18,7 @@ export type StreamActivityState = {
   pendingArchive: PendingArchive | null;
   activeGeneration?: number;
   errorKind?: StreamErrorKind;
-  errorMessage?: string;
+  errorMessage?: string | LocalizedText;
 };
 
 export type StreamActivityAction =
@@ -31,7 +32,7 @@ export type StreamActivityAction =
   | {
       type: 'streamFailed';
       errorKind: StreamErrorKind;
-      message: string;
+      message: string | LocalizedText;
       messagesLengthAtTerminal: number;
       archiveMessageId?: string;
     }

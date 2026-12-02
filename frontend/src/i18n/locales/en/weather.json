@@ -1,0 +1,49 @@
+{
+  "status": {
+    "running": "Running",
+    "success": "Completed",
+    "needs_clarification": "Location clarification needed",
+    "not_found": "Location not found",
+    "error": "Error",
+    "timeout": "Timed out",
+    "cancelled": "Cancelled",
+    "unknown": "Completed"
+  },
+  "fields": {
+    "temperature": "Temperature",
+    "feelsLike": "Feels like",
+    "humidity": "Humidity",
+    "condition": "Condition",
+    "wind": "Wind",
+    "gusts": "Gusts",
+    "precipitation": "Precipitation",
+    "rain": "Rain",
+    "cloudCover": "Cloud cover",
+    "pressure": "Pressure"
+  },
+  "errors": {
+    "weather_invalid_input": "Invalid Location",
+    "weather_geocoding_provider_error": "Location Service Error",
+    "weather_forecast_provider_error": "Weather Service Error",
+    "weather_timeout": "Timeout",
+    "weather_cancelled": "Cancelled",
+    "weather_unknown_error": "Unknown Error",
+    "unknown": "Error"
+  },
+  "clarification": {
+    "moreSpecific": "Please enter a more specific location.",
+    "placeholder": "Enter a more specific location",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "matches": "Possible matches:",
+    "specifyRegion": "Please specify a country or region and ask again.",
+    "required": "Location clarification is required."
+  },
+  "forecast": {
+    "unknown": "Unknown"
+  },
+  "loading": "Getting weather...",
+  "source": "Source: Open-Meteo",
+  "waiting": "Waiting for weather data...",
+  "invalidResult": "Weather result (could not parse)"
+}

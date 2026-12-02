@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+import { translateEnumLabel } from '@/i18n/localized-text';
 import type {
   DedupReason,
   OperationStateValue,
@@ -12,74 +14,70 @@ export interface OperationStateDisplay {
   tone: 'pending' | 'progress' | 'success' | 'neutral' | 'warning' | 'danger';
 }
 
-/** Display mapping only: the state always comes from the backend card (design §8.2). */
-const OPERATION_STATE_DISPLAY: Record<OrderOperationState, OperationStateDisplay> = {
-  requested: { label: '已提出申請', description: '申請已建立，尚未進入審批。', tone: 'pending' },
-  awaiting_approval: {
-    label: '等待審批',
-    description: '請選擇核准、拒絕或取消申請。',
-    tone: 'pending',
-  },
-  approved: { label: '已核准', description: '審批已核准，等待訂單系統執行。', tone: 'progress' },
-  executing: { label: '執行中', description: '訂單系統處理中。', tone: 'progress' },
-  confirmed: { label: '已確認', description: '訂單系統已完成此操作。', tone: 'success' },
-  deduplicated: {
-    label: '重複申請',
-    description: '與既有申請相同，未重複執行。',
-    tone: 'neutral',
-  },
-  failed: { label: '未完成', description: '操作沒有完成，訂單未被變更。', tone: 'danger' },
-  approval_denied: { label: '審批已拒絕', description: '審批被拒絕，不會執行。', tone: 'neutral' },
-  approval_expired: { label: '審批逾期', description: '超過審批期限，不會執行。', tone: 'neutral' },
-  cancelled_before_effect: {
-    label: '已在生效前取消',
-    description: '申請已在生效前取消，不會執行。',
-    tone: 'neutral',
-  },
-  outcome_unknown: {
-    label: '結果待確認',
-    description: '結果待確認，已建立核對工作，請勿重複申請。',
-    tone: 'warning',
-  },
-};
 
-const UNKNOWN_STATE_DISPLAY: OperationStateDisplay = {
-  label: '狀態未知',
-  description: '無法辨識目前的狀態，請稍後再查詢。',
-  tone: 'neutral',
-};
+const OPERATION_STATE_TONES = {
+  "requested": "pending",
+  "awaiting_approval": "pending",
+  "approved": "progress",
+  "executing": "progress",
+  "confirmed": "success",
+  "deduplicated": "neutral",
+  "failed": "danger",
+  "approval_denied": "neutral",
+  "approval_expired": "neutral",
+  "cancelled_before_effect": "neutral",
+  "outcome_unknown": "warning",
+  "unknown": "neutral"
+} as const satisfies Record<OrderOperationState | 'unknown', OperationStateDisplay['tone']>;
 
 export function getOperationStateDisplay(state: OperationStateValue): OperationStateDisplay {
-  return state.known ? OPERATION_STATE_DISPLAY[state.value] : UNKNOWN_STATE_DISPLAY;
+  const value = state.known ? state.value : 'unknown';
+  return {
+    label: i18n.t(`commerce:state.${value}.label`),
+    description: i18n.t(`commerce:state.${value}.description`),
+    tone: OPERATION_STATE_TONES[value],
+  };
 }
 
-export const OPERATION_KIND_LABELS: Record<OrderOperationKind, string> = {
-  refund_request: '退款申請',
-  cancel: '取消訂單',
-};
+const KIND_KEYS = {
+  refund_request: 'commerce:kind.refund_request',
+  cancel: 'commerce:kind.cancel',
+  unknown: 'commerce:kind.unknown',
+} as const;
+const DEDUP_KEYS = {
+  committed_result_reused: 'commerce:dedup.committed_result_reused',
+  in_flight_duplicate: 'commerce:dedup.in_flight_duplicate',
+  original_outcome_unknown: 'commerce:dedup.original_outcome_unknown',
+  unknown: 'commerce:dedup.unknown',
+} as const;
 
-export const DEDUP_REASON_LABELS: Record<DedupReason, string> = {
-  committed_result_reused: '原申請已完成',
-  in_flight_duplicate: '原申請仍在處理',
-  original_outcome_unknown: '原申請結果待確認',
-};
+export const OPERATION_KIND_LABELS = {
+  get refund_request() { return translateEnumLabel(KIND_KEYS, 'refund_request'); },
+  get cancel() { return translateEnumLabel(KIND_KEYS, 'cancel'); },
+} as const satisfies Record<OrderOperationKind, string>;
+
+export const DEDUP_REASON_LABELS = {
+  get committed_result_reused() { return translateEnumLabel(DEDUP_KEYS, 'committed_result_reused'); },
+  get in_flight_duplicate() { return translateEnumLabel(DEDUP_KEYS, 'in_flight_duplicate'); },
+  get original_outcome_unknown() { return translateEnumLabel(DEDUP_KEYS, 'original_outcome_unknown'); },
+} as const satisfies Record<DedupReason, string>;
 
 export const COMMERCE_LABELS = {
-  mockNotice: '模擬訂單操作（mock）',
-  order: '訂單',
-  deadline: '審批期限',
-  deadlinePassed: '已超過審批期限，系統確認中',
-  approve: '核准',
-  deny: '拒絕',
-  cancelRequest: '取消申請',
-  originalOperation: '原操作',
-  originalOperationUnavailable: '原操作狀態無法取得',
-  reconciliationTask: '核對工作',
-  reasonCode: '原因代碼',
-  externalOperation: '訂單系統編號',
-  unsupportedCards: (count: number) => `有 ${count} 張卡片無法顯示。`,
-  errorCode: '錯誤代碼',
-};
+  get mockNotice() { return i18n.t('commerce:actions.mockNotice'); },
+  get order() { return i18n.t('commerce:actions.order'); },
+  get deadline() { return i18n.t('commerce:actions.deadline'); },
+  get deadlinePassed() { return i18n.t('commerce:actions.deadlinePassed'); },
+  get approve() { return i18n.t('commerce:actions.approve'); },
+  get deny() { return i18n.t('commerce:actions.deny'); },
+  get cancelRequest() { return i18n.t('commerce:actions.cancelRequest'); },
+  get originalOperation() { return i18n.t('commerce:actions.originalOperation'); },
+  get originalOperationUnavailable() { return i18n.t('commerce:actions.originalOperationUnavailable'); },
+  get reconciliationTask() { return i18n.t('commerce:actions.reconciliationTask'); },
+  get reasonCode() { return i18n.t('commerce:actions.reasonCode'); },
+  get externalOperation() { return i18n.t('commerce:actions.externalOperation'); },
+  get errorCode() { return i18n.t('commerce:actions.errorCode'); },
+  unsupportedCards: (count: number) => i18n.t('commerce:actions.unsupportedCards', { count }),
+} as const;
 
 export type ConfirmationSubmitError = { kind: StreamErrorKind; code?: string };
 
@@ -87,12 +85,13 @@ export type ConfirmationSubmission =
   | { approvalId: string; status: 'submitting' }
   | { approvalId: string; status: 'failed'; error: ConfirmationSubmitError };
 
-const SUBMIT_ERROR_MESSAGES: Record<StreamErrorKind, string> = {
-  timeout: '送出逾時，決定尚未生效，請重新選擇。',
-  abort: '送出已中斷，決定尚未生效，請重新選擇。',
-  generic: '送出失敗，決定尚未生效，請重新選擇。',
-};
+const SUBMIT_ERROR_MESSAGES = {
+  timeout: 'commerce:submit.timeout',
+  abort: 'commerce:submit.abort',
+  generic: 'commerce:submit.generic',
+  unknown: 'commerce:submit.unknown',
+} as const;
 
 export function getSubmitErrorMessage(error: ConfirmationSubmitError): string {
-  return SUBMIT_ERROR_MESSAGES[error.kind];
+  return translateEnumLabel(SUBMIT_ERROR_MESSAGES, error.kind);
 }

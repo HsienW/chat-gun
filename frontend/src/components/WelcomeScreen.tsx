@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { InputForm, type ComposerText, type DeepResearchToggle, type SubmitHandler } from './InputForm';
 import { LOGO_SRC, type EntryDefinition } from '@/lib/entries';
 
@@ -29,7 +30,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
     <div className="flex flex-col items-center gap-6">
       <img
         src={LOGO_SRC}
-        alt="Chat Logo"
+        alt={i18n.t('entries:home.logoAlt')}
         className="h-28 w-28 rounded-2xl border border-[#E7D9C1]/20 object-cover shadow-xl shadow-[#7A1E1E]/20"
       />
       <div>

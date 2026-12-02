@@ -1,18 +1,24 @@
+import admissionCatalog from '@/i18n/locales/zh-TW/admission.json';
 import { parseErrorEnvelope } from '@/types/errors';
 
-export const ADMISSION_MESSAGES = {
-  usage_budget_exhausted: '今日使用額度已用完，請於重置後再試。',
-  usage_budget_unavailable: '目前無法確認使用額度，請稍後再試。',
-  run_quota_exhausted: '今日研究次數已用完，請於重置後再試。',
-  run_concurrency_limited: '目前有較多工作正在進行，請稍後手動重試。',
-  feature_disabled: '目前未開放這項功能。',
+// The existing zh-TW regression fixtures also use this canonical catalog.
+const { unknown: unknownAdmission, ...knownAdmissionMessages } = admissionCatalog.codes;
+export const ADMISSION_MESSAGES = knownAdmissionMessages;
+void unknownAdmission;
+export const ADMISSION_CODE_LABELS = {
+  usage_budget_exhausted: 'admission:codes.usage_budget_exhausted',
+  usage_budget_unavailable: 'admission:codes.usage_budget_unavailable',
+  run_quota_exhausted: 'admission:codes.run_quota_exhausted',
+  run_concurrency_limited: 'admission:codes.run_concurrency_limited',
+  feature_disabled: 'admission:codes.feature_disabled',
+  unknown: 'admission:codes.unknown',
 } as const;
 export type AdmissionFailure = { code: string; budgetScope?: string; retryAt?: number };
 
 export function parseAdmissionFailure(value: unknown, now = Date.now()): AdmissionFailure | undefined {
   const candidate = value instanceof Error ? ('text' in value ? value.text : value.message) : value;
   const envelope = parseErrorEnvelope(candidate);
-  if (!envelope || (envelope.error.stage !== 'run_admission' && !Object.prototype.hasOwnProperty.call(ADMISSION_MESSAGES, envelope.error.code))) return undefined;
+  if (!envelope || (envelope.error.stage !== 'run_admission' && !(envelope.error.code !== 'unknown' && Object.prototype.hasOwnProperty.call(ADMISSION_CODE_LABELS, envelope.error.code)))) return undefined;
   const { code, details } = envelope.error;
   const retryAfter = details?.retryAfter;
   return { code, ...(typeof details?.budgetScope === 'string' ? { budgetScope: details.budgetScope } : {}),

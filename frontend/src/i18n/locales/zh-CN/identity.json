@@ -1,0 +1,36 @@
+{
+  "account": {
+    "pending_verification": "待验证",
+    "active": "使用中",
+    "recovery_restricted": "复原受限",
+    "suspended": "已停权",
+    "deletion_pending": "等待删除",
+    "deleted": "已删除",
+    "unknown": "未知"
+  },
+  "session": {
+    "active": "使用中",
+    "expired": "已过期",
+    "revoked": "已撤销",
+    "compromised": "可能遭入侵",
+    "unknown": "未知"
+  },
+  "panelTitle": "身份与帐号状态",
+  "accountLabel": "帐号状态：",
+  "sessionLabel": "会话状态：",
+  "link": {
+    "pending": "迁移中…",
+    "action": "连结匿名资料",
+    "anonymousId": "匿名 ID",
+    "sessionId": "匿名会话 ID",
+    "deviceId": "匿名设备 ID",
+    "credential": "匿名凭据",
+    "confirm": "确认连结",
+    "success": "匿名资料已连结",
+    "failure": "匿名资料连结失败，请稍后再试。"
+  },
+  "recovery": {
+    "reauthenticate": "请重新登入以继续。",
+    "restricted": "目前帐号无法执行受保护操作。"
+  }
+}

@@ -1,4 +1,14 @@
-import { FRONTEND_ERROR_MESSAGES } from './error-messages';
+import { renderLocalizedText, type LocalizedText } from '@/i18n/localized-text';
+
+class ImageUploadError extends Error {
+  constructor(readonly description: LocalizedText) { super(renderLocalizedText(description)); }
+}
+
+export function describeUploadError(error: unknown): LocalizedText {
+  return error instanceof ImageUploadError ? error.description : {
+    key: 'errors:rawMessage', params: { message: error instanceof Error ? error.message : String(error) },
+  };
+}
 
 export type ImageUploadStatus = 'queued' | 'processing' | 'completed' | 'failed';
 
@@ -18,7 +28,7 @@ export type ImageUploadItem = {
   id: string;
   file: File;
   status: ImageUploadStatus;
-  error?: string;
+  error?: LocalizedText;
   attachment?: ProcessedImageAttachment;
 };
 
@@ -79,30 +89,23 @@ export function getFileExtension(fileName: string): string {
   return dotIndex >= 0 ? fileName.slice(dotIndex).toLowerCase() : '';
 }
 
-function formatBytes(bytes: number): string {
-  return `${(bytes / 1024 / 1024).toFixed(1)}MB`;
-}
-
-export function validateImageFile(file: File, config = getImageUploadConfig()): string | undefined {
+export function validateImageFile(file: File, config = getImageUploadConfig()): LocalizedText | undefined {
   const extension = getFileExtension(file.name);
 
   if (!config.allowedExtensions.has(extension)) {
-    return FRONTEND_ERROR_MESSAGES.imageUpload.unsupportedExtension(extension);
+    return extension ? { key: 'errors:imageUpload.unsupportedExtension', params: { extension } } : { key: 'errors:imageUpload.unsupportedEmptyExtension' };
   }
 
   if (!config.allowedMimeTypes.has(file.type.toLowerCase())) {
-    return FRONTEND_ERROR_MESSAGES.imageUpload.unsupportedMimeType(file.type);
+    return file.type ? { key: 'errors:imageUpload.unsupportedMimeType', params: { mimeType: file.type } } : { key: 'errors:imageUpload.unsupportedEmptyMime' };
   }
 
   if (file.size <= 0) {
-    return FRONTEND_ERROR_MESSAGES.imageUpload.emptyFile;
+    return { key: 'errors:imageUpload.emptyFile' };
   }
 
   if (file.size > config.maxBytes) {
-    return FRONTEND_ERROR_MESSAGES.imageUpload.imageTooLarge(
-      formatBytes(file.size),
-      formatBytes(config.maxBytes)
-    );
+    return { key: 'errors:imageUpload.imageTooLarge', params: { actual: file.size, max: config.maxBytes } };
   }
 
   return undefined;
@@ -113,7 +116,7 @@ function blobToDataUrl(blob: Blob): Promise<string> {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
     reader.onerror = () =>
-      reject(reader.error ?? new Error(FRONTEND_ERROR_MESSAGES.imageUpload.readFailed));
+      reject(reader.error ?? new ImageUploadError({ key: 'errors:imageUpload.readFailed' }));
     reader.readAsDataURL(blob);
   });
 }
@@ -125,7 +128,7 @@ function canvasToBlob(canvas: HTMLCanvasElement, mimeType: string): Promise<Blob
         if (blob) {
           resolve(blob);
         } else {
-          reject(new Error(FRONTEND_ERROR_MESSAGES.imageUpload.encodeFailed));
+          reject(new ImageUploadError({ key: 'errors:imageUpload.encodeFailed' }));
         }
       },
       mimeType,
@@ -148,7 +151,7 @@ export async function preprocessImageFile(
 ): Promise<ProcessedImageAttachment> {
   const validationError = validateImageFile(file, config);
   if (validationError) {
-    throw new Error(validationError);
+    throw new ImageUploadError(validationError);
   }
 
   const bitmap = await loadBitmapWithOrientation(file);
@@ -156,9 +159,7 @@ export async function preprocessImageFile(
   try {
     const pixels = bitmap.width * bitmap.height;
     if (pixels > config.maxPixels) {
-      throw new Error(
-        FRONTEND_ERROR_MESSAGES.imageUpload.dimensionsTooLarge(bitmap.width, bitmap.height)
-      );
+      throw new ImageUploadError({ key: 'errors:imageUpload.dimensionsTooLarge', params: { width: bitmap.width, height: bitmap.height } });
     }
 
     const canvas = document.createElement('canvas');
@@ -169,19 +170,14 @@ export async function preprocessImageFile(
     });
 
     if (!context) {
-      throw new Error(FRONTEND_ERROR_MESSAGES.imageUpload.contextUnavailable);
+      throw new ImageUploadError({ key: 'errors:imageUpload.contextUnavailable' });
     }
 
     context.drawImage(bitmap, 0, 0);
     const processedBlob = await canvasToBlob(canvas, file.type);
 
     if (processedBlob.size > config.maxBytes) {
-      throw new Error(
-        FRONTEND_ERROR_MESSAGES.imageUpload.processedImageTooLarge(
-          formatBytes(processedBlob.size),
-          formatBytes(config.maxBytes)
-        )
-      );
+      throw new ImageUploadError({ key: 'errors:imageUpload.processedImageTooLarge', params: { actual: processedBlob.size, max: config.maxBytes } });
     }
 
     const dataUrl = await blobToDataUrl(processedBlob);
@@ -231,7 +227,7 @@ export async function processImageUploadQueue(
       } catch (error) {
         updateItem(item.id, {
           status: 'failed',
-          error: error instanceof Error ? error.message : String(error),
+          error: describeUploadError(error),
         });
       }
     }

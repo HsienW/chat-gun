@@ -1,0 +1,85 @@
+{
+  "state": {
+    "requested": {
+      "label": "已提出申请",
+      "description": "申请已建立，尚未进入审批。"
+    },
+    "awaiting_approval": {
+      "label": "等待审批",
+      "description": "请选择核准、拒绝或取消申请。"
+    },
+    "approved": {
+      "label": "已核准",
+      "description": "审批已核准，等待订单系统执行。"
+    },
+    "executing": {
+      "label": "执行中",
+      "description": "订单系统处理中。"
+    },
+    "confirmed": {
+      "label": "已确认",
+      "description": "订单系统已完成此操作。"
+    },
+    "deduplicated": {
+      "label": "重复申请",
+      "description": "与既有申请相同，未重复执行。"
+    },
+    "failed": {
+      "label": "未完成",
+      "description": "操作没有完成，订单未被变更。"
+    },
+    "approval_denied": {
+      "label": "审批已拒绝",
+      "description": "审批被拒绝，不会执行。"
+    },
+    "approval_expired": {
+      "label": "审批逾期",
+      "description": "超过审批期限，不会执行。"
+    },
+    "cancelled_before_effect": {
+      "label": "已在生效前取消",
+      "description": "申请已在生效前取消，不会执行。"
+    },
+    "outcome_unknown": {
+      "label": "结果待确认",
+      "description": "结果待确认，已建立核对工作，请勿重复申请。"
+    },
+    "unknown": {
+      "label": "状态未知",
+      "description": "无法辨识目前的状态，请稍后再查询。"
+    }
+  },
+  "kind": {
+    "refund_request": "退款申请",
+    "cancel": "取消订单",
+    "unknown": "未知操作"
+  },
+  "dedup": {
+    "committed_result_reused": "原申请已完成",
+    "in_flight_duplicate": "原申请仍在处理",
+    "original_outcome_unknown": "原申请结果待确认",
+    "unknown": "未知原因"
+  },
+  "actions": {
+    "mockNotice": "模拟订单操作（mock）",
+    "order": "订单",
+    "deadline": "审批期限",
+    "deadlinePassed": "已超过审批期限，系统确认中",
+    "approve": "核准",
+    "deny": "拒绝",
+    "cancelRequest": "取消申请",
+    "originalOperation": "原操作",
+    "originalOperationUnavailable": "原操作状态无法取得",
+    "reconciliationTask": "核对工作",
+    "reasonCode": "原因代码",
+    "externalOperation": "订单系统编号",
+    "errorCode": "错误代码",
+    "unsupportedCards_other": "有 {{count}} 张卡片无法显示。"
+  },
+  "submit": {
+    "timeout": "送出逾时，决定尚未生效，请重新选择。",
+    "abort": "送出已中断，决定尚未生效，请重新选择。",
+    "generic": "送出失败，决定尚未生效，请重新选择。",
+    "unknown": "送出失败，决定尚未生效，请重新选择。"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "timelineTitle": "Research activity",
+  "loadingStart": "Starting research...",
+  "loading": "Research in progress...",
+  "emptyTitle": "No activity yet",
+  "emptyDescription": "The timeline updates when the agent reports an event.",
+  "plan": "Research plan",
+  "planMode": "Research plan: {{mode}}",
+  "planCreated": "Task plan created.",
+  "toolStarted": "Tool started: {{toolName}}",
+  "toolSuccess": "Tool completed: {{toolName}}",
+  "toolError": "Tool error: {{toolName}}",
+  "imageRecognitionSucceeded": "Image recognition completed (model: {{model}})",
+  "imageRecognitionFailed": "Image recognition failed (model: {{model}})",
+  "imageRecognitionFailureMessage": "Image recognition failed. The response will omit image content.",
+  "contextBuilt": "Context built",
+  "finalAnswer": "Final answer",
+  "card": "Card: {{cardType}}",
+  "unknown": "Unknown activity event: {{eventType}}",
+  "status": "Run status: $t(runtimeEvents:runStatus.{{status}})",
+  "terminal": "Run ended: $t(runtimeEvents:runStatus.{{status}})",
+  "contextSources": {
+    "message": "Recent message {{index}} ({{role}})",
+    "asset": "Attachment {{index}}",
+    "tool": "Tool data {{index}}",
+    "fallback": "Context source"
+  },
+  "runStatus": {
+    "running": "Running",
+    "needs_user": "Waiting for user",
+    "manual_intervention_required": "Manual intervention required",
+    "completed": "Completed",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "timed_out": "Timed out",
+    "crashed": "Crashed",
+    "budget_exhausted": "Budget exhausted",
+    "superseded": "Superseded",
+    "unknown": "Unknown"
+  }
+}

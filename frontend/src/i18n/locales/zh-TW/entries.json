@@ -1,0 +1,25 @@
+{
+  "chat": {
+    "subtitle": "Generative AI Agent",
+    "summary": "日常問答、寫作與翻譯直接開聊；需要查資料時開啟深度研究，搜尋網路並整理出處，也能上傳圖片分析。",
+    "highlights": {
+      "everyday": "日常問答、寫作、翻譯與摘要",
+      "research": "深度研究：搜尋網路並整理出處",
+      "images": "深度研究可上傳圖片一起分析"
+    }
+  },
+  "shop": {
+    "subtitle": "Shop AI Assistant",
+    "summary": "查詢商品並依需求推薦，解答退換貨與配送政策並附上出處；取消訂單或申請退款前會先請你核准（示範用訂單）。",
+    "highlights": {
+      "products": "商品查詢與個人化推薦",
+      "policies": "退換貨政策問答，附引用出處",
+      "approval": "退款、取消訂單需你核准（模擬）"
+    }
+  },
+  "home": {
+    "greeting": "Where would you like to begin?",
+    "hint": "Try Chatting with It to Get an Answer",
+    "logoAlt": "Chat Logo"
+  }
+}

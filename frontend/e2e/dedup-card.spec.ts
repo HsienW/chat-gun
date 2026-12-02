@@ -2,7 +2,7 @@ import {
   COMMERCE_LABELS,
   DEDUP_REASON_LABELS,
   getOperationStateDisplay,
-} from '../src/lib/commerce-labels';
+} from './support/labels';
 import {
   DEDUP_REASONS,
   ORDER_OPERATION_STATES,

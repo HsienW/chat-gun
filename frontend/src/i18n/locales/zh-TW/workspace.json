@@ -1,0 +1,37 @@
+{
+  "mode": {
+    "trigger": "切換模式",
+    "lockedHint": "回覆進行中或審批送出中無法切換模式，請先取消",
+    "current": "切換模式，目前為 {{name}}"
+  },
+  "leave": {
+    "title": "仍有待審批的操作",
+    "message": "待審批的操作不會帶到新對話；伺服器會依審批期限自行處理，這裡不會替你核准、拒絕或撤回。",
+    "confirm": "確認離開",
+    "cancel": "留在這裡"
+  },
+  "deepResearch": {
+    "label": "深度研究",
+    "lockedHint": "回覆進行中或等待澄清時無法切換深度研究"
+  },
+  "navigation": {
+    "home": "回首頁",
+    "homeLockedHint": "回覆進行中或審批送出中無法離開，請先取消"
+  },
+  "composer": {
+    "placeholder": "輸入你的問題...",
+    "effort": "Effort",
+    "model": "Model",
+    "low": "低",
+    "medium": "中",
+    "high": "高",
+    "newConversation": "新對話",
+    "uploadedImage": "uploaded image",
+    "numberedImage": "uploaded image {{index}}"
+  },
+  "answer": {
+    "cancelled": "已取消本次回覆。",
+    "copyFailed": "無法複製回答。",
+    "copy": "複製回答"
+  }
+}

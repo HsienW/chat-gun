@@ -1,3 +1,4 @@
+import { formatDateTime } from '@/i18n/locale-format';
 import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -22,7 +23,7 @@ interface OperationApprovalCardProps {
 }
 
 function formatDeadline(iso: string): string {
-  return new Date(iso).toLocaleString('zh-TW', { hour12: false });
+  return formatDateTime(iso, undefined, { hour12: false });
 }
 
 /**

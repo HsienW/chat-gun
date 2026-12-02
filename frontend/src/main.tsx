@@ -4,7 +4,9 @@ import { BrowserRouter } from "react-router-dom";
 import "./global.css";
 import App from "./App.tsx";
 
-createRoot(document.getElementById("root")!).render(
+import { renderApplication } from "./bootstrap";
+const root = createRoot(document.getElementById("root")!);
+void renderApplication(node => root.render(node),
   <StrictMode>
     <BrowserRouter>
       <App />

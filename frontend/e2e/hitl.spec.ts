@@ -2,7 +2,7 @@ import {
   COMMERCE_LABELS,
   getOperationStateDisplay,
   getSubmitErrorMessage,
-} from '../src/lib/commerce-labels';
+} from './support/labels';
 import type { OrderOperationState } from '../src/lib/commerce-cards';
 import {
   ai,

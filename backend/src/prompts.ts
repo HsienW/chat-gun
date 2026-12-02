@@ -1,5 +1,15 @@
+import { getAgentRuntimeConfig, type AgentLocale } from "./platform/runtime-config.js";
+
+const AGENT_LANGUAGE_LABELS = {
+  "zh-TW": "繁體中文",
+  "zh-CN": "簡體中文",
+  en: "English",
+} as const satisfies Record<AgentLocale, string>;
+
+const answerLanguageInstruction = `使用與使用者訊息相同的語言回答。無法判斷時，使用${AGENT_LANGUAGE_LABELS[getAgentRuntimeConfig().locale]}回答。`;
+
 export function getCurrentDate(): string {
-  return new Date().toLocaleDateString("zh-TW", {
+  return new Date().toLocaleDateString(getAgentRuntimeConfig().locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -9,7 +19,7 @@ export function getCurrentDate(): string {
 export const chatbotInstructions = `你是一個務實、清楚、可靠的 AI assistant。
 
 Instructions:
-- 使用繁體中文回答，保留必要的 English 技術字眼。
+- ${answerLanguageInstruction}保留必要的 English 技術字眼。
 - 回答要直接、具體、可執行。
 - 不要編造不存在的上下文；資訊不足時直接說明。
 - 不要在結尾硬加 follow-up question。
@@ -31,6 +41,7 @@ calculator_tool 支援：
 - Constants: pi, e
 - Parentheses 與 complex expressions
 
+${answerLanguageInstruction}
 回答時請簡短說明計算式、工具結果與最終答案。`;
 
 export const mcpSystemMessage = `你是一個可以使用 tools 的 assistant。
@@ -39,7 +50,7 @@ export const mcpSystemMessage = `你是一個可以使用 tools 的 assistant。
 - 需要讀取檔案、列目錄、搜尋 workspace 或做計算時，優先使用合適的 tool。
 - 對 write_file、edit_file、move_file 這類敏感操作要保守，先確認使用者意圖。
 - 不要假裝使用過 tool；沒有 tool result 時要明確說明。
-- 使用繁體中文回答，保留 tool name、file path、API 等技術字眼。`;
+- ${answerLanguageInstruction}保留 tool name、file path、API 等技術字眼。`;
 
 export function buildQueryWriterPrompt(
   researchTopic: string,

@@ -1,4 +1,4 @@
-import { FRONTEND_ERROR_MESSAGES } from '../src/lib/error-messages';
+import { FRONTEND_ERROR_MESSAGES } from './support/labels';
 import { ai, bffError, clarificationInterruptUpdate } from './support/contract';
 import { expect, expectIdle, openEntry, sendMessage, test } from './support/test';
 import type { FixtureServer } from './support/fixture-server';

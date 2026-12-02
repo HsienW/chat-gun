@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -21,8 +22,10 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { renderLocalizedText, type LocalizedText } from '@/i18n/localized-text';
 import { FRONTEND_ERROR_MESSAGES } from '@/lib/error-messages';
 import {
+  describeUploadError,
   getImageUploadConfig,
   ImageUploadItem,
   preprocessImageFile,
@@ -50,8 +53,8 @@ export interface DeepResearchToggle {
 }
 
 const DEEP_RESEARCH_LABELS = {
-  label: '深度研究',
-  lockedHint: '回覆進行中或等待澄清時無法切換深度研究',
+  get label() { return i18n.t('workspace:deepResearch.label'); },
+  get lockedHint() { return i18n.t('workspace:deepResearch.lockedHint'); },
 } as const;
 
 interface InputFormProps {
@@ -84,7 +87,7 @@ export const InputForm: React.FC<InputFormProps> = ({
   const [effort, setEffort] = useState('medium');
   const [model, setModel] = useState(DEFAULT_MODEL);
   const [imageItems, setImageItems] = useState<ImageUploadItem[]>([]);
-  const [preflightError, setPreflightError] = useState<string | null>(null);
+  const [preflightError, setPreflightError] = useState<{ fileName?: string; text: LocalizedText }[] | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadConfigRef = useRef(getImageUploadConfig());
   const uploadConfig = uploadConfigRef.current;
@@ -125,10 +128,10 @@ export const InputForm: React.FC<InputFormProps> = ({
           patchImageItem(nextItem.id, { status: 'completed', attachment });
         })
         .catch((error) => {
-          const message = error instanceof Error ? error.message : String(error);
+          const message = describeUploadError(error);
           if (unmountedRef.current) return;
           patchImageItem(nextItem.id, { status: 'failed', error: message });
-          setPreflightError(`${nextItem.file.name}: ${message}`);
+          setPreflightError([{ fileName: nextItem.file.name, text: message }]);
         })
         .finally(() => {
           activeUploadCountRef.current = Math.max(0, activeUploadCountRef.current - 1);
@@ -152,13 +155,13 @@ export const InputForm: React.FC<InputFormProps> = ({
     const currentItems = imageItemsRef.current;
     const availableSlots = uploadConfig.maxFiles - currentItems.length;
     if (availableSlots <= 0) {
-      setPreflightError(FRONTEND_ERROR_MESSAGES.imageUpload.tooManyImages(uploadConfig.maxFiles));
+      setPreflightError([{ text: { key: 'errors:imageUpload.tooManyImages', params: { count: uploadConfig.maxFiles } } }]);
       return;
     }
 
     const acceptedFiles = selectedFiles.slice(0, availableSlots);
     if (selectedFiles.length > availableSlots) {
-      setPreflightError(FRONTEND_ERROR_MESSAGES.imageUpload.remainingSlots(availableSlots));
+      setPreflightError([{ text: { key: 'errors:imageUpload.remainingSlots', params: { count: availableSlots } } }]);
     }
 
     const newItems: ImageUploadItem[] = acceptedFiles.map((file) => {
@@ -175,14 +178,7 @@ export const InputForm: React.FC<InputFormProps> = ({
 
     if (failedItems.length) {
       setPreflightError(
-        failedItems
-          .map(
-            (item) =>
-              `${item.file.name}: ${
-                item.error ?? FRONTEND_ERROR_MESSAGES.imageUpload.invalidImage
-              }`
-          )
-          .join('\n')
+        failedItems.map(item => ({ fileName: item.file.name, text: item.error ?? { key: 'errors:imageUpload.invalidImage' } }))
       );
     }
 
@@ -265,7 +261,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                   {FRONTEND_ERROR_MESSAGES.imageUpload.dialogTitle}
                 </h2>
                 <pre className="mt-3 max-h-60 whitespace-pre-wrap rounded-xl border border-[#5A4036] bg-[#160F0C] p-3 text-xs text-[#E7D9C1]">
-                  {preflightError}
+                  {preflightError.map(({ fileName, text }) => (fileName ? fileName + ': ' : '') + renderLocalizedText(text)).join('\n')}
                 </pre>
               </div>
             </div>
@@ -311,7 +307,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               <div className="mt-2 truncate text-xs text-[#F8F1E7]">{item.file.name}</div>
               <div className="text-[11px] capitalize text-[#E7D9C1]/60">
                 {FRONTEND_ERROR_MESSAGES.imageUpload.uploadingStatus[item.status]}
-                {item.error ? `: ${item.error}` : ''}
+                {item.error ? `: ${renderLocalizedText(item.error)}` : ''}
               </div>
             </div>
           ))}
@@ -327,7 +323,7 @@ export const InputForm: React.FC<InputFormProps> = ({
           value={internalInputValue}
           onChange={(event) => setInternalInputValue(event.target.value)}
           onKeyDown={handleInternalKeyDown}
-          placeholder="輸入你的問題..."
+          placeholder={i18n.t('workspace:composer.placeholder')}
           className="min-w-0 flex-1 resize-none border-0 bg-transparent py-2 text-[#F8F1E7] placeholder:text-[#E7D9C1]/45 focus:outline-none focus:ring-0 focus-visible:ring-0 shadow-none md:text-base leading-6 min-h-10 max-h-[200px]"
           rows={1}
         />
@@ -417,21 +413,21 @@ export const InputForm: React.FC<InputFormProps> = ({
             <div className={controlClass}>
               <div className="flex flex-row items-center text-sm">
                 <Brain className="h-4 w-4 mr-2" />
-                Effort
+                {i18n.t('workspace:composer.effort')}
               </div>
               <Select value={effort} onValueChange={setEffort}>
                 <SelectTrigger className="w-[120px] bg-transparent border-none cursor-pointer">
-                  <SelectValue placeholder="Effort" />
+                  <SelectValue placeholder={i18n.t('workspace:composer.effort')} />
                 </SelectTrigger>
                 <SelectContent className={selectContentClass}>
                   <SelectItem value="low" className={selectItemClass}>
-                    低
+                    {i18n.t('workspace:composer.low')}
                   </SelectItem>
                   <SelectItem value="medium" className={selectItemClass}>
-                    中
+                    {i18n.t('workspace:composer.medium')}
                   </SelectItem>
                   <SelectItem value="high" className={selectItemClass}>
-                    高
+                    {i18n.t('workspace:composer.high')}
                   </SelectItem>
                 </SelectContent>
               </Select>
@@ -441,11 +437,11 @@ export const InputForm: React.FC<InputFormProps> = ({
           <div className={controlClass}>
             <div className="flex flex-row items-center text-sm ml-2">
               <Cpu className="h-4 w-4 mr-2" />
-              Model
+              {i18n.t('workspace:composer.model')}
             </div>
             <Select value={model} onValueChange={handleModelChange}>
               <SelectTrigger className="w-[150px] bg-transparent border-none cursor-pointer">
-                <SelectValue placeholder="Model" />
+                <SelectValue placeholder={i18n.t('workspace:composer.model')} />
               </SelectTrigger>
               <SelectContent className={selectContentClass}>
                 {AVAILABLE_MODELS.map((modelInfo) => (
@@ -474,7 +470,7 @@ export const InputForm: React.FC<InputFormProps> = ({
             onClick={onNewConversation}
           >
             <SquarePen size={16} />
-            新對話
+            {i18n.t('workspace:composer.newConversation')}
           </Button>
         )}
       </div>

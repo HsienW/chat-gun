@@ -1,0 +1,25 @@
+{
+  "chat": {
+    "subtitle": "Generative AI Agent",
+    "summary": "Ask questions, write, translate, or turn on deep research to search the web, cite sources, and analyze images.",
+    "highlights": {
+      "everyday": "Everyday questions, writing, translation, and summaries",
+      "research": "Deep research with web sources and citations",
+      "images": "Upload images to analyze as part of deep research"
+    }
+  },
+  "shop": {
+    "subtitle": "Shop AI Assistant",
+    "summary": "Find products and get recommendations tailored to your needs. Get answers about returns, exchanges, and delivery, with sources. For demo orders, you’ll be asked to approve before an order is cancelled or a refund is requested.",
+    "highlights": {
+      "products": "Product search and personalized recommendations",
+      "policies": "Answers about return and exchange policies, with sources",
+      "approval": "Approve refunds and cancellations (simulation)"
+    }
+  },
+  "home": {
+    "greeting": "Where would you like to begin?",
+    "hint": "Try Chatting with It to Get an Answer",
+    "logoAlt": "Chat Logo"
+  }
+}

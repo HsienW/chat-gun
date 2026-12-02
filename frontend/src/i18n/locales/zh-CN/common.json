@@ -1,0 +1,10 @@
+{
+  "fallback": {
+    "unavailableText": "文字无法显示",
+    "unknownTime": "时间未知",
+    "unknownSize": "大小未知"
+  },
+  "units": {
+    "megabyte": "{{value}}MB"
+  }
+}

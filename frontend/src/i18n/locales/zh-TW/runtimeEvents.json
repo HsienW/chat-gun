@@ -1,0 +1,41 @@
+{
+  "timelineTitle": "研究流程",
+  "loadingStart": "研究流程啟動中...",
+  "loading": "研究流程執行中...",
+  "emptyTitle": "尚無執行事件",
+  "emptyDescription": "Timeline 會在 Agent 回傳流程事件後更新",
+  "plan": "研究規劃",
+  "planCreated": "已建立任務規劃。",
+  "imageRecognitionFailureMessage": "圖片無法辨識，回答不會使用圖片內容。",
+  "contextBuilt": "上下文已建立",
+  "finalAnswer": "最終回答",
+  "planMode": "研究規劃: {{mode}}",
+  "toolStarted": "工具啟動：{{toolName}}",
+  "toolSuccess": "工具完成：{{toolName}}",
+  "toolError": "工具錯誤：{{toolName}}",
+  "imageRecognitionSucceeded": "圖片辨識完成（模型：{{model}}）",
+  "imageRecognitionFailed": "圖片辨識失敗（模型：{{model}}）",
+  "card": "卡片：{{cardType}}",
+  "unknown": "未知流程事件：{{eventType}}",
+  "status": "執行狀態：$t(runtimeEvents:runStatus.{{status}})",
+  "terminal": "執行終止：$t(runtimeEvents:runStatus.{{status}})",
+  "contextSources": {
+    "message": "近期訊息 {{index}}（{{role}}）",
+    "asset": "附件 {{index}}",
+    "tool": "工具資料 {{index}}",
+    "fallback": "上下文來源"
+  },
+  "runStatus": {
+    "running": "執行中",
+    "needs_user": "等待使用者",
+    "manual_intervention_required": "需要人工介入",
+    "completed": "已完成",
+    "failed": "失敗",
+    "cancelled": "已取消",
+    "timed_out": "逾時",
+    "crashed": "執行崩潰",
+    "budget_exhausted": "預算用盡",
+    "superseded": "已被取代",
+    "unknown": "未知"
+  }
+}

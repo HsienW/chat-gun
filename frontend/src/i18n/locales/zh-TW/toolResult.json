@@ -1,0 +1,15 @@
+{
+  "status": {
+    "running": "執行中",
+    "success": "完成",
+    "needs_clarification": "需補充地點",
+    "not_found": "找不到地點",
+    "error": "錯誤",
+    "timeout": "逾時",
+    "cancelled": "已取消",
+    "unknown": "未知結果"
+  },
+  "input": "輸入",
+  "output": "輸出",
+  "waiting": "等待 tool response..."
+}

@@ -1,4 +1,4 @@
-import { FRONTEND_ERROR_MESSAGES } from '@/lib/error-messages';
+import type { LocalizedText } from '@/i18n/localized-text';
 
 export interface ErrorEnvelope {
   error: {
@@ -88,19 +88,15 @@ export function parseErrorEnvelope(value: unknown): ErrorEnvelope | undefined {
   return undefined;
 }
 
-export function formatErrorEnvelope(envelope: ErrorEnvelope): string {
-  const { error } = envelope;
-  const labels = FRONTEND_ERROR_MESSAGES.errorEnvelope;
-  return [
-    `${labels.source}: ${error.source}`,
-    `${labels.stage}: ${error.stage}`,
-    error.provider ? `${labels.provider}: ${error.provider}` : undefined,
-    `${labels.code}: ${error.code}`,
-    `${labels.message}: ${error.message}`,
-    error.rawMessage ? `${labels.raw}: ${error.rawMessage}` : undefined,
-    error.details ? `${labels.details}:\n${JSON.stringify(error.details, null, 2)}` : undefined,
-    error.cause ? `${labels.cause}:\n${JSON.stringify(error.cause, null, 2)}` : undefined,
-  ]
-    .filter((line): line is string => Boolean(line))
-    .join('\n');
+export function formatErrorEnvelope({ error }: ErrorEnvelope): LocalizedText {
+  return {
+    key: 'errors:errorEnvelope.formatted',
+    params: {
+      source: error.source, stage: error.stage, code: error.code, message: error.message,
+      ...(error.provider && { provider: error.provider }),
+      ...(error.rawMessage && { raw: error.rawMessage }),
+      ...(error.details && { details: JSON.stringify(error.details, null, 2) }),
+      ...(error.cause && { cause: JSON.stringify(error.cause, null, 2) }),
+    },
+  };
 }

@@ -1,0 +1,36 @@
+{
+  "account": {
+    "pending_verification": "Pending verification",
+    "active": "Active",
+    "recovery_restricted": "Recovery restricted",
+    "suspended": "Suspended",
+    "deletion_pending": "Pending deletion",
+    "deleted": "Deleted",
+    "unknown": "Unknown"
+  },
+  "session": {
+    "active": "Active",
+    "expired": "Expired",
+    "revoked": "Revoked",
+    "compromised": "Possibly compromised",
+    "unknown": "Unknown"
+  },
+  "panelTitle": "Identity and account status",
+  "accountLabel": "Account status: ",
+  "sessionLabel": "Session status: ",
+  "link": {
+    "pending": "Migrating data…",
+    "action": "Link anonymous data",
+    "anonymousId": "Anonymous ID",
+    "sessionId": "Anonymous session ID",
+    "deviceId": "Anonymous device ID",
+    "credential": "Anonymous credential",
+    "confirm": "Confirm link",
+    "success": "Anonymous data linked",
+    "failure": "Could not link anonymous data. Please try again later."
+  },
+  "recovery": {
+    "reauthenticate": "Sign in again to continue.",
+    "restricted": "This account cannot perform protected operations."
+  }
+}

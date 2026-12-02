@@ -1,0 +1,86 @@
+{
+  "state": {
+    "requested": {
+      "label": "Requested",
+      "description": "The request has been created. The approval process hasn’t started yet."
+    },
+    "awaiting_approval": {
+      "label": "Awaiting approval",
+      "description": "Approve, deny, or cancel this request."
+    },
+    "approved": {
+      "label": "Approved",
+      "description": "Approved. Waiting for the order system to execute the request."
+    },
+    "executing": {
+      "label": "In progress",
+      "description": "The order system is processing the request."
+    },
+    "confirmed": {
+      "label": "Confirmed",
+      "description": "The order system completed this operation."
+    },
+    "deduplicated": {
+      "label": "Duplicate request",
+      "description": "This matches an existing request and was not executed again."
+    },
+    "failed": {
+      "label": "Incomplete",
+      "description": "The operation did not complete. Your order was not changed."
+    },
+    "approval_denied": {
+      "label": "Approval denied",
+      "description": "Approval was denied. The operation will not run."
+    },
+    "approval_expired": {
+      "label": "Approval expired",
+      "description": "The approval deadline passed. The operation will not run."
+    },
+    "cancelled_before_effect": {
+      "label": "Cancelled before taking effect",
+      "description": "The request was cancelled before it took effect and will not be executed."
+    },
+    "outcome_unknown": {
+      "label": "Outcome unconfirmed",
+      "description": "The outcome is unconfirmed. A reconciliation task has been created. Please don’t submit the request again."
+    },
+    "unknown": {
+      "label": "Unknown status",
+      "description": "The current status is unrecognized. Please check again later."
+    }
+  },
+  "kind": {
+    "refund_request": "Refund request",
+    "cancel": "Cancel order",
+    "unknown": "Unknown operation"
+  },
+  "dedup": {
+    "committed_result_reused": "The original request was completed",
+    "in_flight_duplicate": "The original request is still processing",
+    "original_outcome_unknown": "The outcome of the original request is unconfirmed",
+    "unknown": "Unknown reason"
+  },
+  "actions": {
+    "mockNotice": "Simulated order operation (mock)",
+    "order": "Order",
+    "deadline": "Approval deadline",
+    "deadlinePassed": "The approval deadline has passed. The system is checking the status.",
+    "approve": "Approve",
+    "deny": "Deny",
+    "cancelRequest": "Cancel request",
+    "originalOperation": "Original operation",
+    "originalOperationUnavailable": "Original operation status unavailable",
+    "reconciliationTask": "Reconciliation task",
+    "reasonCode": "Reason code",
+    "externalOperation": "Order system reference",
+    "unsupportedCards_one": "{{count}} card could not be displayed.",
+    "unsupportedCards_other": "{{count}} cards could not be displayed.",
+    "errorCode": "Error code"
+  },
+  "submit": {
+    "timeout": "Submission timed out. Your decision has not taken effect. Please choose again.",
+    "abort": "Submission was interrupted. Your decision has not taken effect. Please choose again.",
+    "generic": "Submission failed. Your decision has not taken effect. Please choose again.",
+    "unknown": "Submission failed. Your decision has not taken effect. Please choose again."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "codes": {
+    "usage_budget_exhausted": "Your daily usage allowance has been reached. Try again after it resets.",
+    "usage_budget_unavailable": "We couldn’t verify your usage allowance. Please try again later.",
+    "run_quota_exhausted": "You have reached your daily research limit. Try again after it resets.",
+    "run_concurrency_limited": "Several tasks are running. Please try again later.",
+    "feature_disabled": "This feature is currently unavailable.",
+    "unknown": "Your request could not be sent. Please try again later."
+  },
+  "deepResearchPaused": "Deep research is paused. Regular chat is still available.",
+  "retryTime": "Retry at: "
+}

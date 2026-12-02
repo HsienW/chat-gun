@@ -1,0 +1,12 @@
+{
+  "codes": {
+    "usage_budget_exhausted": "今日使用額度已用完，請於重置後再試。",
+    "usage_budget_unavailable": "目前無法確認使用額度，請稍後再試。",
+    "run_quota_exhausted": "今日研究次數已用完，請於重置後再試。",
+    "run_concurrency_limited": "目前有較多工作正在進行，請稍後手動重試。",
+    "feature_disabled": "目前未開放這項功能。",
+    "unknown": "目前無法送出請求，請稍後手動重試。"
+  },
+  "deepResearchPaused": "深度研究暫停，一般對話仍可使用。",
+  "retryTime": "可重試時間："
+}

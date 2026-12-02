@@ -1,58 +1,57 @@
+import { i18n } from '@/i18n';
+
+export const STREAM_ERROR_FIELDS = {
+  source: 'frontend', stage: 'langgraph_stream', unknownCode: 'unknown_error',
+} as const;
+
 export const FRONTEND_ERROR_MESSAGES = {
   errorEnvelope: {
-    source: '來源',
-    stage: '階段',
-    provider: '服務',
-    code: '代碼',
-    message: '訊息',
-    raw: '原始訊息',
-    details: '詳細資料',
-    cause: '原因',
-  },
-  stream: {
-    source: 'frontend',
-    stage: 'langgraph_stream',
-    unknownCode: 'unknown_error',
+    get source() { return i18n.t('errors:errorEnvelope.source'); },
+    get stage() { return i18n.t('errors:errorEnvelope.stage'); },
+    get provider() { return i18n.t('errors:errorEnvelope.provider'); },
+    get code() { return i18n.t('errors:errorEnvelope.code'); },
+    get message() { return i18n.t('errors:errorEnvelope.message'); },
+    get raw() { return i18n.t('errors:errorEnvelope.raw'); },
+    get details() { return i18n.t('errors:errorEnvelope.details'); },
+    get cause() { return i18n.t('errors:errorEnvelope.cause'); },
   },
   answerStream: {
-    interrupted: '回答已中斷，以上是中斷前收到的內容。',
-    timeout: '回答逾時，以上是逾時前收到的內容。',
-    refused: '這個回答因內容政策無法顯示。',
-    regenerate: '重新生成',
+    get interrupted() { return i18n.t('errors:answerStream.interrupted'); },
+    get timeout() { return i18n.t('errors:answerStream.timeout'); },
+    get refused() { return i18n.t('errors:answerStream.refused'); },
+    get regenerate() { return i18n.t('errors:answerStream.regenerate'); },
   },
   rateLimit: {
-    title: '請求過於頻繁',
-    message: (retryAfter: number) =>
-      `請稍後再試。（${retryAfter} 秒後可重試）`,
+    get title() { return i18n.t('errors:rateLimit.title'); },
+    message: (count: number) => i18n.t('errors:rateLimit.message', { count }),
   },
   imageUpload: {
-    dialogTitle: '圖片處理失敗',
-    close: '關閉',
-    invalidImage: '圖片格式或內容無效。',
+    get dialogTitle() { return i18n.t('errors:imageUpload.dialogTitle'); },
+    get close() { return i18n.t('errors:imageUpload.close'); },
+    get invalidImage() { return i18n.t('errors:imageUpload.invalidImage'); },
+    get emptyFile() { return i18n.t('errors:imageUpload.emptyFile'); },
+    get readFailed() { return i18n.t('errors:imageUpload.readFailed'); },
+    get encodeFailed() { return i18n.t('errors:imageUpload.encodeFailed'); },
+    get contextUnavailable() { return i18n.t('errors:imageUpload.contextUnavailable'); },
     uploadingStatus: {
-      queued: '等待處理',
-      processing: '處理中',
-      completed: '已完成',
-      failed: '處理失敗',
+      get queued() { return i18n.t('errors:imageUpload.uploadingStatus.queued'); },
+      get processing() { return i18n.t('errors:imageUpload.uploadingStatus.processing'); },
+      get completed() { return i18n.t('errors:imageUpload.uploadingStatus.completed'); },
+      get failed() { return i18n.t('errors:imageUpload.uploadingStatus.failed'); },
+      get unknown() { return i18n.t('errors:imageUpload.uploadingStatus.unknown'); },
     },
-    uploadButtonTitle: (maxFiles: number) => `最多可上傳 ${maxFiles} 張圖片`,
-    removeImageLabel: (fileName: string) => `移除 ${fileName}`,
-    tooManyImages: (maxFiles: number) => `最多只能上傳 ${maxFiles} 張圖片。`,
-    remainingSlots: (remainingSlots: number) =>
-      `目前只能再新增 ${remainingSlots} 張圖片。`,
-    unsupportedExtension: (extension: string) =>
-      `不支援的圖片副檔名：${extension || '無副檔名'}。`,
-    unsupportedMimeType: (mimeType: string) =>
-      `不支援的圖片 MIME 類型：${mimeType || '未知'}。`,
-    emptyFile: '圖片檔案是空的。',
-    imageTooLarge: (actual: string, max: string) =>
-      `圖片檔案過大：${actual}，上限為 ${max}。`,
-    processedImageTooLarge: (actual: string, max: string) =>
-      `處理後的圖片過大：${actual}，上限為 ${max}。`,
-    dimensionsTooLarge: (width: number, height: number) =>
-      `圖片尺寸過大：${width}x${height}。`,
-    readFailed: '讀取處理後的圖片失敗。',
-    encodeFailed: '圖片編碼失敗。',
-    contextUnavailable: '瀏覽器無法建立圖片處理環境。',
+    uploadButtonTitle: (count: number) => i18n.t('errors:imageUpload.uploadButtonTitle', { count }),
+    removeImageLabel: (fileName: string) => i18n.t('errors:imageUpload.removeImageLabel', { fileName }),
+    tooManyImages: (count: number) => i18n.t('errors:imageUpload.tooManyImages', { count }),
+    remainingSlots: (count: number) => i18n.t('errors:imageUpload.remainingSlots', { count }),
+    unsupportedExtension: (extension: string) => i18n.t('errors:imageUpload.unsupportedExtension', {
+      extension: extension || i18n.t('errors:imageUpload.noExtension'),
+    }),
+    unsupportedMimeType: (mimeType: string) => i18n.t('errors:imageUpload.unsupportedMimeType', {
+      mimeType: mimeType || i18n.t('errors:imageUpload.unknownMimeType'),
+    }),
+    imageTooLarge: (actual: string, max: string) => i18n.t('errors:imageUpload.imageTooLarge', { actual, max }),
+    processedImageTooLarge: (actual: string, max: string) => i18n.t('errors:imageUpload.processedImageTooLarge', { actual, max }),
+    dimensionsTooLarge: (width: number, height: number) => i18n.t('errors:imageUpload.dimensionsTooLarge', { width, height }),
   },
 } as const;

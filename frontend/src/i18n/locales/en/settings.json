@@ -1,0 +1,11 @@
+{
+  "panel": {
+    "title": "Setting",
+    "close": "Close settings"
+  },
+  "language": {
+    "label": "Interface language",
+    "saveFailed": "Your language was changed, but could not be saved.",
+    "switchFailed": "The language could not be changed."
+  }
+}
