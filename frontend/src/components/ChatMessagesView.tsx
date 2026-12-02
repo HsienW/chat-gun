@@ -12,6 +12,7 @@ import {
   ProcessedEvent,
 } from '@/components/ActivityTimeline'; // ActivityTimeline 位於同一 components 目錄
 import { AVAILABLE_AGENTS } from '@/types/agents';
+import { useTranslation } from 'react-i18next';
 import { FRONTEND_ERROR_MESSAGES } from '@/lib/error-messages';
 import { ToolMessageDisplay } from '@/components/ToolMessageDisplay';
 import {
@@ -312,6 +313,7 @@ const HumanMessageBubble = React.memo(function HumanMessageBubble({
   group,
   mdComponents,
 }: HumanMessageBubbleProps) {
+  const { t } = useTranslation('workspace');
   const message = group.primaryMessage;
   const imageAttachments = extractImageAttachments(message.content);
   const displayText = messageContentToDisplayText(message.content);
@@ -332,11 +334,11 @@ const HumanMessageBubble = React.memo(function HumanMessageBubble({
             >
               <img
                 src={attachment.url}
-                alt={attachment.fileName ?? `uploaded image ${index + 1}`}
+                alt={attachment.fileName ?? t('composer.numberedImage', { index: index + 1 })}
                 className="h-32 w-full object-cover"
               />
               <figcaption className="truncate px-2 py-1 text-[11px] text-[#E7D9C1]/70">
-                {attachment.fileName ?? attachment.mimeType ?? 'uploaded image'}
+                {attachment.fileName ?? attachment.mimeType ?? t('composer.uploadedImage')}
               </figcaption>
             </figure>
           ))}
@@ -403,6 +405,7 @@ const AiMessageBubble = React.memo(function AiMessageBubble({
     });
   }, []);
 
+  const { t } = useTranslation('workspace');
   // 判斷要顯示哪些 activity events，以及是否屬於 live loading message
   const activityForThisBubble =
     isLastGroup && isOverallLoading ? liveActivity : historicalActivity;
@@ -519,6 +522,7 @@ const AiMessageBubble = React.memo(function AiMessageBubble({
           variant="ghost"
           size="sm"
           className="h-6 w-6 p-0 self-start mt-2 hover:bg-muted text-[#E7D9C1]/60 hover:text-[#E7D9C1]"
+          aria-label={t('answer.copy')}
           onClick={() =>
             handleCopy(combinedTextContent, group.primaryMessage.id!)
           }
@@ -576,6 +580,8 @@ export function ChatMessagesView({
   regenerableAnswerIds,
   onRegenerateAnswer,
 }: ChatMessagesViewProps) {
+  const [copyFailed, setCopyFailed] = useState(false);
+  const { t } = useTranslation('workspace');
   const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -588,6 +594,7 @@ export function ChatMessagesView({
   }, []);
 
   const handleCopy = useCallback(async (text: string, messageId: string) => {
+    setCopyFailed(false);
     try {
       await navigator.clipboard.writeText(text);
       setCopiedMessageId(messageId);
@@ -595,8 +602,8 @@ export function ChatMessagesView({
         clearTimeout(copyTimerRef.current);
       }
       copyTimerRef.current = setTimeout(() => setCopiedMessageId(null), 2000); // 2 秒後重置
-    } catch (err) {
-      console.error('複製文字失敗：', err);
+    } catch {
+      setCopyFailed(true);
     }
   }, []);
 
@@ -616,6 +623,7 @@ export function ChatMessagesView({
 
   return (
     <div className="flex flex-col h-full min-h-0">
+      {copyFailed && <p role="alert" className="px-4 py-2 text-sm">{t('answer.copyFailed')}</p>}
       <ScrollArea className="flex-1 min-h-0" ref={scrollAreaRef}>
         <div className="p-4 md:p-6 space-y-2 max-w-4xl mx-auto pt-16 pb-4">
           {messageGroups.map((group, index) => {

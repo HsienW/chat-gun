@@ -1,0 +1,37 @@
+{
+  "mode": {
+    "trigger": "Switch mode",
+    "lockedHint": "Cancel the current response or approval submission before switching modes.",
+    "current": "Switch mode, currently {{name}}"
+  },
+  "leave": {
+    "title": "An operation is awaiting approval",
+    "message": "Pending approvals stay in this conversation. The server will handle the deadline. Leaving does not approve, deny, or withdraw the request.",
+    "confirm": "Leave",
+    "cancel": "Stay here"
+  },
+  "deepResearch": {
+    "label": "Deep research",
+    "lockedHint": "Deep research cannot be changed during a response or while awaiting clarification."
+  },
+  "navigation": {
+    "home": "Go to home page",
+    "homeLockedHint": "Cancel the current response or approval submission before leaving."
+  },
+  "composer": {
+    "placeholder": "Enter your question...",
+    "effort": "Effort",
+    "model": "Model",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "newConversation": "Start a chat",
+    "uploadedImage": "uploaded image",
+    "numberedImage": "uploaded image {{index}}"
+  },
+  "answer": {
+    "cancelled": "This response was cancelled.",
+    "copyFailed": "Could not copy the response.",
+    "copy": "Copy response"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "account": {
+    "pending_verification": "待驗證",
+    "active": "使用中",
+    "recovery_restricted": "復原受限",
+    "suspended": "已停權",
+    "deletion_pending": "等待刪除",
+    "deleted": "已刪除",
+    "unknown": "未知"
+  },
+  "session": {
+    "active": "使用中",
+    "expired": "已過期",
+    "revoked": "已撤銷",
+    "compromised": "可能遭入侵",
+    "unknown": "未知"
+  },
+  "panelTitle": "身份與帳號狀態",
+  "accountLabel": "帳號狀態：",
+  "sessionLabel": "Session 狀態：",
+  "link": {
+    "pending": "遷移中…",
+    "action": "連結匿名資料",
+    "anonymousId": "匿名 ID",
+    "sessionId": "匿名 Session ID",
+    "deviceId": "匿名 Device ID",
+    "credential": "匿名 Credential",
+    "confirm": "確認連結",
+    "success": "匿名資料已連結",
+    "failure": "匿名資料連結失敗，請稍後再試。"
+  },
+  "recovery": {
+    "reauthenticate": "請重新登入以繼續。",
+    "restricted": "目前帳號無法執行受保護操作。"
+  }
+}

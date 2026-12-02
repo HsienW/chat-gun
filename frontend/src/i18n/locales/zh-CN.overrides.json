@@ -1,0 +1,11 @@
+{
+  "settings:language.label": "界面语言",
+  "settings:language.saveFailed": "已切换语言，但无法保存语言设置。",
+  "settings:language.switchFailed": "无法切换界面语言。",
+  "workspace:answer.copyFailed": "无法复制回答。",
+  "identity:link.sessionId": "匿名会话 ID",
+  "identity:link.deviceId": "匿名设备 ID",
+  "identity:link.credential": "匿名凭据",
+  "identity:sessionLabel": "会话状态：",
+  "toolResult:waiting": "正在等待工具响应…"
+}

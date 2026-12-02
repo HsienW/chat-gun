@@ -19,11 +19,11 @@ import type {
   ExecutionEventCorrelation,
 } from '@/types/agent-runtime-events';
 
-type ProcessedRuntimeEvent = {
-  title: string;
-  data: string | string[] | Record<string, unknown>;
-  eventType: AgentRuntimeEvent['type'];
-};
+type ProcessedRuntimeEvent = ProcessedEvent & { eventType: AgentRuntimeEvent['type'] };
+
+import { i18n } from '@/i18n';
+import type { LocalizedText } from '@/i18n/localized-text';
+import type { ProcessedEvent } from '@/components/ActivityTimeline';
 
 type RuntimeEventRule = {
   nodeKey: string;
@@ -60,7 +60,7 @@ function imageRecognitionEvents(node: unknown): AgentRuntimeEvent[] {
   const fields = { toolName: IMAGE_RECOGNITION_TOOL_NAME, model: result.model, ts: Date.now() };
   if (result.status === 'succeeded') return [{ ...fields, type: 'agent.tool.success', costMs: 0 }];
   if (result.status === 'failed' && 'error' in result) {
-    return [{ ...fields, type: 'agent.tool.error', error: RUNTIME_EVENT_LABELS.imageRecognitionFailureMessage }];
+    return [{ ...fields, type: 'agent.tool.error', error: { key: 'runtimeEvents:imageRecognitionFailureMessage' } }];
   }
   return [];
 }
@@ -550,10 +550,10 @@ export function isAgentRuntimeEvent(value: unknown): value is AgentRuntimeEvent 
   return normalizeAgentRuntimeEvent(value) !== undefined;
 }
 
-function getPlanTitle(nodeValue: unknown): string {
+function getPlanTitle(nodeValue: unknown): LocalizedText {
   const plan = asRecord(asRecord(nodeValue)?.plan);
   const mode = typeof plan?.answerMode === 'string' ? plan.answerMode : undefined;
-  return mode ? `${RUNTIME_EVENT_LABELS.plan}: ${mode}` : RUNTIME_EVENT_LABELS.plan;
+  return mode ? { key: 'runtimeEvents:planMode', params: { mode } } : { key: 'runtimeEvents:plan' };
 }
 
 function getToolName(message: unknown, fallback: string): string {
@@ -801,8 +801,8 @@ export function extractWeatherClarificationInterruptToolResult(
           requestedLocation:
             asRecord(payload.originalQuery) ?? { raw: '', location: '' },
           candidates: Array.isArray(payload.candidates) ? payload.candidates : [],
-          message: typeof payload.summary === 'string' ? payload.summary : 'Location clarification is required.',
-          summary: typeof payload.summary === 'string' ? payload.summary : 'Location clarification is required.',
+          message: typeof payload.summary === 'string' ? payload.summary : i18n.t('weather:clarification.required'),
+          summary: typeof payload.summary === 'string' ? payload.summary : i18n.t('weather:clarification.required'),
         });
 
   return {
@@ -846,34 +846,35 @@ export function runtimeEventToProcessedEvent(
     case 'agent.plan.start':
       return {
         title: event.title,
-        data: RUNTIME_EVENT_LABELS.planCreated,
+        localizedData: true,
+        data: { key: 'runtimeEvents:planCreated' },
         eventType: event.type,
       };
     case 'agent.tool.start':
       return {
-        title: RUNTIME_EVENT_LABELS.toolStarted(event.toolName),
+        title: { key: 'runtimeEvents:toolStarted', params: { toolName: event.toolName } },
         data: stringifyEventData(event.input),
         eventType: event.type,
       };
     case 'agent.tool.success':
       return {
         title: event.toolName === IMAGE_RECOGNITION_TOOL_NAME && event.model
-          ? RUNTIME_EVENT_LABELS.imageRecognitionSucceeded(event.model)
-          : RUNTIME_EVENT_LABELS.toolSuccess(event.toolName),
+          ? { key: 'runtimeEvents:imageRecognitionSucceeded', params: { model: event.model } }
+          : { key: 'runtimeEvents:toolSuccess', params: { toolName: event.toolName } },
         data: stringifyEventData(event.output),
         eventType: event.type,
       };
     case 'agent.tool.error':
       return {
         title: event.toolName === IMAGE_RECOGNITION_TOOL_NAME && event.model
-          ? RUNTIME_EVENT_LABELS.imageRecognitionFailed(event.model)
-          : RUNTIME_EVENT_LABELS.toolError(event.toolName),
-        data: event.error,
+          ? { key: 'runtimeEvents:imageRecognitionFailed', params: { model: event.model } }
+          : { key: 'runtimeEvents:toolError', params: { toolName: event.toolName } },
+        ...(typeof event.error === 'string' ? { data: event.error } : { localizedData: true, data: event.error }),
         eventType: event.type,
       };
     case 'agent.context.build':
       return {
-        title: RUNTIME_EVENT_LABELS.contextBuilt,
+        title: { key: 'runtimeEvents:contextBuilt' },
         data: {
           tokenEstimate: event.tokenEstimate,
           sources: event.sources.map((source) => source.title),
@@ -882,31 +883,31 @@ export function runtimeEventToProcessedEvent(
       };
     case 'agent.answer.stream':
       return {
-        title: RUNTIME_EVENT_LABELS.finalAnswer,
+        title: { key: 'runtimeEvents:finalAnswer' },
         data: event.delta,
         eventType: event.type,
       };
     case 'agent.card.emit':
       return {
-        title: RUNTIME_EVENT_LABELS.card(event.cardType),
+        title: { key: 'runtimeEvents:card', params: { cardType: event.cardType } },
         data: stringifyEventData(event.payload),
         eventType: event.type,
       };
     case 'agent.run.status':
       return {
-        title: RUNTIME_EVENT_LABELS.runStatus(event.status),
+        title: { key: 'runtimeEvents:status', params: { status: event.status } },
         data: event.reasonCode ?? event.status,
         eventType: event.type,
       };
     case 'agent.run.terminal':
       return {
-        title: RUNTIME_EVENT_LABELS.runTerminal(event.status),
+        title: { key: 'runtimeEvents:terminal', params: { status: event.status } },
         data: event.reasonCode,
         eventType: event.type,
       };
     case 'agent.unknown':
       return {
-        title: RUNTIME_EVENT_LABELS.unknown(event.originalType),
+        title: { key: 'runtimeEvents:unknown', params: { eventType: event.originalType } },
         data: {
           originalType: event.originalType,
           ...(event.rawPayload ?? {}),

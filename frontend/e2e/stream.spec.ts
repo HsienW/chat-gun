@@ -1,5 +1,5 @@
-import { FRONTEND_ERROR_MESSAGES } from '../src/lib/error-messages';
-import { RUNTIME_EVENT_LABELS } from '../src/lib/runtime-event-config';
+import { FRONTEND_ERROR_MESSAGES, STREAM_ERROR_FIELDS } from './support/labels';
+import { RUNTIME_EVENT_LABELS } from './support/labels';
 import { activeRunUpdate, ai, bffError, envelope } from './support/contract';
 import {
   expect,
@@ -128,7 +128,7 @@ test.describe('streamed reply', () => {
 
       await expectIdle(page);
       await expect(page.getByText(`${ENVELOPE_LABELS.code}: ${code}`)).toBeVisible();
-      await expect(page.getByText(`${ENVELOPE_LABELS.code}: ${FRONTEND_ERROR_MESSAGES.stream.unknownCode}`)).toHaveCount(0);
+      await expect(page.getByText(`${ENVELOPE_LABELS.code}: ${STREAM_ERROR_FIELDS.unknownCode}`)).toHaveCount(0);
     });
   }
 });

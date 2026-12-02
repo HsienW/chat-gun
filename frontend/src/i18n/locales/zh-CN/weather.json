@@ -1,0 +1,49 @@
+{
+  "status": {
+    "running": "执行中",
+    "success": "完成",
+    "needs_clarification": "需补充地点",
+    "not_found": "找不到地点",
+    "error": "错误",
+    "timeout": "逾时",
+    "cancelled": "已取消",
+    "unknown": "完成"
+  },
+  "fields": {
+    "temperature": "Temperature",
+    "feelsLike": "Feels like",
+    "humidity": "Humidity",
+    "condition": "Condition",
+    "wind": "Wind",
+    "gusts": "Gusts",
+    "precipitation": "Precipitation",
+    "rain": "Rain",
+    "cloudCover": "Cloud cover",
+    "pressure": "Pressure"
+  },
+  "errors": {
+    "weather_invalid_input": "Invalid Location",
+    "weather_geocoding_provider_error": "Location Service Error",
+    "weather_forecast_provider_error": "Weather Service Error",
+    "weather_timeout": "Timeout",
+    "weather_cancelled": "Cancelled",
+    "weather_unknown_error": "Unknown Error",
+    "unknown": "Error"
+  },
+  "clarification": {
+    "moreSpecific": "Please enter a more specific location.",
+    "placeholder": "Enter a more specific location",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "matches": "Possible matches:",
+    "specifyRegion": "Please specify a country or region and ask again.",
+    "required": "Location clarification is required."
+  },
+  "forecast": {
+    "unknown": "Unknown"
+  },
+  "loading": "查询天气中...",
+  "source": "Source: Open-Meteo",
+  "waiting": "Waiting for weather data...",
+  "invalidResult": "Weather result (could not parse)"
+}

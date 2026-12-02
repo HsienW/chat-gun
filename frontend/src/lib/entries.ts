@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+import homeCatalog from '@/i18n/locales/zh-TW/entries.json';
 import { AgentId } from '@/types/agents';
 
 /** The two product entries shown on the homepage and in the mode switcher. */
@@ -19,8 +21,8 @@ export interface EntryDefinition {
 }
 
 export const HOMEPAGE_TITLE = 'Chat Gun AI Agent';
-export const HOMEPAGE_GREETING = 'Where would you like to begin?';
-export const HOMEPAGE_HINT = 'Try Chatting with It to Get an Answer';
+export const HOMEPAGE_GREETING = homeCatalog.home.greeting;
+export const HOMEPAGE_HINT = homeCatalog.home.hint;
 
 /** Files in `public/` are served under the Vite base (`/app/`), not under `public/`. */
 export const LOGO_SRC = `${import.meta.env.BASE_URL}logo-icon.svg`;
@@ -29,25 +31,29 @@ export const ENTRY_DEFINITIONS: readonly EntryDefinition[] = [
   {
     id: 'gun_chat',
     name: 'Gun Chat',
-    subtitle: 'Generative AI Agent',
-    summary: '日常問答、寫作與翻譯直接開聊；需要查資料時開啟深度研究，搜尋網路並整理出處，也能上傳圖片分析。',
-    highlights: [
-      '日常問答、寫作、翻譯與摘要',
-      '深度研究：搜尋網路並整理出處',
-      '深度研究可上傳圖片一起分析',
-    ],
+    get subtitle() { return i18n.t('entries:chat.subtitle'); },
+    get summary() { return i18n.t('entries:chat.summary'); },
+    get highlights() {
+      return [
+        i18n.t('entries:chat.highlights.everyday'),
+        i18n.t('entries:chat.highlights.research'),
+        i18n.t('entries:chat.highlights.images'),
+      ];
+    },
     supportsDeepResearch: true,
   },
   {
     id: 'gun_shop',
     name: 'Gun Shop',
-    subtitle: 'Shop AI Assistant',
-    summary: '查詢商品並依需求推薦，解答退換貨與配送政策並附上出處；取消訂單或申請退款前會先請你核准（示範用訂單）。',
-    highlights: [
-      '商品查詢與個人化推薦',
-      '退換貨政策問答，附引用出處',
-      '退款、取消訂單需你核准（模擬）',
-    ],
+    get subtitle() { return i18n.t('entries:shop.subtitle'); },
+    get summary() { return i18n.t('entries:shop.summary'); },
+    get highlights() {
+      return [
+        i18n.t('entries:shop.highlights.products'),
+        i18n.t('entries:shop.highlights.policies'),
+        i18n.t('entries:shop.highlights.approval'),
+      ];
+    },
     supportsDeepResearch: false,
   },
 ];

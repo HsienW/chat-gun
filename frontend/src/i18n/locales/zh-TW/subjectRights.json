@@ -1,0 +1,36 @@
+{
+  "status": {
+    "requested": "已提出",
+    "in_progress": "處理中",
+    "completed": "已完成",
+    "failed": "部分失敗",
+    "expired": "已過期",
+    "unknown": "未知"
+  },
+  "part": {
+    "completed": "已完成",
+    "skipped": "已略過",
+    "retained_by_policy": "依政策保留",
+    "failed": "失敗",
+    "unknown": "未知"
+  },
+  "panelTitle": "資料權利",
+  "consent": {
+    "confirmWithdrawal": "確定撤回個人化同意？撤回後只影響未來處理。",
+    "label": "個人化同意：",
+    "on": "開啟",
+    "off": "關閉"
+  },
+  "export": {
+    "action": "匯出我的資料"
+  },
+  "deletion": {
+    "confirm": "確定提出資料刪除要求？",
+    "action": "刪除我的資料"
+  },
+  "request": {
+    "pending": "正在送出要求…",
+    "failure": "目前無法處理資料權利要求，請稍後再試。",
+    "status": "處理狀態："
+  }
+}

@@ -1,3 +1,4 @@
+import { renderLocalizedText } from '@/i18n/localized-text';
 import type { Message as LangGraphMessage } from '@langchain/langgraph-sdk';
 import { formatErrorEnvelope, parseErrorEnvelope } from './errors';
 import { ToolCall, ToolMessage } from './tools';
@@ -167,7 +168,7 @@ export function findToolMessageForCall(
 export function messageContentToDisplayText(content: unknown): string {
   const envelope = parseErrorEnvelope(content);
   if (envelope) {
-    return formatErrorEnvelope(envelope);
+    return renderLocalizedText(formatErrorEnvelope(envelope));
   }
 
   if (typeof content === 'string') {

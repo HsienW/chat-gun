@@ -1,7 +1,7 @@
+import { i18n } from '@/i18n';
+import { useTranslation } from 'react-i18next';
 import {
   ENTRY_DEFINITIONS,
-  HOMEPAGE_GREETING,
-  HOMEPAGE_HINT,
   HOMEPAGE_TITLE,
   LOGO_SRC,
   type EntryId,
@@ -19,19 +19,20 @@ interface HomeScreenProps {
 
 /** The homepage: the product title and one card per entry; it never starts a run. */
 export function HomeScreen({ onSelectEntry }: HomeScreenProps) {
+  useTranslation();
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-10 px-4 pt-6 text-center">
       <div className="flex flex-col items-center gap-6">
         <img
           src={LOGO_SRC}
-          alt="Chat Logo"
+          alt={i18n.t('entries:home.logoAlt')}
           className="h-28 w-28 rounded-2xl border border-[#E7D9C1]/20 object-cover shadow-xl shadow-[#7A1E1E]/20"
         />
         <div>
           <h1 className="text-5xl md:text-6xl font-semibold text-[#F8F1E7] mb-3">
             {HOMEPAGE_TITLE}
           </h1>
-          <p className="text-xl md:text-2xl text-[#E7D9C1]/80">{HOMEPAGE_GREETING}</p>
+          <p className="text-xl md:text-2xl text-[#E7D9C1]/80">{i18n.t('entries:home.greeting')}</p>
         </div>
       </div>
       <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
@@ -61,7 +62,7 @@ export function HomeScreen({ onSelectEntry }: HomeScreenProps) {
           );
         })}
       </div>
-      <p className="text-xs text-[#E7D9C1]/50">{HOMEPAGE_HINT}</p>
+      <p className="text-xs text-[#E7D9C1]/50">{i18n.t('entries:home.hint')}</p>
     </div>
   );
 }

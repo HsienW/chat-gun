@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { useStream } from '@langchain/langgraph-sdk/react';
 import type { Message } from '@langchain/langgraph-sdk';
 import {
@@ -63,7 +64,7 @@ import type {
   InteractionInputKind,
 } from '@/lib/interaction-request-metadata';
 import { getAgentRunConfig } from '@/lib/agent-run-config';
-import { FRONTEND_ERROR_MESSAGES } from '@/lib/error-messages';
+import { STREAM_ERROR_FIELDS } from '@/lib/error-messages';
 import {
   createInitialStreamActivityState,
   streamActivityReducer,
@@ -107,15 +108,19 @@ import {
   type TrackedOperation,
 } from '@/lib/commerce-state';
 
+import { useTranslation } from 'react-i18next';
+import { renderLocalizedText, type LocalizedText } from '@/i18n/localized-text';
+import { renderActivity } from '@/lib/activity-display';
+
 const STREAM_ERROR_MESSAGE_ID = 'stream-error';
 const WEATHER_CLARIFICATION_AI_MESSAGE_ID = 'weather-clarification-interrupt-ai';
 const WEATHER_CLARIFICATION_TOOL_MESSAGE_ID = 'weather-clarification-interrupt-tool';
 
 /** User-visible copy for a draft's terminal state; always from the copy catalog, never from text. */
-function answerDraftNotice(draft: AnswerDraft): string | undefined {
-  const copy = FRONTEND_ERROR_MESSAGES.answerStream;
-  if (draft.status === 'interrupted') return copy.interrupted;
-  if (draft.status === 'timeout') return copy.timeout;
+function answerDraftNotice(draft: AnswerDraft, locale: string): string | undefined {
+  if (draft.status === 'interrupted' || draft.status === 'timeout') {
+    return i18n.t(`errors:answerStream.${draft.status}`, { lng: locale });
+  }
   return undefined;
 }
 
@@ -129,34 +134,23 @@ function answerRunOutcome(error: unknown, cancelledByUser: boolean): AnswerRunOu
   return 'interrupted';
 }
 
-function formatStreamError(error: unknown): string {
+function formatStreamError(error: unknown): LocalizedText {
   const answerFailure = readAnswerStreamFailure(error);
   if (answerFailure) {
-    const copy = FRONTEND_ERROR_MESSAGES.answerStream;
-    if (answerFailure.code === 'answer_stream_refused') return copy.refused;
-    return isAnswerStreamTimeoutCause(answerFailure.causeCode) ? copy.timeout : copy.interrupted;
+    if (answerFailure.code === 'answer_stream_refused') return { key: 'errors:answerStream.refused' };
+    return { key: isAnswerStreamTimeoutCause(answerFailure.causeCode) ? 'errors:answerStream.timeout' : 'errors:answerStream.interrupted' };
   }
-  const envelope =
-    parseErrorEnvelope(error) ||
-    parseErrorEnvelope(error instanceof Error ? error.message : String(error));
-
-  if (envelope) {
-    return formatErrorEnvelope(envelope);
-  }
-
-  return [
-    `${FRONTEND_ERROR_MESSAGES.errorEnvelope.source}: ${FRONTEND_ERROR_MESSAGES.stream.source}`,
-    `${FRONTEND_ERROR_MESSAGES.errorEnvelope.stage}: ${FRONTEND_ERROR_MESSAGES.stream.stage}`,
-    `${FRONTEND_ERROR_MESSAGES.errorEnvelope.code}: ${FRONTEND_ERROR_MESSAGES.stream.unknownCode}`,
-    `${FRONTEND_ERROR_MESSAGES.errorEnvelope.message}: ${
-      error instanceof Error ? error.message : String(error)
-    }`,
-  ].join('\n');
+  const message = error instanceof Error ? error.message : String(error);
+  const envelope = parseErrorEnvelope(error) ?? parseErrorEnvelope(message);
+  if (envelope) return formatErrorEnvelope(envelope);
+  return { key: 'errors:stream.genericFallback', params: {
+    source: STREAM_ERROR_FIELDS.source, stage: STREAM_ERROR_FIELDS.stage,
+    code: STREAM_ERROR_FIELDS.unknownCode, message,
+  } };
 }
 
-function formatRateLimitMessage(retryAfter: number): string {
-  const messages = FRONTEND_ERROR_MESSAGES.rateLimit;
-  return `${messages.title}，${messages.message(retryAfter)}`;
+function formatRateLimitMessage(count: number): LocalizedText {
+  return { key: 'errors:rateLimit.notice', params: { count } };
 }
 
 function getLangGraphApiUrl(): string {
@@ -169,7 +163,7 @@ function getLangGraphApiUrl(): string {
 function createCancelledAssistantMessage(): Message {
   return {
     type: 'ai',
-    content: '已取消本次回覆。',
+    content: i18n.t('workspace:answer.cancelled', { lng: 'zh-TW' }),
     id: `local-cancelled-${crypto.randomUUID()}`,
   } as Message;
 }
@@ -233,8 +227,8 @@ function createWeatherClarificationDisplayMessages(
 }
 
 const WORKSPACE_LABELS = {
-  home: '回首頁',
-  homeLockedHint: '回覆進行中或審批送出中無法離開，請先取消',
+  get home() { return i18n.t('workspace:navigation.home'); },
+  get homeLockedHint() { return i18n.t('workspace:navigation.homeLockedHint'); },
 } as const;
 
 /** Session-wide state that survives entry switches (spec: rate limit and identity). */
@@ -323,13 +317,19 @@ function ChatWorkspace({
     undefined,
     createInitialStreamActivityState
   );
+  const { i18n: { language } } = useTranslation();
+  const liveActivity = useMemo(() => streamActivityState.liveActivityEvents.map(event => renderActivity(event, language)),
+    [streamActivityState.liveActivityEvents, language]);
+  const history = useMemo(() => Object.fromEntries(Object.entries(streamActivityState.historicalActivities)
+    .map(([id, events]) => [id, events.map(event => renderActivity(event, language))])),
+    [streamActivityState.historicalActivities, language]);
   const [deepResearchEnabled, setDeepResearchEnabled] = useState(false);
   const [admissionFailure, setAdmissionFailure] = useState<AdmissionFailure>();
   const [researchBlockedUntil, setResearchBlockedUntil] = useState<number>();
   const [inputDraft, setInputDraft] = useState('');
   const submittedDraftRef = useRef('');
   const [pendingNavigation, setPendingNavigation] = useState<EntryState | null>(null);
-  const [streamErrorMessage, setStreamErrorMessage] = useState<string | null>(null);
+  const [streamErrorMessage, setStreamErrorMessage] = useState<LocalizedText | null>(null);
   const [cancelledMessage, setCancelledMessage] = useState<Message | null>(null);
   const [weatherClarificationMessages, setWeatherClarificationMessages] =
     useState<Message[] | null>(null);
@@ -897,20 +897,20 @@ function ChatWorkspace({
   const answerDraftMessages = useMemo(
     () =>
       visibleAnswerDrafts.flatMap((draft): Message[] => {
-        const content = draft.status === 'refused' ? FRONTEND_ERROR_MESSAGES.answerStream.refused : draft.text;
+        const content = draft.status === 'refused' ? i18n.t('errors:answerStream.refused', { lng: language }) : draft.text;
         return content ? [{ type: 'ai', id: draft.messageId, content }] : [];
       }),
-    [visibleAnswerDrafts]
+    [visibleAnswerDrafts, language]
   );
   const answerStreamNotices = useMemo(
     () =>
       Object.fromEntries(
         visibleAnswerDrafts.flatMap((draft) => {
-          const notice = answerDraftNotice(draft);
+          const notice = answerDraftNotice(draft, language);
           return notice ? [[draft.messageId, notice]] : [];
         })
       ),
-    [visibleAnswerDrafts]
+    [visibleAnswerDrafts, language]
   );
   const regenerableAnswerIds = useMemo(
     () =>
@@ -935,13 +935,13 @@ function ChatWorkspace({
             ...withDrafts,
             {
               type: 'ai',
-              content: activeStreamErrorMessage,
+              content: renderLocalizedText(activeStreamErrorMessage, language),
               id: STREAM_ERROR_MESSAGE_ID,
             } as Message,
           ]
         : withDrafts;
     },
-    [activeStreamErrorMessage, answerDraftMessages, draftCarriesFailure, thread.messages]
+    [language, activeStreamErrorMessage, answerDraftMessages, draftCarriesFailure, thread.messages]
   );
   const answerDraftLength = visibleAnswerDrafts.reduce((total, draft) => total + draft.text.length, 0);
   useEffect(() => {
@@ -956,13 +956,11 @@ function ChatWorkspace({
         : messagesWithStreamError,
     [messagesWithStreamError, weatherClarificationMessages]
   );
-  const displayMessages = useMemo(
-    () =>
-      cancelledMessage
-        ? [...messagesWithWeatherClarification, cancelledMessage]
-        : messagesWithWeatherClarification,
-    [messagesWithWeatherClarification, cancelledMessage]
-  );
+  const displayMessages = useMemo(() => {
+    const messages = cancelledMessage ? [...messagesWithWeatherClarification, cancelledMessage] : messagesWithWeatherClarification;
+    return messages.map(message => message.type === 'ai' && message.id?.startsWith('local-cancelled-')
+      ? { ...message, content: i18n.t('workspace:answer.cancelled', { lng: language }) } : message);
+  }, [messagesWithWeatherClarification, cancelledMessage, language]);
   const isChatLoading =
     (thread.isLoading || isDispatching) &&
     (!weatherClarificationMessages || clarificationResumePendingRef.current);
@@ -1061,9 +1059,9 @@ function ChatWorkspace({
             liveActivityEvents={
               isTerminalStreamLifecycle(streamActivityState.lifecycle)
                 ? []
-                : streamActivityState.liveActivityEvents
+                : liveActivity
             }
-            historicalActivities={streamActivityState.historicalActivities}
+            historicalActivities={history}
             answerStreamNotices={answerStreamNotices}
             regenerableAnswerIds={regenerableAnswerIds}
             onRegenerateAnswer={handleRegenerateAnswer}

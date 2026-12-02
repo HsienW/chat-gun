@@ -1,0 +1,36 @@
+{
+  "status": {
+    "requested": "Requested",
+    "in_progress": "In progress",
+    "completed": "Completed",
+    "failed": "Partially failed",
+    "expired": "Expired",
+    "unknown": "Unknown"
+  },
+  "part": {
+    "completed": "Completed",
+    "skipped": "Skipped",
+    "retained_by_policy": "Retained by policy",
+    "failed": "Failed",
+    "unknown": "Unknown"
+  },
+  "panelTitle": "Data rights",
+  "consent": {
+    "confirmWithdrawal": "Withdraw consent to personalization? This affects future processing only.",
+    "label": "Personalization consent: ",
+    "on": "On",
+    "off": "Off"
+  },
+  "export": {
+    "action": "Export my data"
+  },
+  "deletion": {
+    "confirm": "Request deletion of your data?",
+    "action": "Delete my data"
+  },
+  "request": {
+    "pending": "Submitting your request…",
+    "failure": "Your data rights request could not be processed. Please try again later.",
+    "status": "Request status: "
+  }
+}

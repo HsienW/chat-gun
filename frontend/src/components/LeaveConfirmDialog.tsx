@@ -1,12 +1,13 @@
+import { i18n } from '@/i18n';
 import { useEffect, useId, useRef } from 'react';
 
 import { Button } from '@/components/ui/button';
 
 const LABELS = {
-  title: '仍有待審批的操作',
-  message: '待審批的操作不會帶到新對話；伺服器會依審批期限自行處理，這裡不會替你核准、拒絕或撤回。',
-  confirm: '確認離開',
-  cancel: '留在這裡',
+  get title() { return i18n.t('workspace:leave.title'); },
+  get message() { return i18n.t('workspace:leave.message'); },
+  get confirm() { return i18n.t('workspace:leave.confirm'); },
+  get cancel() { return i18n.t('workspace:leave.cancel'); },
 } as const;
 
 interface LeaveConfirmDialogProps {

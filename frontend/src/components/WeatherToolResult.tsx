@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 // WeatherToolResult component — Task 6.2, 6.3, 6.4, 6.5, 6.6, 6.7
 // Renders structured weather tool results in the chat UI.
 
@@ -32,42 +33,42 @@ interface WeatherToolResultCardProps {
  */
 const STATUS_CONFIG: Record<string, { label: string; className: string; icon: React.ReactNode }> = {
   running: {
-    label: '執行中',
+    get label() { return i18n.t('weather:status.running'); },
     className: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
     icon: <Clock className="h-3 w-3 mr-1" />,
   },
   success: {
-    label: '完成',
+    get label() { return i18n.t('weather:status.success'); },
     className: 'bg-green-500/10 text-green-500 border-green-500/20',
     icon: <CheckCircle className="h-3 w-3 mr-1" />,
   },
   needs_clarification: {
-    label: '需補充地點',
+    get label() { return i18n.t('weather:status.needs_clarification'); },
     className: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
     icon: <HelpCircle className="h-3 w-3 mr-1" />,
   },
   not_found: {
-    label: '找不到地點',
+    get label() { return i18n.t('weather:status.not_found'); },
     className: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
     icon: <SearchX className="h-3 w-3 mr-1" />,
   },
   error: {
-    label: '錯誤',
+    get label() { return i18n.t('weather:status.error'); },
     className: 'bg-red-500/10 text-red-400 border-red-500/20',
     icon: <AlertTriangle className="h-3 w-3 mr-1" />,
   },
   timeout: {
-    label: '逾時',
+    get label() { return i18n.t('weather:status.timeout'); },
     className: 'bg-red-500/10 text-red-400 border-red-500/20',
     icon: <Clock className="h-3 w-3 mr-1" />,
   },
   cancelled: {
-    label: '已取消',
+    get label() { return i18n.t('weather:status.cancelled'); },
     className: 'bg-gray-500/10 text-gray-400 border-gray-500/20',
     icon: <AlertTriangle className="h-3 w-3 mr-1" />,
   },
   unknown: {
-    label: '完成',
+    get label() { return i18n.t('weather:status.unknown'); },
     className: 'bg-gray-500/10 text-gray-400 border-gray-500/20',
     icon: <CloudSun className="h-3 w-3 mr-1" />,
   },
@@ -151,7 +152,7 @@ export function WeatherToolResultCard({
         {displayStatus === 'running' && (
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Clock className="h-3 w-3 animate-pulse" />
-            <span>查詢天氣中...</span>
+            <span>{i18n.t('weather:loading')}</span>
           </div>
         )}
       </div>
@@ -170,34 +171,34 @@ function WeatherSuccessDisplay({ result }: { result: WeatherSuccessResult }) {
   // Task 6.5: no lat/lng in normal mode
   const dataRows: Array<{ label: string; value: string }> = [];
   if (current.temperature !== undefined) {
-    dataRows.push({ label: 'Temperature', value: `${current.temperature}${units.temperature_2m ?? ''}` });
+    dataRows.push({ label: i18n.t('weather:fields.temperature'), value: `${current.temperature}${units.temperature_2m ?? ''}` });
   }
   if (current.apparentTemperature !== undefined) {
-    dataRows.push({ label: 'Feels like', value: `${current.apparentTemperature}${units.apparent_temperature ?? ''}` });
+    dataRows.push({ label: i18n.t('weather:fields.feelsLike'), value: `${current.apparentTemperature}${units.apparent_temperature ?? ''}` });
   }
   if (current.relativeHumidity !== undefined) {
-    dataRows.push({ label: 'Humidity', value: `${current.relativeHumidity}${units.relative_humidity_2m ?? ''}` });
+    dataRows.push({ label: i18n.t('weather:fields.humidity'), value: `${current.relativeHumidity}${units.relative_humidity_2m ?? ''}` });
   }
   if (current.conditionText) {
-    dataRows.push({ label: 'Condition', value: current.conditionText });
+    dataRows.push({ label: i18n.t('weather:fields.condition'), value: current.conditionText });
   }
   if (current.windSpeed !== undefined) {
-    dataRows.push({ label: 'Wind', value: `${current.windSpeed}${units.wind_speed_10m ?? ''} ${current.windDirectionText ?? ''}` });
+    dataRows.push({ label: i18n.t('weather:fields.wind'), value: `${current.windSpeed}${units.wind_speed_10m ?? ''} ${current.windDirectionText ?? ''}` });
   }
   if (current.windGusts !== undefined) {
-    dataRows.push({ label: 'Gusts', value: `${current.windGusts}${units.wind_gusts_10m ?? ''}` });
+    dataRows.push({ label: i18n.t('weather:fields.gusts'), value: `${current.windGusts}${units.wind_gusts_10m ?? ''}` });
   }
   if (current.precipitation !== undefined) {
-    dataRows.push({ label: 'Precipitation', value: `${current.precipitation}${units.precipitation ?? ''}` });
+    dataRows.push({ label: i18n.t('weather:fields.precipitation'), value: `${current.precipitation}${units.precipitation ?? ''}` });
   }
   if (current.rain !== undefined) {
-    dataRows.push({ label: 'Rain', value: `${current.rain}${units.rain ?? ''}` });
+    dataRows.push({ label: i18n.t('weather:fields.rain'), value: `${current.rain}${units.rain ?? ''}` });
   }
   if (current.cloudCover !== undefined) {
-    dataRows.push({ label: 'Cloud cover', value: `${current.cloudCover}${units.cloud_cover ?? '%'}` });
+    dataRows.push({ label: i18n.t('weather:fields.cloudCover'), value: `${current.cloudCover}${units.cloud_cover ?? '%'}` });
   }
   if (current.pressureMsl !== undefined) {
-    dataRows.push({ label: 'Pressure', value: `${current.pressureMsl}${units.pressure_msl ?? ''}` });
+    dataRows.push({ label: i18n.t('weather:fields.pressure'), value: `${current.pressureMsl}${units.pressure_msl ?? ''}` });
   }
 
   return (
@@ -228,7 +229,7 @@ function WeatherSuccessDisplay({ result }: { result: WeatherSuccessResult }) {
       {/* Source link */}
       {sourceUrl && (
         <div className="text-[10px] text-muted-foreground/60 mt-1">
-          Source: Open-Meteo
+          {i18n.t('weather:source')}
         </div>
       )}
     </div>
@@ -261,7 +262,7 @@ function WeatherForecastSuccessDisplay({ result }: { result: WeatherForecastSucc
             <div key={entry.date} className="text-xs px-2 py-1.5 rounded bg-[#2B1C17]/40">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-medium">{entry.date}</span>
-                <span>{entry.conditionText ?? 'Unknown'}</span>
+                <span>{entry.conditionText ?? i18n.t('weather:forecast.unknown')}</span>
               </div>
               <div className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground mt-1">
                 {(entry.temperatureMin !== undefined || entry.temperatureMax !== undefined) && (
@@ -270,7 +271,7 @@ function WeatherForecastSuccessDisplay({ result }: { result: WeatherForecastSucc
                   </span>
                 )}
                 {entry.precipitationProbabilityMax !== undefined && (
-                  <span>Rain {entry.precipitationProbabilityMax}{units.precipitation_probability_max ?? '%'}</span>
+                  <span>{i18n.t('weather:fields.rain')} {entry.precipitationProbabilityMax}{units.precipitation_probability_max ?? '%'}</span>
                 )}
                 {entry.precipitationSum !== undefined && (
                   <span>{entry.precipitationSum}{units.precipitation_sum ?? 'mm'}</span>
@@ -287,14 +288,14 @@ function WeatherForecastSuccessDisplay({ result }: { result: WeatherForecastSucc
             <div key={entry.time} className="text-xs px-2 py-1.5 rounded bg-[#2B1C17]/40">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-medium">{entry.time}</span>
-                <span>{entry.conditionText ?? 'Unknown'}</span>
+                <span>{entry.conditionText ?? i18n.t('weather:forecast.unknown')}</span>
               </div>
               <div className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground mt-1">
                 {entry.temperature !== undefined && (
                   <span>{entry.temperature}{units.temperature_2m ?? ''}</span>
                 )}
                 {entry.precipitationProbability !== undefined && (
-                  <span>Rain {entry.precipitationProbability}{units.precipitation_probability ?? '%'}</span>
+                  <span>{i18n.t('weather:fields.rain')} {entry.precipitationProbability}{units.precipitation_probability ?? '%'}</span>
                 )}
                 {entry.precipitation !== undefined && (
                   <span>{entry.precipitation}{units.precipitation ?? 'mm'}</span>
@@ -306,7 +307,7 @@ function WeatherForecastSuccessDisplay({ result }: { result: WeatherForecastSucc
       )}
 
       <div className="text-[10px] text-muted-foreground/60 mt-1">
-        Source: Open-Meteo
+        {i18n.t('weather:source')}
       </div>
     </div>
   );
@@ -387,7 +388,7 @@ export function WeatherClarificationInteractive({
         </div>
       ) : (
         <div className="text-xs text-muted-foreground">
-          Please enter a more specific location.
+          {i18n.t('weather:clarification.moreSpecific')}
         </div>
       )}
 
@@ -406,7 +407,7 @@ export function WeatherClarificationInteractive({
             }
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Enter a more specific location"
+          placeholder={i18n.t('weather:clarification.placeholder')}
           className="min-w-0 flex-1 rounded border border-[#5A4036]/60 bg-[#1a1a1a]/70 px-3 py-2 text-xs text-[#F8F1E7] outline-none focus:border-blue-400/60 disabled:opacity-60"
         />
         <button
@@ -416,7 +417,7 @@ export function WeatherClarificationInteractive({
           className="inline-flex items-center justify-center gap-1.5 rounded border border-blue-400/40 bg-blue-500/15 px-3 py-2 text-xs text-blue-100 transition-colors hover:bg-blue-500/25 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Send className="h-3 w-3" />
-          Submit
+          {i18n.t('weather:clarification.submit')}
         </button>
         <button
           type="button"
@@ -425,7 +426,7 @@ export function WeatherClarificationInteractive({
           className="inline-flex items-center justify-center gap-1.5 rounded border border-[#5A4036]/60 bg-[#2B1C17]/40 px-3 py-2 text-xs text-muted-foreground transition-colors hover:text-[#F8F1E7] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <XCircle className="h-3 w-3" />
-          Cancel
+          {i18n.t('weather:clarification.cancel')}
         </button>
       </div>
     </div>
@@ -445,7 +446,7 @@ function WeatherClarificationDisplay({ result }: { result: NonNullable<ReturnTyp
       {candidates.length > 0 && (
         <div className="space-y-1 mt-2">
           <div className="text-[10px] uppercase tracking-wider text-muted-foreground/60 font-medium">
-            Possible matches:
+            {i18n.t('weather:clarification.matches')}
           </div>
           {candidates.map((candidate, index) => (
             <div
@@ -467,14 +468,14 @@ function WeatherClarificationDisplay({ result }: { result: NonNullable<ReturnTyp
       )}
 
       <div className="text-[10px] text-muted-foreground/60 mt-1">
-        Please specify a country or region and ask again.
+        {i18n.t('weather:clarification.specifyRegion')}
       </div>
     </div>
   );
 }
 
 function WeatherErrorDisplay({ result }: { result: NonNullable<ReturnType<typeof parseWeatherToolResult>> & { status: 'error' } }) {
-  const errorLabel = getWeatherErrorLabel(result) ?? 'Error';
+  const errorLabel = getWeatherErrorLabel(result) ?? i18n.t('weather:errors.unknown');
 
   return (
     <div className="space-y-1">

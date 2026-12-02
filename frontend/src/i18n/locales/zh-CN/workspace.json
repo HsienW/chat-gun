@@ -1,0 +1,37 @@
+{
+  "mode": {
+    "trigger": "切换模式",
+    "lockedHint": "回复进行中或审批送出中无法切换模式，请先取消",
+    "current": "切换模式，目前为 {{name}}"
+  },
+  "leave": {
+    "title": "仍有待审批的操作",
+    "message": "待审批的操作不会带到新对话；伺服器会依审批期限自行处理，这里不会替你核准、拒绝或撤回。",
+    "confirm": "确认离开",
+    "cancel": "留在这里"
+  },
+  "deepResearch": {
+    "label": "深度研究",
+    "lockedHint": "回复进行中或等待澄清时无法切换深度研究"
+  },
+  "navigation": {
+    "home": "回首页",
+    "homeLockedHint": "回复进行中或审批送出中无法离开，请先取消"
+  },
+  "composer": {
+    "placeholder": "输入你的问题...",
+    "effort": "Effort",
+    "model": "Model",
+    "low": "低",
+    "medium": "中",
+    "high": "高",
+    "newConversation": "新对话",
+    "uploadedImage": "uploaded image",
+    "numberedImage": "uploaded image {{index}}"
+  },
+  "answer": {
+    "cancelled": "已取消本次回复。",
+    "copyFailed": "无法复制回答。",
+    "copy": "复制回答"
+  }
+}

@@ -1,5 +1,6 @@
 import type { Message } from '@langchain/langgraph-sdk';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { setLocale } from './i18n';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => {
@@ -149,6 +150,26 @@ describe('App cancel handling', () => {
 
     expect(screen.getByTestId('activity-bubble')).toHaveTextContent('idle');
     expect(screen.getByText('已取消本次回覆。')).toBeInTheDocument();
+  });
+
+  it('keeps a streaming run active through a language change and translates the cancellation in place', async () => {
+    mocks.thread.messages = [{ type: 'human', content: 'Question', id: 'human-1' }, { type: 'ai', content: 'partial', id: 'answer' }];
+    mocks.thread.isLoading = true;
+    renderApp();
+    try {
+      await act(() => setLocale('en'));
+      expect(mocks.thread.submit).not.toHaveBeenCalled();
+      expect(mocks.thread.stop).not.toHaveBeenCalled();
+      expect(screen.getByText('partial')).toBeVisible();
+      expect(screen.getByTestId('activity-bubble')).toHaveTextContent('loading');
+      fireEvent.click(screen.getByText('cancel'));
+      expect(mocks.thread.stop).toHaveBeenCalledTimes(1);
+      expect(mocks.thread.submit).toHaveBeenCalledTimes(1);
+      expect(screen.getByText('This response was cancelled.')).toBeVisible();
+      await act(() => setLocale('zh-TW'));
+      expect(screen.getByText('已取消本次回覆。')).toBeVisible();
+      expect(screen.getByText('partial')).toBeVisible();
+    } finally { await act(() => setLocale('zh-TW')); }
   });
 
   it('clears the live cancel placeholder on the next submit', () => {

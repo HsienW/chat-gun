@@ -1,5 +1,7 @@
 import type { RunStatus, RunTerminalStatus } from '@/lib/runtime-run-status';
 
+import type { LocalizedText } from '@/i18n/localized-text';
+
 export type ContextSource = {
   sourceId: string;
   sourceType: 'message' | 'asset' | 'tool' | 'business_card' | 'profile';
@@ -14,7 +16,7 @@ export type ExecutionEventCorrelation = {
 };
 
 export type AgentRuntimeEvent = (
-  | { type: 'agent.plan.start'; title: string; ts: number }
+  | { type: 'agent.plan.start'; title: string | LocalizedText; ts: number }
   | { type: 'agent.tool.start'; toolName: string; input?: unknown; ts: number }
   | {
       type: 'agent.tool.success';
@@ -24,7 +26,7 @@ export type AgentRuntimeEvent = (
       costMs: number;
       ts: number;
     }
-  | { type: 'agent.tool.error'; model?: string; toolName: string; error: string; ts: number }
+  | { type: 'agent.tool.error'; model?: string; toolName: string; error: string | LocalizedText; ts: number }
   | {
       type: 'agent.context.build';
       sources: ContextSource[];

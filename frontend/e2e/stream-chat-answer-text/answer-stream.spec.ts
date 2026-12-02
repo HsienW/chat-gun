@@ -1,7 +1,7 @@
-import { FRONTEND_ERROR_MESSAGES } from '../../src/lib/error-messages';
+import { FRONTEND_ERROR_MESSAGES } from '../support/labels';
 import type { Page } from '@playwright/test';
 
-import { RUNTIME_EVENT_LABELS } from '../../src/lib/runtime-event-config';
+import { RUNTIME_EVENT_LABELS } from '../support/labels';
 import { activeRunUpdate, ai, envelope } from '../support/contract';
 import type { FixtureServer, RunContext } from '../support/fixture-server';
 import { cancelButton, expect, expectIdle, expectStreaming, openEntry, sendMessage, test } from '../support/test';

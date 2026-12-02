@@ -1,3 +1,5 @@
+import { renderLocalizedText } from '@/i18n/localized-text';
+import { i18n } from '@/i18n';
 import {
   Collapsible,
   CollapsibleContent,
@@ -50,7 +52,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
               className="mr-2 bg-green-500/10 text-green-500 border-green-500/20 text-xs font-medium"
             >
               <CheckCircle className="h-3 w-3 mr-1" />
-              完成
+              {i18n.t('toolResult:status.success')}
             </Badge>
           );
         case 'needs_clarification':
@@ -60,7 +62,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
               className="mr-2 bg-blue-500/10 text-blue-400 border-blue-500/20 text-xs font-medium"
             >
               <AlertTriangle className="h-3 w-3 mr-1" />
-              需補充地點
+              {i18n.t('toolResult:status.needs_clarification')}
             </Badge>
           );
         case 'not_found':
@@ -69,7 +71,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
               variant="default"
               className="mr-2 bg-yellow-500/10 text-yellow-400 border-yellow-500/20 text-xs font-medium"
             >
-              找不到地點
+              {i18n.t('toolResult:status.not_found')}
             </Badge>
           );
         case 'error':
@@ -81,7 +83,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
               className="bg-red-500/10 text-red-400 border-red-500/20 text-xs font-medium"
             >
               <XCircle className="h-3 w-3 mr-1" />
-              {status === 'timeout' ? '逾時' : status === 'cancelled' ? '已取消' : '錯誤'}
+              {status === 'timeout' ? i18n.t('toolResult:status.timeout') : status === 'cancelled' ? i18n.t('toolResult:status.cancelled') : i18n.t('toolResult:status.error')}
             </Badge>
           );
         case 'unknown':
@@ -91,7 +93,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
               className="mr-2 bg-gray-500/10 text-gray-400 border-gray-500/20 text-xs font-medium"
             >
               <AlertTriangle className="h-3 w-3 mr-1" />
-              未知結果
+              {i18n.t('toolResult:status.unknown')}
             </Badge>
           );
         default:
@@ -109,7 +111,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
         className="mr-2 bg-green-500/10 text-green-500 border-green-500/20 text-xs font-medium"
       >
         <CheckCircle className="h-3 w-3 mr-1" />
-        完成
+        {i18n.t('toolResult:status.success')}
       </Badge>
     );
   }
@@ -121,7 +123,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
         className="bg-amber-500/10 text-amber-500 border-amber-500/20 text-xs font-medium"
       >
         <Clock className="h-3 w-3 mr-1" />
-        執行中
+        {i18n.t('toolResult:status.running')}
       </Badge>
     );
   }
@@ -133,7 +135,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
         className="bg-red-500/10 text-red-400 border-red-500/20 text-xs font-medium"
       >
         <XCircle className="h-3 w-3 mr-1" />
-        錯誤
+        {i18n.t('toolResult:status.error')}
       </Badge>
     );
   }
@@ -144,7 +146,7 @@ const getStatusBadge = (toolCall: ToolCall, toolMessage?: ToolMessage) => {
       className="mr-2 bg-green-500/10 text-green-500 border-green-500/20 text-xs font-medium"
     >
       <CheckCircle className="h-3 w-3 mr-1" />
-      完成
+      {i18n.t('toolResult:status.success')}
     </Badge>
   );
 };
@@ -173,7 +175,7 @@ export function ToolMessageDisplay({
 }: ToolMessageDisplayProps) {
   const errorEnvelope = parseErrorEnvelope(toolMessage?.content);
   const displayContent = errorEnvelope
-    ? formatErrorEnvelope(errorEnvelope)
+    ? renderLocalizedText(formatErrorEnvelope(errorEnvelope))
     : toolMessage?.content;
 
   // Check if this is a weather tool result that should use the WeatherToolResultCard
@@ -221,13 +223,13 @@ export function ToolMessageDisplay({
           <div className="px-4 pb-4 space-y-4 border-t border-border overflow-x-auto">
             <div className="pt-4 min-w-0">
               {Object.keys(toolCall.args).length > 0 && (
-                <JsonDisplay data={toolCall.args} title="輸入" />
+                <JsonDisplay data={toolCall.args} title={i18n.t('toolResult:input')} />
               )}
 
               {toolMessage && (
                 <div className="space-y-2 mt-4">
                   <h4 className="text-xs font-medium text-[#E7D9C1]/70 uppercase tracking-wider">
-                    輸出
+                    {i18n.t('toolResult:output')}
                   </h4>
                   {/* Weather structured result card — Task 6.2 */}
                   {isStructuredWeather ? (
@@ -266,7 +268,7 @@ export function ToolMessageDisplay({
                 <div className="text-xs text-[#E7D9C1]/60 italic mt-4 p-3 bg-[#2B1C17]/40 rounded-lg border border-[#5A4036]/50">
                   <div className="flex items-center gap-2">
                     <Clock className="h-3 w-3 animate-pulse flex-shrink-0" />
-                    <span>等待 tool response...</span>
+                    <span>{i18n.t('toolResult:waiting')}</span>
                   </div>
                 </div>
               )}

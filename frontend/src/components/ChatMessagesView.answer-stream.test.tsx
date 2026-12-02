@@ -73,6 +73,19 @@ describe('ChatMessagesView answer draft rendering', () => {
     expect(screen.queryByRole('button', { name: FRONTEND_ERROR_MESSAGES.answerStream.regenerate })).toBeNull();
   });
 
+  it('shows a visible error when the clipboard rejects the copy', async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error('Clipboard denied'));
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    try {
+      renderView([human, { type: 'ai', id: 'msg-1', content: 'answer' }], undefined, {
+        ids: new Set(), onRegenerate: vi.fn(), isLoading: false,
+      });
+      fireEvent.click(screen.getByRole('button', { name: '複製回答' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent('無法複製回答。');
+      expect(writeText).toHaveBeenCalledWith('answer');
+    } finally { Reflect.deleteProperty(navigator, 'clipboard'); }
+  });
+
   it('shows no status for a message without a notice', () => {
     renderView([human, { type: 'ai', id: 'msg-1', content: 'done' } as Message], { 'other-id': 'x' });
     expect(screen.queryByRole('status')).toBeNull();

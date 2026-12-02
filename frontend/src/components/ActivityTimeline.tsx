@@ -1,3 +1,5 @@
+import { renderLocalizedText, type LocalizedText } from '@/i18n/localized-text';
+import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import {
   Activity,
@@ -24,9 +26,12 @@ import {
 } from '@/lib/runtime-event-config';
 import type { AgentRuntimeEvent } from '@/types/agent-runtime-events';
 
-export interface ProcessedEvent {
-  title: string;
-  data: string | string[] | Record<string, unknown>;
+type EventContent =
+  | { localizedData: true; data: LocalizedText }
+  | { localizedData?: false; data: string | string[] | Record<string, unknown> };
+
+export type ProcessedEvent = EventContent & {
+  title: string | LocalizedText;
   eventType?: AgentRuntimeEvent['type'];
 }
 
@@ -39,6 +44,7 @@ export function ActivityTimeline({
   processedEvents,
   isLoading,
 }: ActivityTimelineProps) {
+  useTranslation();
   const [isTimelineCollapsed, setIsTimelineCollapsed] =
     useState<boolean>(false);
 
@@ -117,10 +123,10 @@ export function ActivityTimeline({
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm text-[#F8F1E7] font-medium mb-0.5 truncate">
-                        {eventItem.title}
+                        {typeof eventItem.title === 'string' ? eventItem.title : renderLocalizedText(eventItem.title)}
                       </p>
                       <p className="text-xs text-[#E7D9C1]/80 leading-relaxed break-words overflow-wrap-anywhere">
-                        {typeof eventItem.data === 'string'
+                        {eventItem.localizedData ? renderLocalizedText(eventItem.data) : typeof eventItem.data === 'string'
                           ? eventItem.data
                           : Array.isArray(eventItem.data)
                             ? eventItem.data.join(', ')

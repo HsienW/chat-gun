@@ -1,0 +1,15 @@
+{
+  "status": {
+    "running": "Running",
+    "success": "Completed",
+    "needs_clarification": "Location clarification needed",
+    "not_found": "Location not found",
+    "error": "Error",
+    "timeout": "Timed out",
+    "cancelled": "Cancelled",
+    "unknown": "Unknown result"
+  },
+  "input": "Input",
+  "output": "Output",
+  "waiting": "Waiting for the tool to respond..."
+}

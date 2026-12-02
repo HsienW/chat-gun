@@ -1,0 +1,11 @@
+{
+  "panel": {
+    "title": "Setting",
+    "close": "關閉設定"
+  },
+  "language": {
+    "label": "介面語言",
+    "saveFailed": "已切換語言，但無法保存語言設定。",
+    "switchFailed": "無法切換介面語言。"
+  }
+}

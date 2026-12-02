@@ -1,0 +1,36 @@
+{
+  "status": {
+    "requested": "已提出",
+    "in_progress": "处理中",
+    "completed": "已完成",
+    "failed": "部分失败",
+    "expired": "已过期",
+    "unknown": "未知"
+  },
+  "part": {
+    "completed": "已完成",
+    "skipped": "已略过",
+    "retained_by_policy": "依政策保留",
+    "failed": "失败",
+    "unknown": "未知"
+  },
+  "panelTitle": "资料权利",
+  "consent": {
+    "confirmWithdrawal": "确定撤回个人化同意？撤回后只影响未来处理。",
+    "label": "个人化同意：",
+    "on": "开启",
+    "off": "关闭"
+  },
+  "export": {
+    "action": "汇出我的资料"
+  },
+  "deletion": {
+    "confirm": "确定提出资料删除要求？",
+    "action": "删除我的资料"
+  },
+  "request": {
+    "pending": "正在送出要求…",
+    "failure": "目前无法处理资料权利要求，请稍后再试。",
+    "status": "处理状态："
+  }
+}

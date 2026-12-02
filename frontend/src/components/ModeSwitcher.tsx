@@ -1,11 +1,12 @@
+import { i18n } from '@/i18n';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
 import { ENTRY_DEFINITIONS, getEntryDefinition, type EntryId } from '@/lib/entries';
 
 const LABELS = {
-  trigger: '切換模式',
-  lockedHint: '回覆進行中或審批送出中無法切換模式，請先取消',
+  get trigger() { return i18n.t('workspace:mode.trigger'); },
+  get lockedHint() { return i18n.t('workspace:mode.lockedHint'); },
 } as const;
 
 interface ModeSwitcherProps {
@@ -73,7 +74,7 @@ export function ModeSwitcher({ current, locked, onSelect }: ModeSwitcherProps) {
       <button
         ref={triggerRef}
         type="button"
-        aria-label={`${LABELS.trigger}，目前為 ${currentEntry.name}`}
+        aria-label={i18n.t('workspace:mode.current', { name: currentEntry.name })}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
