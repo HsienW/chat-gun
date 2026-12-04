@@ -90,6 +90,13 @@ def test_corpus_is_present_and_named_exceptions_narrow() -> None:
         # An absent entry exempts nothing; every discovered run is still checked above.
         if entry.run in names:
             assert hashlib.sha256(names[entry.run].read_bytes()).hexdigest() == entry.sha256
+        if entry.run.startswith("chain-eval-"):
+            assert set(entry.missingPythonPaths) == {
+                f"{split}.{metric}"
+                for split in ["dev", "test", "all"]
+                for metric in ["operationTerminalErrors", "operationNotInitiatedTurns"]
+            }
+            continue
         assert len(entry.missingPythonPaths) == 12
         assert all(
             p.rsplit(".", 1)[-1]

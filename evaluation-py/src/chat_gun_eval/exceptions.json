@@ -171,6 +171,32 @@
         "all.retrievalP95Ms",
         "all.degradedCases"
       ]
+    },
+    {
+      "run": "chain-eval-v1-deterministic-2026-10-27/run.json",
+      "sha256": "f705e30fdca773bb20fdd169ccb1ab521677f125b43943e6cc9c522b3fe23101",
+      "reason": "Recorded before chain-scoring.ts emitted separate non-initiation and terminal-error counts.",
+      "missingPythonPaths": [
+        "dev.operationNotInitiatedTurns",
+        "dev.operationTerminalErrors",
+        "test.operationNotInitiatedTurns",
+        "test.operationTerminalErrors",
+        "all.operationNotInitiatedTurns",
+        "all.operationTerminalErrors"
+      ]
+    },
+    {
+      "run": "chain-eval-v1-live-2026-10-27/run.json",
+      "sha256": "19004d04352a91b62466ba8705c55832a466057ffbce9282ff66da191bc9e2e7",
+      "reason": "Recorded before chain-scoring.ts emitted separate non-initiation and terminal-error counts.",
+      "missingPythonPaths": [
+        "dev.operationNotInitiatedTurns",
+        "dev.operationTerminalErrors",
+        "test.operationNotInitiatedTurns",
+        "test.operationTerminalErrors",
+        "all.operationNotInitiatedTurns",
+        "all.operationTerminalErrors"
+      ]
     }
   ]
 }

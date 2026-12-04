@@ -7,6 +7,7 @@ from typing import Literal
 
 from pydantic import ValidationError
 
+from .chain import ChainProvenance, ChainRun
 from .models import KBRun, Provenance, ResearchRun
 
 
@@ -24,7 +25,15 @@ def safe_path(path: Path) -> Path:
 def validation_message(path: Path, error: ValidationError) -> str:
     return "\n".join(
         f"{path}: {'.'.join(str(p) for p in item['loc']) or '<root>'}: {item['msg']}"
-        for item in error.errors(include_input=False, include_url=False)
+        + (
+            f" (unknown value {item['input']!r})"
+            if item["type"] == "literal_error"
+            and isinstance(item.get("input"), str)
+            and item["input"].isidentifier()
+            and len(item["input"]) < 64
+            else ""
+        )
+        for item in error.errors(include_url=False)
     )
 
 
@@ -32,8 +41,8 @@ def validation_message(path: Path, error: ValidationError) -> str:
 class LoadedRun:
     path: Path
     provenance_path: Path
-    kind: Literal["kb", "research"]
-    run: KBRun | ResearchRun
+    kind: Literal["kb", "research", "chain"]
+    run: KBRun | ResearchRun | ChainRun
     provenance: Provenance
 
     @property
@@ -57,9 +66,15 @@ def read_run(path: Path) -> LoadedRun:
         if not isinstance(shape, dict):
             raise InputError(f"{path}: <root>: expected an object")
         try:
-            if "strategy" in shape:
-                run: KBRun | ResearchRun = KBRun.model_validate_json(raw)
-                kind: Literal["kb", "research"] = "kb"
+            if path.name == "run.json":
+                run: KBRun | ResearchRun | ChainRun = ChainRun.model_validate_json(raw)
+                kind: Literal["kb", "research", "chain"] = "chain"
+            elif "strategy" in shape:
+                run = KBRun.model_validate_json(raw)
+                kind = "kb"
+            elif "evaluationRunId" in shape and "mode" in shape:
+                run = ChainRun.model_validate_json(raw)
+                kind = "chain"
             elif "runnerVersion" in shape:
                 run = ResearchRun.model_validate_json(raw)
                 kind = "research"
@@ -68,9 +83,17 @@ def read_run(path: Path) -> LoadedRun:
         except ValidationError as error:
             raise InputError(validation_message(path, error)) from error
         try:
-            provenance = Provenance.model_validate_json(provenance_path.read_text(encoding="utf-8"))
+            provenance = (ChainProvenance if kind == "chain" else Provenance).model_validate_json(
+                provenance_path.read_text(encoding="utf-8")
+            )
         except ValidationError as error:
             raise InputError(validation_message(provenance_path, error)) from error
+        if (
+            isinstance(run, ChainRun)
+            and isinstance(provenance, ChainProvenance)
+            and run.mode != provenance.mode
+        ):
+            raise InputError(f"{provenance_path}: mode: differs from run")
         if kind == "kb" and provenance.corpusVersion is None:
             raise InputError(f"{provenance_path}: corpusVersion: required for kb runs")
         if run.datasetVersion is not None and run.datasetVersion != provenance.datasetVersion:
@@ -88,6 +111,16 @@ def discover(paths: list[Path]) -> list[Path]:
         if path.is_file():
             found.append(path)
         elif path.is_dir():
+            # Other commerce suites also write run.json, with a different contract.
+            for candidate in sorted([*path.glob("run.json"), *path.glob("*/run.json")]):
+                try:
+                    shape = json.loads(safe_path(candidate).read_bytes())
+                except ValueError as error:
+                    raise InputError(f"{candidate}: invalid JSON") from error
+                if isinstance(shape, dict) and (
+                    "evaluationRunId" in shape or "mode" in shape or "provenance" not in shape
+                ):
+                    found.append(candidate)
             found.extend(sorted(path.glob("run-*.json")))
             found.extend(sorted(path.glob("*/run-*.json")))
         else:

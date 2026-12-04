@@ -299,6 +299,9 @@ class ResearchRun(InputModel):
 
 
 class Provenance(InputModel):
+    llmEndpointHost: str | None = None
+    observedProviderModels: list[str] | None = None
+    generationModels: dict[str, str] | None = None
     datasetVersion: Name
     corpusVersion: Name | None = None
     split: Literal["dev", "test", "all"] | None = None
