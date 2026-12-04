@@ -43,7 +43,7 @@ export function HomeScreen({ onSelectEntry }: HomeScreenProps) {
               type="button"
               aria-label={`${entry.name} ${entry.subtitle}`}
               onClick={() => onSelectEntry(entry.id)}
-              className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card/90 p-5 text-center shadow-lg shadow-black/10 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+              className="flex min-w-0 flex-col items-center gap-2 rounded-2xl border border-border bg-card/90 p-5 text-center shadow-lg shadow-black/10 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
             >
               <img
                 src={ENTRY_ICON_SRC[entry.id]}
@@ -53,7 +53,7 @@ export function HomeScreen({ onSelectEntry }: HomeScreenProps) {
               />
               <span className="text-xl font-semibold text-[#F8F1E7]">{entry.name}</span>
               <span className="text-sm text-[#E7D9C1]/80">{entry.subtitle}</span>
-              <ul className="mt-1 w-fit list-disc space-y-1 rounded-xl border border-border bg-background/40 py-3 pl-8 pr-4 text-left text-xs leading-relaxed whitespace-nowrap text-[#E7D9C1]/60 marker:text-[#E7D9C1]/60">
+              <ul className="mt-1 w-fit max-w-full list-disc space-y-1 rounded-xl border border-border bg-background/40 py-3 pl-8 pr-4 text-left text-xs leading-relaxed break-words text-[#E7D9C1]/60 marker:text-[#E7D9C1]/60">
                 {entry.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
