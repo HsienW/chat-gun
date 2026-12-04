@@ -206,8 +206,8 @@ describe('homepage', () => {
 
     expect(screen.getByRole('heading', { name: 'Chat Gun AI Agent' })).toBeInTheDocument();
     expect(screen.queryByText('ChatGun AI Agent')).not.toBeInTheDocument();
-    expect(screen.getByText('Where would you like to begin?')).toBeInTheDocument();
-    expect(screen.getByText('Try Chatting with It to Get an Answer')).toBeInTheDocument();
+    expect(screen.getByText('你想從哪裡開始？')).toBeInTheDocument();
+    expect(screen.getByText('有問題嗎？試著和我聊聊會得到答案的。')).toBeInTheDocument();
     // public/ files are served under the Vite base, never under a relative public/ path.
     const logoSrc = screen.getByRole('img', { name: 'Chat Logo' }).getAttribute('src');
     expect(logoSrc).toBe(`${import.meta.env.BASE_URL}logo-icon.svg`);
