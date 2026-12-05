@@ -10,12 +10,13 @@ vi.mock('@langchain/langgraph-sdk/react', () => ({
 afterEach(async () => { await act(() => setLocale('zh-TW')); });
 
 it.each([
-  ['en', 'Where would you like to begin?', 'Setting', 'Interface language', 'Enter your question...'],
-  ['zh-CN', 'Where would you like to begin?', 'Setting', '界面语言', '输入你的问题...'],
-] as const)('renders the home, workspace and language selector in %s', async (locale, greeting, settings, language, placeholder) => {
+  ['en', 'Where would you like to begin?', 'Try Chatting with It to Get an Answer', 'Setting', 'Interface language', 'Enter your question...'],
+  ['zh-CN', '你想从哪里开始？', '有问题吗？试着和我聊聊会得到答案的。', 'Setting', '界面语言', '输入你的问题...'],
+] as const)('renders the home, workspace and language selector in %s', async (locale, greeting, hint, settings, language, placeholder) => {
   await setLocale(locale);
   const { container } = render(<App />);
   expect(screen.getByText(greeting)).toBeVisible();
+  expect(screen.getByText(hint)).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: /Gun Chat/ }));
   expect(screen.getByPlaceholderText(placeholder)).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: settings }));

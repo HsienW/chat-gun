@@ -4,6 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from .gate import DEFAULT_THRESHOLDS, gate
 from .parity import check
 from .reader import InputError, discover, read_run
 from .report import atomic_write, compare
@@ -17,12 +18,33 @@ def main(argv: list[str] | None = None) -> int:
     comparison = commands.add_parser("compare", help="Compare two or more selected runs")
     comparison.add_argument("paths", type=Path, nargs="+")
     comparison.add_argument("--allow-cross-version", action="store_true")
+    comparison.add_argument(
+        "--beijing-gate",
+        action="store_true",
+        help="Include the Beijing C1 quality gate reporting context",
+    )
     comparison.add_argument("--output", type=Path, required=True)
+    gating = commands.add_parser("gate", help="Apply versioned thresholds to two run directories")
+    gating.add_argument(
+        "--expected-model",
+        default="qwen3.5-flash",
+        help="Expected generation model for this candidate",
+    )
+    gating.add_argument("baseline", type=Path)
+    gating.add_argument("candidate", type=Path)
+    gating.add_argument("--thresholds", type=Path, default=DEFAULT_THRESHOLDS)
+    gating.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "gate":
+            return gate(
+                args.baseline, args.candidate, args.thresholds, args.output, args.expected_model
+            )
         runs = [read_run(p) for p in discover(args.paths)]
         if args.command == "compare":
-            report = compare(runs, allow_cross_version=args.allow_cross_version)
+            report = compare(
+                runs, allow_cross_version=args.allow_cross_version, beijing_gate=args.beijing_gate
+            )
             atomic_write(
                 args.output, report, [p for r in runs for p in (r.path, r.provenance_path)]
             )

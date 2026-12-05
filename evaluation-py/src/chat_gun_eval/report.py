@@ -1,14 +1,18 @@
 """Deterministic comparison of all summary leaves; never print question/answer/evidence."""
 
 import os
+import re
 import tempfile
 from pathlib import Path
 
 from pydantic import JsonValue
 
+from . import chain
 from .models import KBCompleted, KBRun, json_object
 from .parity import recorded
 from .reader import InputError, LoadedRun, safe_path
+
+NOTICE = "評測 endpoint 為北京，非部署區域；新加坡相容性與成本由 demo-predeploy-cost-and-packaging 驗證。"
 
 PROVENANCE_FIELDS = (
     "datasetVersion",
@@ -56,6 +60,12 @@ def leaves(value: JsonValue, prefix: str = "") -> dict[str, JsonValue]:
     return {prefix: value}
 
 
+def safe_report(content: str) -> str:
+    if re.search(r"[a-z][a-z0-9+.-]*://|\bsk-[a-z0-9_-]{12,}", content, re.I):
+        raise InputError("report contains a URL or credential; output suppressed")
+    return content
+
+
 def cell(value: JsonValue) -> str:
     if value is None:
         return "null"
@@ -97,6 +107,8 @@ def sample_size(loaded: LoadedRun, metric: str) -> int:
                 for r in cases
             )
         return len(cases)
+    if isinstance(loaded.run, chain.ChainRun):
+        return chain.sample_size(loaded.run, parts[0], parts[1])
     summary = recorded(loaded)
     # Rate and latency structures explicitly carry their own denominator n.
     current: JsonValue = summary
@@ -121,11 +133,15 @@ def sample_size(loaded: LoadedRun, metric: str) -> int:
     return len(observations)
 
 
-def compare(runs: list[LoadedRun], *, allow_cross_version: bool = False) -> str:
+def compare(
+    runs: list[LoadedRun], *, allow_cross_version: bool = False, beijing_gate: bool = False
+) -> str:
     if len(runs) < 2:
         raise InputError("compare requires at least two runs")
     if len({r.kind for r in runs}) != 1:
         raise InputError("compare requires runs of the same evaluation type")
+    if any(isinstance(r.run, chain.ChainRun) and not r.run.publishable for r in runs):
+        raise InputError("chain run is not publishable")
     cross = len({r.versions for r in runs}) != 1
     if cross and not allow_cross_version:
         raise InputError(
@@ -148,7 +164,25 @@ def compare(runs: list[LoadedRun], *, allow_cross_version: bool = False) -> str:
     provenance = [
         json_object(r.provenance.model_dump(mode="json", exclude_unset=True)) for r in runs
     ]
-    for key in PROVENANCE_FIELDS:
+    fields: tuple[str, ...] = PROVENANCE_FIELDS
+    if runs[0].kind == "chain" or beijing_gate:
+        fields += (
+            "llmEndpointHost",
+            "generationModels",
+            "observedProviderModels",
+            "observedProviderModelsStatus",
+            "orderRequestPromptVersion",
+        )
+    if beijing_gate:
+        lines[:0] = [
+            NOTICE,
+            "",
+            "北京 CNY 計價。Faithfulness 未評估。kb-eval 基準為 qwen-plus，chain-eval 基準為 qwen3.7-plus。",
+            "",
+        ]
+        if runs[0].kind == "kb":
+            fields += ("chunkingPolicyVersion",)
+    for key in fields:
         lines.append(
             "| "
             + key
@@ -176,11 +210,13 @@ def compare(runs: list[LoadedRun], *, allow_cross_version: bool = False) -> str:
                 and not isinstance(baseline, bool)
                 else "—"
             )
+            if beijing_gate and metric.endswith((".mrr", ".recallAt5")) and i and value != baseline:
+                delta += "（檢索層差異）"
             shown = cell(value) if metric in summary else "未記錄"
             lines.append(
                 f"| {cell(metric)} | run {i + 1} | {shown} | {delta} | {sample_size(run, metric)} |"
             )
-    return "\n".join([*lines, ""])
+    return safe_report("\n".join([*lines, ""]))
 
 
 def atomic_write(path: Path, content: str, protected: list[Path] | None = None) -> None:

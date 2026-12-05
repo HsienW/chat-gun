@@ -1,0 +1,29 @@
+{
+  "generationModels": {
+    "chat": "qwen3.7-plus"
+  },
+  "observedProviderModels": [
+    "qwen3.7-plus"
+  ],
+  "observedProviderModelsStatus": "reported",
+  "thinkingEnabled": false,
+  "llmProvider": "qwen",
+  "llmEndpointHost": "dashscope.aliyuncs.com",
+  "datasetVersion": "kb-eval-v1",
+  "datasetSha256": "420c787fb612a60a6edd72a838c34dbfe2a4a3d4f1b328b989e326e563b3f88d",
+  "queryMode": "raw_question",
+  "corpusVersion": "kb-v1",
+  "split": "all",
+  "embeddingModel": "text-embedding-v4",
+  "embeddingSpaceId": "text-embedding-v4:1024",
+  "rerankModel": "qwen3-rerank",
+  "generationModel": "qwen3.7-plus",
+  "judgeModel": null,
+  "answerPromptVersion": "kb-answer-v1",
+  "judgePromptVersion": null,
+  "thresholdVersion": "kb-threshold-v1",
+  "configVersion": "kb-config-v1",
+  "runCount": 1,
+  "date": "2026-12-04",
+  "synthetic": true
+}

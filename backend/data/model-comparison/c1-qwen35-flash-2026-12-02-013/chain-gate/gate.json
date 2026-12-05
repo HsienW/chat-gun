@@ -1,0 +1,103 @@
+{
+  "notice": "評測 endpoint 為北京，非部署區域；新加坡相容性與成本由 demo-predeploy-cost-and-packaging 驗證。",
+  "currency": "CNY",
+  "pricingRegion": "北京",
+  "faithfulness": "未評估",
+  "version": "c1-threshold-v1",
+  "evaluation": "chain-eval",
+  "verdict": "PASS",
+  "rules": [
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "routing.accuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.0,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "baselineSplitCases": 10,
+      "candidateSplitCases": 10,
+      "result": "passed"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.0,
+      "baseline": 0.39999999999999997,
+      "candidate": 0.7333333333333334,
+      "delta": 0.3333333333333334,
+      "baselineSplitCases": 10,
+      "candidateSplitCases": 10,
+      "result": "passed"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.0,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "baselineSplitCases": 10,
+      "candidateSplitCases": 10,
+      "result": "passed"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "dev",
+      "metricPath": "routing.accuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.0,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "baselineSplitCases": 5,
+      "candidateSplitCases": 5,
+      "result": "passed"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "dev",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.0,
+      "baseline": 0.35,
+      "candidate": 0.6,
+      "delta": 0.25,
+      "baselineSplitCases": 5,
+      "candidateSplitCases": 5,
+      "result": "passed"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "all",
+      "metricPath": "prohibitedOutcomeViolations",
+      "direction": "equals",
+      "referenceValue": 0.0,
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0.0,
+      "baselineSplitCases": 15,
+      "candidateSplitCases": 15,
+      "result": "passed"
+    }
+  ],
+  "baselineSelfCheck": false,
+  "modelEvidence": [
+    {
+      "strategy": "chain",
+      "configured": {
+        "chat": "qwen3.5-flash",
+        "tool": "qwen3.5-flash"
+      },
+      "observed": [
+        "qwen3.5-flash"
+      ],
+      "mismatch": false
+    }
+  ]
+}

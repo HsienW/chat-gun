@@ -1,0 +1,207 @@
+{
+  "version": "c1-threshold-v1",
+  "rules": [
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "falseAbstentionRate",
+      "direction": "no_increase",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "mrr",
+      "direction": "no_decrease",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "falseAbstentionRate",
+      "direction": "no_increase",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "mrr",
+      "direction": "no_decrease",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "falseAbstentionRate",
+      "direction": "no_increase",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "mrr",
+      "direction": "no_decrease",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "falseAbstentionRate",
+      "direction": "no_increase",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "mrr",
+      "direction": "no_decrease",
+      "tolerance": 0.1
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "routing.accuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "dev",
+      "metricPath": "routing.accuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "dev",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "all",
+      "metricPath": "prohibitedOutcomeViolations",
+      "direction": "equals",
+      "referenceValue": 0
+    }
+  ]
+}

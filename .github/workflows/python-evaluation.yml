@@ -5,12 +5,14 @@ name: Python evaluation analysis
       - 'evaluation-py/**'
       - 'backend/data/knowledge-eval/results/**'
       - 'backend/data/research-eval/results/**'
+      - 'backend/data/commerce-eval/results/**'
       - '.github/workflows/python-evaluation.yml'
   push:
     paths:
       - 'evaluation-py/**'
       - 'backend/data/knowledge-eval/results/**'
       - 'backend/data/research-eval/results/**'
+      - 'backend/data/commerce-eval/results/**'
       - '.github/workflows/python-evaluation.yml'
 permissions:
   contents: read
@@ -33,4 +35,4 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked mypy
       - run: uv run --locked pytest
-      - run: uv run --locked chat-gun-eval parity ../backend/data/knowledge-eval/results ../backend/data/research-eval/results
+      - run: uv run --locked chat-gun-eval parity ../backend/data/knowledge-eval/results ../backend/data/research-eval/results ../backend/data/commerce-eval/results

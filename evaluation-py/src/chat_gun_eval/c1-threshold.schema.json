@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "Rule": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "required": [
+                "strategy"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "evaluation": {
+                "const": "kb-eval"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "strategy": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "strategy"
+            ]
+          }
+        },
+        {
+          "else": {
+            "not": {
+              "required": [
+                "referenceValue"
+              ]
+            },
+            "properties": {
+              "tolerance": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "tolerance"
+            ]
+          },
+          "if": {
+            "properties": {
+              "direction": {
+                "const": "equals"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "tolerance"
+              ]
+            },
+            "properties": {
+              "referenceValue": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "referenceValue"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "evaluation": {
+          "enum": [
+            "kb-eval",
+            "chain-eval"
+          ],
+          "title": "Evaluation",
+          "type": "string"
+        },
+        "strategy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Strategy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "split": {
+          "enum": [
+            "dev",
+            "test",
+            "all"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "metricPath": {
+          "minLength": 1,
+          "title": "Metricpath",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "no_decrease",
+            "no_increase",
+            "equals"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "tolerance": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tolerance"
+        },
+        "referenceValue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Referencevalue"
+        }
+      },
+      "required": [
+        "evaluation",
+        "split",
+        "metricPath",
+        "direction"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "Strategy": {
+      "enum": [
+        "vector_only",
+        "vector_rerank"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/Rule"
+      },
+      "minItems": 1,
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "rules"
+  ],
+  "title": "Thresholds",
+  "type": "object"
+}

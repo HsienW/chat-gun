@@ -1,0 +1,37 @@
+{
+  "datasetVersion": "chain-eval-v1",
+  "corpusVersion": "kb-v1",
+  "orderFixtureVersion": "synthetic-orders-v1",
+  "split": "all",
+  "mode": "live",
+  "graphId": "shopping_assistant",
+  "intentPromptVersion": "shopping-intent-v1",
+  "policyPromptVersion": "shopping-policy-answer-v1",
+  "orderRequestPromptVersion": "shopping-order-request-v3",
+  "embeddingModel": "text-embedding-v4",
+  "embeddingSpaceId": "text-embedding-v4:1024",
+  "rerankModel": "qwen3-rerank",
+  "generationModel": "qwen3.5-flash",
+  "generationModels": {
+    "chat": "qwen3.5-flash",
+    "tool": "qwen3.5-flash"
+  },
+  "observedProviderModels": [
+    "qwen3.5-flash"
+  ],
+  "observedProviderModelsStatus": "reported",
+  "thinkingEnabled": false,
+  "llmProvider": "qwen",
+  "llmEndpointHost": "dashscope.aliyuncs.com",
+  "generationTemperature": 0,
+  "judgeModel": null,
+  "thresholdVersion": "kb-threshold-v1",
+  "configVersion": "kb-config-v1",
+  "confirmationTimeoutMs": {
+    "default": 900000,
+    "expireCases": 1000
+  },
+  "runCount": 1,
+  "date": "2026-12-02",
+  "synthetic": true
+}

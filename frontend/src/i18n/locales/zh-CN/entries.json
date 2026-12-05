@@ -18,8 +18,8 @@
     }
   },
   "home": {
-    "greeting": "Where would you like to begin?",
-    "hint": "Try Chatting with It to Get an Answer",
+    "greeting": "你想从哪里开始？",
+    "hint": "有问题吗？试着和我聊聊会得到答案的。",
     "logoAlt": "Chat Logo"
   }
 }

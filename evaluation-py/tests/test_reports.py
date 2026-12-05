@@ -165,6 +165,7 @@ def test_dependencies_and_imports_have_no_network_or_model_sdk() -> None:
         "argparse",
         "collections",
         "dataclasses",
+        "decimal",
         "hashlib",
         "ipaddress",
         "json",
@@ -197,12 +198,17 @@ def test_workflow_yaml_and_quality_gates() -> None:
             "evaluation-py/**",
             "backend/data/knowledge-eval/results/**",
             "backend/data/research-eval/results/**",
+            "backend/data/commerce-eval/results/**",
         } <= set(workflow["on"][trigger]["paths"])
     job = workflow["jobs"]["evaluation"]
     commands = [step["run"] for step in job["steps"] if "run" in step]
     assert "uv sync --locked" in commands
     for gate in ["ruff format --check", "ruff check", "mypy", "pytest", "chat-gun-eval parity"]:
         assert any(gate in command for command in commands)
+    assert any(
+        "chat-gun-eval parity" in cmd and "../backend/data/commerce-eval/results" in cmd
+        for cmd in commands
+    )
     assert all("continue-on-error" not in step for step in job["steps"])
     assert job["defaults"]["run"]["working-directory"] == "evaluation-py"
 

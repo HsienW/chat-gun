@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pydantic import JsonValue
 
-from . import kb, research
+from . import chain, kb, research
 from .models import InputModel, JsonObject, KBRun, json_object
 from .reader import InputError, LoadedRun
 
@@ -20,6 +20,9 @@ RATIO_LEAVES = frozenset(
         "abstentionAccuracy",
         "falseAbstentionRate",
         "rate",
+        "accuracy",
+        "dedupReasonAccuracy",
+        "operationTerminalAccuracy",
     }
 )
 
@@ -51,6 +54,8 @@ def exceptions() -> list[LegacyException]:
 def recompute(loaded: LoadedRun) -> JsonObject:
     if isinstance(loaded.run, KBRun):
         return kb.rescore(loaded.run)
+    if isinstance(loaded.run, chain.ChainRun):
+        return chain.rescore(loaded.run)
     return research.rescore(loaded.run)
 
 
@@ -103,7 +108,7 @@ class ParityResult:
 def check(loaded: LoadedRun) -> ParityResult:
     expected, actual = recorded(loaded), recompute(loaded)
     applicable = next(
-        (e for e in exceptions() if e.run == loaded.name and loaded.kind == "kb"), None
+        (e for e in exceptions() if e.run == loaded.name and loaded.kind in ("kb", "chain")), None
     )
     omissions: list[str] = []
     if applicable:
