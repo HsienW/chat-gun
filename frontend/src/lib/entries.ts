@@ -1,5 +1,4 @@
 import { i18n } from '@/i18n';
-import homeCatalog from '@/i18n/locales/zh-TW/entries.json';
 import { AgentId } from '@/types/agents';
 
 /** The two product entries shown on the homepage and in the mode switcher. */
@@ -21,8 +20,6 @@ export interface EntryDefinition {
 }
 
 export const HOMEPAGE_TITLE = 'Chat Gun AI Agent';
-export const HOMEPAGE_GREETING = homeCatalog.home.greeting;
-export const HOMEPAGE_HINT = homeCatalog.home.hint;
 
 /** Files in `public/` are served under the Vite base (`/app/`), not under `public/`. */
 export const LOGO_SRC = `${import.meta.env.BASE_URL}logo-icon.svg`;
