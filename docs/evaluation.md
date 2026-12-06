@@ -7,6 +7,7 @@
 ![qwen-plus](https://img.shields.io/badge/qwen--plus-Generation-1E3A8A)
 ![qwen-max](https://img.shields.io/badge/qwen--max-Judge-1E3A8A)
 ![qwen3.7-plus](https://img.shields.io/badge/qwen3.7--plus-Flow_Generation-1E3A8A)
+![qwen3.5-flash](https://img.shields.io/badge/qwen3.5--flash-Generation-1E3A8A)
 ![text-embedding-v4](https://img.shields.io/badge/text--embedding--v4-Embedding_1024d-0EA5E9)
 ![qwen3-rerank](https://img.shields.io/badge/qwen3--rerank-Rerank-0EA5E9)
 ![pgvector](https://img.shields.io/badge/pgvector-Vector_Store-336791)
@@ -90,7 +91,21 @@ Embedding `text-embedding-v4`（1024 維）、Rerank `qwen3-rerank`、回答生�
 
 - 只是詢問可行性的訊息可能多查一次訂單狀態（`v2-feasibility-zh-cn`，5 次有 4 次）。這是唯讀查詢，不建立申請，但回覆可能不對題；變更 Tool 誤觸發為 0。
 - 引用準確率偏低，且 dev 由 0.600 降到 0.350，原因尚未查明。此指標不在通過門檻內。
-- 結果只適用 `qwen3.7-plus`，且 live 只完成一次。未提供原因時使用 `other`，僅限合成資料階段。
+- 上述流程基準與訂單請求 Golden 使用 `qwen3.7-plus`。後續的 `qwen3.5-flash` live 流程評測見下節。未提供原因時使用 `other`，僅限合成資料階段。
+
+### 生成模型品質 gate（c1-threshold-v1）
+
+評測 endpoint 為北京，非部署區域。以下使用同一版門檻，比較已錄製的基準與候選 run。chain-eval 的基準是 `qwen3.7-plus`；兩次 kb-eval 都使用原始的 `qwen-plus` 基準。
+
+| 評測與候選模型 | Gate | 引用準確率（基準 → 候選，依 gate.md 原值） | 逐條結果 |
+|---|---|---|---|
+| chain-eval · `qwen3.5-flash` | **PASS**（6/6） | test：0.39999999999999997 → 0.7333333333333334；dev：0.35 → 0.6 | [chain-gate/gate.md](../backend/data/model-comparison/c1-qwen35-flash-2026-12-02-013/chain-gate/gate.md) |
+| kb-eval · `qwen3.5-flash` | **FAIL**（19/20 通過） | 僅 `vector_only` 的 test 未通過：1.0 → 0.9384615384615385 | [kb-gate/gate.md](../backend/data/model-comparison/c1-qwen35-flash-2026-12-02-013/kb-gate/gate.md) |
+| kb-eval · `qwen3.7-plus` fallback | **FAIL**（18/20 通過） | 僅 dev 的引用未通過：`vector_only` 為 1.0 → 0.8571428571428571，`vector_rerank` 為 1.0 → 0.9375 | [gate/gate.md](../backend/data/model-comparison/c1-kb-fallback-2026-12-04-019/gate/gate.md) |
+
+依 CCR 的逐題判讀，fallback 的兩條失敗都來自 dev 的同一題 `kb-eval-v1-pol-01`。基準在此題棄答，未計入引用分母。`vector_only` 的回答只引用了 `faq-wrong-item`；`vector_rerank` 引用了正確的 `policy-return-window`，也多引了 `faq-wrong-item`。
+
+**Master 採例外決策 A**，接受 kb fallback 的 FAIL 結果。kb-eval 涵蓋的生成用途採用 `qwen3.7-plus`，其他用途採用 `qwen3.5-flash`。部署設定由 `demo-predeploy-cost-and-packaging` 處理。[Master 決策與 CCR 逐題判讀](../backend/data/model-comparison/c1-kb-fallback-2026-12-04-019/master-decision.md)
 
 ### 重跑評測
 
@@ -110,6 +125,16 @@ npm run commerce:evaluate -- --mode live
 ```
 
 `--mode live` 會呼叫真實模型與知識庫並產生費用。評測結果與 provenance 寫入 `backend/data/knowledge-eval/results/` 與 `backend/data/commerce-eval/results/`。任一題未完成時整次執行標記為未完成，不發布分數。
+
+若只要重現上表的 chain gate，可從專案根目錄執行以下離線指令。它會讀取既有 run，將 `gate.json` 與 `gate.md` 寫入指定目錄。
+
+```bash
+cd evaluation-py
+uv run --locked chat-gun-eval gate \
+  ../backend/data/commerce-eval/results/chain-eval-v1-live-2026-11-01 \
+  ../backend/data/commerce-eval/results/chain-eval-v1-live-2026-12-02 \
+  --output ./chain-gate
+```
 
 ## 結果與溯源位置
 
