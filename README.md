@@ -243,7 +243,7 @@ flowchart LR
 
 **已知限制**： 訂單請求 Golden 大致上通過；live 引用準確率約 0.380。
 
-完整結果、執行次數、dev split、延遲、指標定義、忠實度未發布的原因、方法學與重跑方式見[評測](./docs/evaluation.md)。
+完整結果、執行次數、dev split、延遲、指標定義、忠實度未發布的原因、方法學與重跑方式見[評測](./docs/evaluation.md)。生成模型品質 gate 的 chain-eval 已通過（PASS），kb-eval 採 Master 例外決策，詳見[生成模型品質 gate](./docs/evaluation.md#生成模型品質-gatec1-threshold-v1)。
 
 **CI 範圍：** [Backend CI](https://github.com/HsienW/chat-gun/actions/workflows/backend-ci.yml?query=branch%3Amaster_next+event%3Apush) 徽章只代表 backend 的 lint、預設測試與 build，包含 deterministic Weather Golden Eval、評分器單元測試與 mock integration；不包含需要資料庫或模型的整合測試與 live 評測，不涵蓋 frontend 與 BFF，也不代表本章節的評測數字。
 
