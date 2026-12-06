@@ -9,9 +9,9 @@ const dependencies = vi.hoisted(() => ({
   loadDataset: vi.fn(), createModel: vi.fn(), runEvaluation: vi.fn(),
   writeFile: vi.fn(), mkdir: vi.fn(), closePool: vi.fn(),
   endpoint: vi.fn(() => ({ provider: "qwen", endpointHost: "example.test" })), supportsThinking: vi.fn(() => true),
-  pool: vi.fn(), broker: vi.fn(),
+  pool: vi.fn(), broker: vi.fn(), readdir: vi.fn(), open: vi.fn(), unlink: vi.fn(), readFile: vi.fn(),
 }));
-vi.mock("node:fs/promises", () => ({ mkdir: dependencies.mkdir, writeFile: dependencies.writeFile, readFile: vi.fn(async () => { throw new Error("absent inspection"); }) }));
+vi.mock("node:fs/promises", () => ({ mkdir: dependencies.mkdir, writeFile: dependencies.writeFile, readFile: dependencies.readFile, readdir: dependencies.readdir, open: dependencies.open, unlink: dependencies.unlink }));
 vi.mock("../../platform/llm-gateway.js", () => ({
   llmGateway: { createChatModel: dependencies.createModel },
   getEffectiveLlmEndpoint: dependencies.endpoint,
@@ -36,6 +36,9 @@ describe("kb-eval generation model and provenance", () => {
     process.argv = ["node", "test-runner", "--strategies", "vector_only", "--out", "test-output"];
     dependencies.endpoint.mockReturnValue({ provider: "qwen", endpointHost: "example.test" });
     dependencies.supportsThinking.mockReturnValue(true);
+    dependencies.readdir.mockResolvedValue([]);
+    dependencies.open.mockResolvedValue({ close: async () => {} });
+    dependencies.readFile.mockRejectedValue(new Error("absent inspection"));
     dependencies.loadDataset.mockResolvedValue({ dataset: { datasetVersion: "fake-v1", corpusVersion: "fake-corpus", rejected: [], cases: [] }, datasetSha256: "fake-sha", queryMode: "raw_question" });
     dependencies.broker.mockReturnValue({ resolve: async () => ({ value: "fake-credential" }) });
     dependencies.pool.mockResolvedValue({ end: dependencies.closePool });
@@ -59,6 +62,34 @@ describe("kb-eval generation model and provenance", () => {
     expect(write).toBeDefined();
     return JSON.parse(String(write![1]));
   }
+
+  it.each(["run-vector_only.json", "provenance.json"])("rejects %s before credentials, models or writes", async (existing) => {
+    dependencies.readdir.mockResolvedValue([existing]);
+    const { runKnowledgeEvaluationCli } = await import("./evaluate.cli.js");
+    await expect(runKnowledgeEvaluationCli()).rejects.toThrow("EVAL_OUTPUT_EXISTS");
+    for (const fn of [dependencies.broker, dependencies.createModel, dependencies.mkdir, dependencies.writeFile, dependencies.open]) expect(fn).not.toHaveBeenCalled();
+  });
+
+  it("keeps inspection-only input and the default dataset selection", async () => {
+    dependencies.readdir.mockResolvedValue(["manual-inspection.json"]);
+    await execute();
+    expect(dependencies.readFile).toHaveBeenCalledWith(expect.stringContaining("manual-inspection.json"), "utf8");
+    expect(dependencies.loadDataset).toHaveBeenCalledWith(expect.any(String), undefined);
+  });
+
+  it("accepts a missing output directory", async () => {
+    dependencies.readdir.mockRejectedValueOnce(Object.assign(new Error("missing"), { code: "ENOENT" }));
+    await execute();
+    expect(dependencies.writeFile).toHaveBeenCalled();
+  });
+
+  it("aborts before credentials or writes when cancelled during the output check", async () => {
+    const controller = new AbortController();
+    dependencies.readdir.mockImplementationOnce(async () => { controller.abort(); return []; });
+    const { runKnowledgeEvaluationCli } = await import("./evaluate.cli.js");
+    await expect(runKnowledgeEvaluationCli(controller.signal)).rejects.toThrow();
+    for (const fn of [dependencies.broker, dependencies.createModel, dependencies.mkdir, dependencies.writeFile]) expect(fn).not.toHaveBeenCalled();
+  });
 
   it("uses the shared default and observes generation without including judge responses", async () => {
     const provenance = await execute();
