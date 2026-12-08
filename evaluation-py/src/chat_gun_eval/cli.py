@@ -7,6 +7,7 @@ from pathlib import Path
 from .gate import DEFAULT_THRESHOLDS, gate
 from .parity import check
 from .reader import InputError, discover, read_run
+from .repeatability import repeatability
 from .report import atomic_write, compare
 
 
@@ -34,8 +35,16 @@ def main(argv: list[str] | None = None) -> int:
     gating.add_argument("candidate", type=Path)
     gating.add_argument("--thresholds", type=Path, default=DEFAULT_THRESHOLDS)
     gating.add_argument("--output", type=Path, required=True)
+    repeated = commands.add_parser(
+        "repeatability", help="Report observed noise across repeated kb-eval runs"
+    )
+    repeated.add_argument("paths", type=Path, nargs="+")
+    repeated.add_argument("--thresholds", type=Path, default=None)
+    repeated.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "repeatability":
+            return repeatability(args.paths, args.output, args.thresholds)
         if args.command == "gate":
             return gate(
                 args.baseline, args.candidate, args.thresholds, args.output, args.expected_model

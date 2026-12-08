@@ -1,0 +1,2561 @@
+{
+  "datasetVersion": "kb-eval-v1",
+  "notes": [
+    "範圍是觀測到的最小波動，不是波動上界；N 很小時會低估雜訊。",
+    "重複執行時間相近，provider 端快取或批次行為可能使雜訊被低估。",
+    "分層只計算不穩定題目數，不計算分層指標。"
+  ],
+  "strategies": {
+    "vector_only": {
+      "countsByOrigin": {
+        "unclassified": 1
+      },
+      "countsByTag": {
+        "policy": 1
+      },
+      "metrics": {
+        "dev.abstainCases": {
+          "max": 3.0,
+          "mean": 3.0,
+          "min": 3.0,
+          "range": 0.0,
+          "values": [
+            3,
+            3,
+            3
+          ]
+        },
+        "dev.abstentionAccuracy": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": [
+            3,
+            3,
+            3
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "dev.answerableCases": {
+          "max": 9.0,
+          "mean": 9.0,
+          "min": 9.0,
+          "range": 0.0,
+          "values": [
+            9,
+            9,
+            9
+          ]
+        },
+        "dev.cases": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.citationAccuracy": {
+          "max": 1.0,
+          "mean": 0.9523809523809523,
+          "min": 0.8571428571428571,
+          "n": [
+            7,
+            6,
+            6
+          ],
+          "range": 0.1428571428571429,
+          "resolution": [
+            0.14285714285714285,
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "values": [
+            0.8571428571428571,
+            1.0,
+            1.0
+          ]
+        },
+        "dev.degradedCases": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "retrievalUncertainty": false,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.faithfulness": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": [
+            0,
+            0,
+            0
+          ],
+          "range": null,
+          "resolution": [
+            null,
+            null,
+            null
+          ],
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "dev.falseAbstentionRate": {
+          "max": 0.3333333333333333,
+          "mean": 0.2962962962962963,
+          "min": 0.2222222222222222,
+          "n": [
+            9,
+            9,
+            9
+          ],
+          "range": 0.1111111111111111,
+          "resolution": [
+            0.1111111111111111,
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "values": [
+            0.2222222222222222,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        "dev.latencyP50Ms": {
+          "max": 3797.0,
+          "mean": 2643.3333333333335,
+          "min": 2031.0,
+          "range": 1766.0,
+          "values": [
+            3797.0,
+            2031.0,
+            2102.0
+          ]
+        },
+        "dev.latencyP95Ms": {
+          "max": 6088.0,
+          "mean": 3990.0,
+          "min": 2809.0,
+          "range": 3279.0,
+          "values": [
+            6088.0,
+            3073.0,
+            2809.0
+          ]
+        },
+        "dev.mrr": {
+          "max": 0.7444444444444445,
+          "mean": 0.7444444444444445,
+          "min": 0.7444444444444445,
+          "n": [
+            9,
+            9,
+            9
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.1111111111111111,
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "retrievalUncertainty": false,
+          "values": [
+            0.7444444444444445,
+            0.7444444444444445,
+            0.7444444444444445
+          ]
+        },
+        "dev.recallAt5": {
+          "max": 0.8888888888888888,
+          "mean": 0.8888888888888888,
+          "min": 0.8888888888888888,
+          "n": [
+            9,
+            9,
+            9
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.1111111111111111,
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "retrievalUncertainty": false,
+          "values": [
+            0.8888888888888888,
+            0.8888888888888888,
+            0.8888888888888888
+          ]
+        },
+        "dev.retrievalP50Ms": {
+          "max": 1700.0,
+          "mean": 883.6666666666666,
+          "min": 474.0,
+          "range": 1226.0,
+          "values": [
+            1700.0,
+            474.0,
+            477.0
+          ]
+        },
+        "dev.retrievalP95Ms": {
+          "max": 5763.0,
+          "mean": 2359.3333333333335,
+          "min": 556.0,
+          "range": 5207.0,
+          "values": [
+            5763.0,
+            759.0,
+            556.0
+          ]
+        },
+        "dev.stageLatency.embedding.completed": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.stageLatency.embedding.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.embedding.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.embedding.p50Ms": {
+          "max": 1652.0,
+          "mean": 833.3333333333334,
+          "min": 414.0,
+          "range": 1238.0,
+          "values": [
+            1652.0,
+            414.0,
+            434.0
+          ]
+        },
+        "dev.stageLatency.embedding.p95Ms": {
+          "max": 5714.0,
+          "mean": 2312.6666666666665,
+          "min": 508.0,
+          "range": 5206.0,
+          "values": [
+            5714.0,
+            716.0,
+            508.0
+          ]
+        },
+        "dev.stageLatency.embedding.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.generation.completed": {
+          "max": 9.0,
+          "mean": 9.0,
+          "min": 9.0,
+          "range": 0.0,
+          "values": [
+            9,
+            9,
+            9
+          ]
+        },
+        "dev.stageLatency.generation.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.generation.notRun": {
+          "max": 3.0,
+          "mean": 3.0,
+          "min": 3.0,
+          "range": 0.0,
+          "values": [
+            3,
+            3,
+            3
+          ]
+        },
+        "dev.stageLatency.generation.p50Ms": {
+          "max": 2432.0,
+          "mean": 1938.3333333333333,
+          "min": 1672.0,
+          "range": 760.0,
+          "values": [
+            2432.0,
+            1672.0,
+            1711.0
+          ]
+        },
+        "dev.stageLatency.generation.p95Ms": {
+          "max": 2764.0,
+          "mean": 2525.6666666666665,
+          "min": 2346.0,
+          "range": 418.0,
+          "values": [
+            2764.0,
+            2467.0,
+            2346.0
+          ]
+        },
+        "dev.stageLatency.generation.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.judge.completed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.judge.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.judge.notRun": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.stageLatency.judge.p50Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "dev.stageLatency.judge.p95Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "dev.stageLatency.judge.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.recall.completed": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.stageLatency.recall.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.recall.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.recall.p50Ms": {
+          "max": 51.0,
+          "mean": 49.666666666666664,
+          "min": 48.0,
+          "range": 3.0,
+          "values": [
+            50.0,
+            51.0,
+            48.0
+          ]
+        },
+        "dev.stageLatency.recall.p95Ms": {
+          "max": 80.0,
+          "mean": 66.33333333333333,
+          "min": 57.0,
+          "range": 23.0,
+          "values": [
+            80.0,
+            62.0,
+            57.0
+          ]
+        },
+        "dev.stageLatency.recall.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.rerank.completed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.rerank.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.rerank.notRun": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.stageLatency.rerank.p50Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "dev.stageLatency.rerank.p95Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "dev.stageLatency.rerank.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.abstainCases": {
+          "max": 8.0,
+          "mean": 8.0,
+          "min": 8.0,
+          "range": 0.0,
+          "values": [
+            8,
+            8,
+            8
+          ]
+        },
+        "test.abstentionAccuracy": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": [
+            8,
+            8,
+            8
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.125,
+            0.125,
+            0.125
+          ],
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test.answerableCases": {
+          "max": 20.0,
+          "mean": 20.0,
+          "min": 20.0,
+          "range": 0.0,
+          "values": [
+            20,
+            20,
+            20
+          ]
+        },
+        "test.cases": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.citationAccuracy": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": [
+            14,
+            14,
+            14
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.07142857142857142,
+            0.07142857142857142,
+            0.07142857142857142
+          ],
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test.degradedCases": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "retrievalUncertainty": false,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.faithfulness": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": [
+            0,
+            0,
+            0
+          ],
+          "range": null,
+          "resolution": [
+            null,
+            null,
+            null
+          ],
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test.falseAbstentionRate": {
+          "max": 0.3,
+          "mean": 0.3,
+          "min": 0.3,
+          "n": [
+            20,
+            20,
+            20
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "values": [
+            0.3,
+            0.3,
+            0.3
+          ]
+        },
+        "test.latencyP50Ms": {
+          "max": 3850.0,
+          "mean": 2626.6666666666665,
+          "min": 1967.0,
+          "range": 1883.0,
+          "values": [
+            3850.0,
+            2063.0,
+            1967.0
+          ]
+        },
+        "test.latencyP95Ms": {
+          "max": 6317.0,
+          "mean": 3988.3333333333335,
+          "min": 2800.0,
+          "range": 3517.0,
+          "values": [
+            6317.0,
+            2848.0,
+            2800.0
+          ]
+        },
+        "test.mrr": {
+          "max": 0.7960416666666665,
+          "mean": 0.7960416666666665,
+          "min": 0.7960416666666665,
+          "n": [
+            20,
+            20,
+            20
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "retrievalUncertainty": false,
+          "values": [
+            0.7960416666666665,
+            0.7960416666666665,
+            0.7960416666666665
+          ]
+        },
+        "test.recallAt5": {
+          "max": 0.8625,
+          "mean": 0.8625,
+          "min": 0.8625,
+          "n": [
+            20,
+            20,
+            20
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "retrievalUncertainty": false,
+          "values": [
+            0.8625,
+            0.8625,
+            0.8625
+          ]
+        },
+        "test.retrievalP50Ms": {
+          "max": 1765.0,
+          "mean": 893.6666666666666,
+          "min": 456.0,
+          "range": 1309.0,
+          "values": [
+            1765.0,
+            460.0,
+            456.0
+          ]
+        },
+        "test.retrievalP95Ms": {
+          "max": 4224.0,
+          "mean": 1779.0,
+          "min": 537.0,
+          "range": 3687.0,
+          "values": [
+            4224.0,
+            576.0,
+            537.0
+          ]
+        },
+        "test.stageLatency.embedding.completed": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.stageLatency.embedding.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.embedding.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.embedding.p50Ms": {
+          "max": 1715.0,
+          "mean": 841.6666666666666,
+          "min": 400.0,
+          "range": 1315.0,
+          "values": [
+            1715.0,
+            410.0,
+            400.0
+          ]
+        },
+        "test.stageLatency.embedding.p95Ms": {
+          "max": 4178.0,
+          "mean": 1723.6666666666667,
+          "min": 488.0,
+          "range": 3690.0,
+          "values": [
+            4178.0,
+            505.0,
+            488.0
+          ]
+        },
+        "test.stageLatency.embedding.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.generation.completed": {
+          "max": 18.0,
+          "mean": 18.0,
+          "min": 18.0,
+          "range": 0.0,
+          "values": [
+            18,
+            18,
+            18
+          ]
+        },
+        "test.stageLatency.generation.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.generation.notRun": {
+          "max": 10.0,
+          "mean": 10.0,
+          "min": 10.0,
+          "range": 0.0,
+          "values": [
+            10,
+            10,
+            10
+          ]
+        },
+        "test.stageLatency.generation.p50Ms": {
+          "max": 2408.0,
+          "mean": 2063.3333333333335,
+          "min": 1839.0,
+          "range": 569.0,
+          "values": [
+            2408.0,
+            1943.0,
+            1839.0
+          ]
+        },
+        "test.stageLatency.generation.p95Ms": {
+          "max": 4391.0,
+          "mean": 3291.6666666666665,
+          "min": 2454.0,
+          "range": 1937.0,
+          "values": [
+            4391.0,
+            3030.0,
+            2454.0
+          ]
+        },
+        "test.stageLatency.generation.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.judge.completed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.judge.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.judge.notRun": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.stageLatency.judge.p50Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test.stageLatency.judge.p95Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test.stageLatency.judge.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.recall.completed": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.stageLatency.recall.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.recall.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.recall.p50Ms": {
+          "max": 51.0,
+          "mean": 50.333333333333336,
+          "min": 50.0,
+          "range": 1.0,
+          "values": [
+            50.0,
+            50.0,
+            51.0
+          ]
+        },
+        "test.stageLatency.recall.p95Ms": {
+          "max": 67.0,
+          "mean": 63.666666666666664,
+          "min": 58.0,
+          "range": 9.0,
+          "values": [
+            66.0,
+            67.0,
+            58.0
+          ]
+        },
+        "test.stageLatency.recall.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.rerank.completed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.rerank.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.rerank.notRun": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.stageLatency.rerank.p50Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test.stageLatency.rerank.p95Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test.stageLatency.rerank.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "runCount": 3,
+      "runs": [
+        {
+          "date": "2026-12-04",
+          "run": "kb-eval-v1-2026-12-04-fallback-r2/run-vector_only.json"
+        },
+        {
+          "date": "2026-12-06",
+          "run": "kb-eval-v1-2026-12-06-r2/run-vector_only.json"
+        },
+        {
+          "date": "2026-12-06",
+          "run": "kb-eval-v1-2026-12-06-r4/run-vector_only.json"
+        }
+      ],
+      "unstableCases": [
+        {
+          "caseId": "kb-eval-v1-pol-01",
+          "fields": [
+            "abstained",
+            "citationAccuracy"
+          ],
+          "origin": "unclassified",
+          "split": "dev",
+          "tags": [
+            "policy"
+          ]
+        }
+      ]
+    },
+    "vector_rerank": {
+      "countsByOrigin": {},
+      "countsByTag": {},
+      "metrics": {
+        "dev.abstainCases": {
+          "max": 3.0,
+          "mean": 3.0,
+          "min": 3.0,
+          "range": 0.0,
+          "values": [
+            3,
+            3,
+            3
+          ]
+        },
+        "dev.abstentionAccuracy": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": [
+            3,
+            3,
+            3
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "dev.answerableCases": {
+          "max": 9.0,
+          "mean": 9.0,
+          "min": 9.0,
+          "range": 0.0,
+          "values": [
+            9,
+            9,
+            9
+          ]
+        },
+        "dev.cases": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.citationAccuracy": {
+          "max": 0.9375,
+          "mean": 0.9375,
+          "min": 0.9375,
+          "n": [
+            8,
+            8,
+            8
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.125,
+            0.125,
+            0.125
+          ],
+          "values": [
+            0.9375,
+            0.9375,
+            0.9375
+          ]
+        },
+        "dev.degradedCases": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "retrievalUncertainty": false,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.faithfulness": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": [
+            0,
+            0,
+            0
+          ],
+          "range": null,
+          "resolution": [
+            null,
+            null,
+            null
+          ],
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "dev.falseAbstentionRate": {
+          "max": 0.1111111111111111,
+          "mean": 0.1111111111111111,
+          "min": 0.1111111111111111,
+          "n": [
+            9,
+            9,
+            9
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.1111111111111111,
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "values": [
+            0.1111111111111111,
+            0.1111111111111111,
+            0.1111111111111111
+          ]
+        },
+        "dev.latencyP50Ms": {
+          "max": 4876.0,
+          "mean": 3382.3333333333335,
+          "min": 2603.0,
+          "range": 2273.0,
+          "values": [
+            4876.0,
+            2603.0,
+            2668.0
+          ]
+        },
+        "dev.latencyP95Ms": {
+          "max": 7986.0,
+          "mean": 5044.333333333333,
+          "min": 3568.0,
+          "range": 4418.0,
+          "values": [
+            7986.0,
+            3568.0,
+            3579.0
+          ]
+        },
+        "dev.mrr": {
+          "max": 0.8888888888888888,
+          "mean": 0.8888888888888888,
+          "min": 0.8888888888888888,
+          "n": [
+            9,
+            9,
+            9
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.1111111111111111,
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "retrievalUncertainty": false,
+          "values": [
+            0.8888888888888888,
+            0.8888888888888888,
+            0.8888888888888888
+          ]
+        },
+        "dev.recallAt5": {
+          "max": 0.8888888888888888,
+          "mean": 0.8888888888888888,
+          "min": 0.8888888888888888,
+          "n": [
+            9,
+            9,
+            9
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.1111111111111111,
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "retrievalUncertainty": false,
+          "values": [
+            0.8888888888888888,
+            0.8888888888888888,
+            0.8888888888888888
+          ]
+        },
+        "dev.retrievalP50Ms": {
+          "max": 2968.0,
+          "mean": 1577.6666666666667,
+          "min": 882.0,
+          "range": 2086.0,
+          "values": [
+            2968.0,
+            882.0,
+            883.0
+          ]
+        },
+        "dev.retrievalP95Ms": {
+          "max": 4972.0,
+          "mean": 2534.6666666666665,
+          "min": 1054.0,
+          "range": 3918.0,
+          "values": [
+            4972.0,
+            1578.0,
+            1054.0
+          ]
+        },
+        "dev.stageLatency.embedding.completed": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.stageLatency.embedding.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.embedding.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.embedding.p50Ms": {
+          "max": 1364.0,
+          "mean": 719.3333333333334,
+          "min": 384.0,
+          "range": 980.0,
+          "values": [
+            1364.0,
+            410.0,
+            384.0
+          ]
+        },
+        "dev.stageLatency.embedding.p95Ms": {
+          "max": 3261.0,
+          "mean": 1677.6666666666667,
+          "min": 455.0,
+          "range": 2806.0,
+          "values": [
+            3261.0,
+            1317.0,
+            455.0
+          ]
+        },
+        "dev.stageLatency.embedding.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.generation.completed": {
+          "max": 9.0,
+          "mean": 9.0,
+          "min": 9.0,
+          "range": 0.0,
+          "values": [
+            9,
+            9,
+            9
+          ]
+        },
+        "dev.stageLatency.generation.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.generation.notRun": {
+          "max": 3.0,
+          "mean": 3.0,
+          "min": 3.0,
+          "range": 0.0,
+          "values": [
+            3,
+            3,
+            3
+          ]
+        },
+        "dev.stageLatency.generation.p50Ms": {
+          "max": 2780.0,
+          "mean": 2139.6666666666665,
+          "min": 1813.0,
+          "range": 967.0,
+          "values": [
+            2780.0,
+            1813.0,
+            1826.0
+          ]
+        },
+        "dev.stageLatency.generation.p95Ms": {
+          "max": 4109.0,
+          "mean": 3172.3333333333335,
+          "min": 2686.0,
+          "range": 1423.0,
+          "values": [
+            4109.0,
+            2686.0,
+            2722.0
+          ]
+        },
+        "dev.stageLatency.generation.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.judge.completed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.judge.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.judge.notRun": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.stageLatency.judge.p50Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "dev.stageLatency.judge.p95Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "dev.stageLatency.judge.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.recall.completed": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.stageLatency.recall.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.recall.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.recall.p50Ms": {
+          "max": 52.0,
+          "mean": 50.0,
+          "min": 48.0,
+          "range": 4.0,
+          "values": [
+            52.0,
+            48.0,
+            50.0
+          ]
+        },
+        "dev.stageLatency.recall.p95Ms": {
+          "max": 64.0,
+          "mean": 61.0,
+          "min": 59.0,
+          "range": 5.0,
+          "values": [
+            60.0,
+            64.0,
+            59.0
+          ]
+        },
+        "dev.stageLatency.recall.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.rerank.completed": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "range": 0.0,
+          "values": [
+            12,
+            12,
+            12
+          ]
+        },
+        "dev.stageLatency.rerank.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.rerank.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "dev.stageLatency.rerank.p50Ms": {
+          "max": 1235.0,
+          "mean": 696.6666666666666,
+          "min": 420.0,
+          "range": 815.0,
+          "values": [
+            1235.0,
+            420.0,
+            435.0
+          ]
+        },
+        "dev.stageLatency.rerank.p95Ms": {
+          "max": 3212.0,
+          "mean": 1448.0,
+          "min": 490.0,
+          "range": 2722.0,
+          "values": [
+            3212.0,
+            490.0,
+            642.0
+          ]
+        },
+        "dev.stageLatency.rerank.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.abstainCases": {
+          "max": 8.0,
+          "mean": 8.0,
+          "min": 8.0,
+          "range": 0.0,
+          "values": [
+            8,
+            8,
+            8
+          ]
+        },
+        "test.abstentionAccuracy": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": [
+            8,
+            8,
+            8
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.125,
+            0.125,
+            0.125
+          ],
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test.answerableCases": {
+          "max": 20.0,
+          "mean": 20.0,
+          "min": 20.0,
+          "range": 0.0,
+          "values": [
+            20,
+            20,
+            20
+          ]
+        },
+        "test.cases": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.citationAccuracy": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": [
+            18,
+            18,
+            18
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.05555555555555555,
+            0.05555555555555555,
+            0.05555555555555555
+          ],
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test.degradedCases": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "retrievalUncertainty": false,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.faithfulness": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": [
+            0,
+            0,
+            0
+          ],
+          "range": null,
+          "resolution": [
+            null,
+            null,
+            null
+          ],
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test.falseAbstentionRate": {
+          "max": 0.1,
+          "mean": 0.1,
+          "min": 0.1,
+          "n": [
+            20,
+            20,
+            20
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "values": [
+            0.1,
+            0.1,
+            0.1
+          ]
+        },
+        "test.latencyP50Ms": {
+          "max": 5206.0,
+          "mean": 3491.6666666666665,
+          "min": 2452.0,
+          "range": 2754.0,
+          "values": [
+            5206.0,
+            2452.0,
+            2817.0
+          ]
+        },
+        "test.latencyP95Ms": {
+          "max": 8773.0,
+          "mean": 5292.333333333333,
+          "min": 3540.0,
+          "range": 5233.0,
+          "values": [
+            8773.0,
+            3540.0,
+            3564.0
+          ]
+        },
+        "test.mrr": {
+          "max": 0.9166666666666666,
+          "mean": 0.9166666666666666,
+          "min": 0.9166666666666666,
+          "n": [
+            20,
+            20,
+            20
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "retrievalUncertainty": false,
+          "values": [
+            0.9166666666666666,
+            0.9166666666666666,
+            0.9166666666666666
+          ]
+        },
+        "test.recallAt5": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": [
+            20,
+            20,
+            20
+          ],
+          "range": 0.0,
+          "resolution": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "retrievalUncertainty": false,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test.retrievalP50Ms": {
+          "max": 3354.0,
+          "mean": 1705.0,
+          "min": 878.0,
+          "range": 2476.0,
+          "values": [
+            3354.0,
+            883.0,
+            878.0
+          ]
+        },
+        "test.retrievalP95Ms": {
+          "max": 5118.0,
+          "mean": 2358.3333333333335,
+          "min": 964.0,
+          "range": 4154.0,
+          "values": [
+            5118.0,
+            964.0,
+            993.0
+          ]
+        },
+        "test.stageLatency.embedding.completed": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.stageLatency.embedding.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.embedding.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.embedding.p50Ms": {
+          "max": 1372.0,
+          "mean": 723.0,
+          "min": 391.0,
+          "range": 981.0,
+          "values": [
+            1372.0,
+            406.0,
+            391.0
+          ]
+        },
+        "test.stageLatency.embedding.p95Ms": {
+          "max": 2768.0,
+          "mean": 1231.0,
+          "min": 444.0,
+          "range": 2324.0,
+          "values": [
+            2768.0,
+            444.0,
+            481.0
+          ]
+        },
+        "test.stageLatency.embedding.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.generation.completed": {
+          "max": 18.0,
+          "mean": 18.0,
+          "min": 18.0,
+          "range": 0.0,
+          "values": [
+            18,
+            18,
+            18
+          ]
+        },
+        "test.stageLatency.generation.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.generation.notRun": {
+          "max": 10.0,
+          "mean": 10.0,
+          "min": 10.0,
+          "range": 0.0,
+          "values": [
+            10,
+            10,
+            10
+          ]
+        },
+        "test.stageLatency.generation.p50Ms": {
+          "max": 2480.0,
+          "mean": 2185.0,
+          "min": 1984.0,
+          "range": 496.0,
+          "values": [
+            2480.0,
+            1984.0,
+            2091.0
+          ]
+        },
+        "test.stageLatency.generation.p95Ms": {
+          "max": 5417.0,
+          "mean": 4429.666666666667,
+          "min": 3872.0,
+          "range": 1545.0,
+          "values": [
+            5417.0,
+            3872.0,
+            4000.0
+          ]
+        },
+        "test.stageLatency.generation.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.judge.completed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.judge.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.judge.notRun": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.stageLatency.judge.p50Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test.stageLatency.judge.p95Ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "range": null,
+          "values": [
+            null,
+            null,
+            null
+          ]
+        },
+        "test.stageLatency.judge.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.recall.completed": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.stageLatency.recall.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.recall.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.recall.p50Ms": {
+          "max": 50.0,
+          "mean": 49.333333333333336,
+          "min": 49.0,
+          "range": 1.0,
+          "values": [
+            50.0,
+            49.0,
+            49.0
+          ]
+        },
+        "test.stageLatency.recall.p95Ms": {
+          "max": 60.0,
+          "mean": 56.666666666666664,
+          "min": 53.0,
+          "range": 7.0,
+          "values": [
+            60.0,
+            57.0,
+            53.0
+          ]
+        },
+        "test.stageLatency.recall.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.rerank.completed": {
+          "max": 28.0,
+          "mean": 28.0,
+          "min": 28.0,
+          "range": 0.0,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        "test.stageLatency.rerank.failed": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.rerank.notRun": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "test.stageLatency.rerank.p50Ms": {
+          "max": 1706.0,
+          "mean": 855.3333333333334,
+          "min": 427.0,
+          "range": 1279.0,
+          "values": [
+            1706.0,
+            427.0,
+            433.0
+          ]
+        },
+        "test.stageLatency.rerank.p95Ms": {
+          "max": 3525.0,
+          "mean": 1497.0,
+          "min": 473.0,
+          "range": 3052.0,
+          "values": [
+            3525.0,
+            493.0,
+            473.0
+          ]
+        },
+        "test.stageLatency.rerank.unmeasured": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "range": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "runCount": 3,
+      "runs": [
+        {
+          "date": "2026-12-04",
+          "run": "kb-eval-v1-2026-12-04-fallback-r2/run-vector_rerank.json"
+        },
+        {
+          "date": "2026-12-06",
+          "run": "kb-eval-v1-2026-12-06-r2/run-vector_rerank.json"
+        },
+        {
+          "date": "2026-12-06",
+          "run": "kb-eval-v1-2026-12-06-r4/run-vector_rerank.json"
+        }
+      ],
+      "unstableCases": []
+    }
+  },
+  "thresholds": [
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "citationAccuracy",
+      "range": 0.0,
+      "resolution": [
+        0.07142857142857142,
+        0.07142857142857142,
+        0.07142857142857142
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.0
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "abstentionAccuracy",
+      "range": 0.0,
+      "resolution": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.0
+    },
+    {
+      "direction": "no_increase",
+      "evaluation": "kb-eval",
+      "metricPath": "falseAbstentionRate",
+      "range": 0.0,
+      "resolution": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "recallAt5",
+      "range": 0.0,
+      "resolution": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "mrr",
+      "range": 0.0,
+      "resolution": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "citationAccuracy",
+      "range": 0.1428571428571429,
+      "resolution": [
+        0.14285714285714285,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "split": "dev",
+      "status": "tolerance_below_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.0
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "abstentionAccuracy",
+      "range": 0.0,
+      "resolution": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "split": "dev",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.0
+    },
+    {
+      "direction": "no_increase",
+      "evaluation": "kb-eval",
+      "metricPath": "falseAbstentionRate",
+      "range": 0.1111111111111111,
+      "resolution": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "split": "dev",
+      "status": "tolerance_below_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "recallAt5",
+      "range": 0.0,
+      "resolution": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "split": "dev",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "mrr",
+      "range": 0.0,
+      "resolution": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "split": "dev",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_only",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "citationAccuracy",
+      "range": 0.0,
+      "resolution": [
+        0.05555555555555555,
+        0.05555555555555555,
+        0.05555555555555555
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.0
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "abstentionAccuracy",
+      "range": 0.0,
+      "resolution": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.0
+    },
+    {
+      "direction": "no_increase",
+      "evaluation": "kb-eval",
+      "metricPath": "falseAbstentionRate",
+      "range": 0.0,
+      "resolution": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "recallAt5",
+      "range": 0.0,
+      "resolution": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "mrr",
+      "range": 0.0,
+      "resolution": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "split": "test",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "citationAccuracy",
+      "range": 0.0,
+      "resolution": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "split": "dev",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.0
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "abstentionAccuracy",
+      "range": 0.0,
+      "resolution": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "split": "dev",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.0
+    },
+    {
+      "direction": "no_increase",
+      "evaluation": "kb-eval",
+      "metricPath": "falseAbstentionRate",
+      "range": 0.0,
+      "resolution": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "split": "dev",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "recallAt5",
+      "range": 0.0,
+      "resolution": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "split": "dev",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.1
+    },
+    {
+      "direction": "no_decrease",
+      "evaluation": "kb-eval",
+      "metricPath": "mrr",
+      "range": 0.0,
+      "resolution": [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.1111111111111111
+      ],
+      "split": "dev",
+      "status": "tolerance_covers_observed_noise",
+      "strategy": "vector_rerank",
+      "tolerance": 0.1
+    }
+  ]
+}

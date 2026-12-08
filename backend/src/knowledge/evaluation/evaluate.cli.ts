@@ -8,7 +8,7 @@
  * ingested corpus. vector_rerank is refused unless KB_RERANK_URL is configured, so a degraded run is
  * never reported under the rerank label.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, open, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -51,9 +51,42 @@ async function readJsonIfPresent(file: string): Promise<unknown> {
   }
 }
 
-export async function runKnowledgeEvaluationCli(): Promise<void> {
+async function checkOutput(directory: string): Promise<void> {
+  const entries = await readdir(directory).catch((error: unknown) => {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
+    throw error;
+  });
+  if (entries.some((name) => name === "provenance.json" || /^run(?:-.+)?\.json$/iu.test(name))) {
+    throw new Error("EVAL_OUTPUT_EXISTS");
+  }
+}
+
+export async function runKnowledgeEvaluationCli(signal?: AbortSignal): Promise<void> {
+  signal?.throwIfAborted();
   if (process.argv.includes("--dataset") && (!argument("--dataset") || argument("--dataset")!.startsWith("--"))) throw new Error("EVAL_DATASET_NAME_INVALID");
   const loaded = await loadEvaluationDataset(join(BACKEND_ROOT, "data", "knowledge-eval"), argument("--dataset"));
+  const date = new Date().toISOString().slice(0, 10);
+  const directory = resolve(argument("--out") ?? join(BACKEND_ROOT, "data", "knowledge-eval", "results", `${loaded.dataset.datasetVersion}-${date}`));
+  await checkOutput(directory);
+  signal?.throwIfAborted();
+  await mkdir(directory, { recursive: true });
+  const lockPath = join(directory, ".kb-eval.lock");
+  const lock = await open(lockPath, "wx").catch((error: unknown) => {
+    if (error instanceof Error && "code" in error && error.code === "EEXIST") throw new Error("EVAL_OUTPUT_IN_USE");
+    throw error;
+  });
+  try {
+    // Another writer may have finished between the initial check and our reservation.
+    await checkOutput(directory);
+    signal?.throwIfAborted();
+    await evaluate(loaded, directory, date);
+  } finally {
+    await lock.close();
+    await unlink(lockPath);
+  }
+}
+
+async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>>, outDirectory: string, date: string): Promise<void> {
   const { dataset } = loaded;
   const config = readKnowledgeConfig();
   if (dataset.rejected.length > 0) {
@@ -70,8 +103,6 @@ export async function runKnowledgeEvaluationCli(): Promise<void> {
   });
   if (strategies.length === 0) throw new Error("No runnable strategy");
 
-  const date = new Date().toISOString().slice(0, 10);
-  const outDirectory = resolve(argument("--out") ?? join(BACKEND_ROOT, "data", "knowledge-eval", "results", `${dataset.datasetVersion}-${date}`));
   const generationModel = process.env.KB_EVAL_GENERATION_MODEL?.trim() || process.env.QWEN_CHAT_MODEL?.trim() || DEFAULT_GENERATION_MODEL;
   const judgeModel = process.argv.includes("--no-judge") ? null : process.env.KB_EVAL_JUDGE_MODEL?.trim() || "qwen-max";
   const jsonModel = (model: string) => llmGateway.createChatModel({ model, purpose: "chat", temperature: 0, responseFormat: { type: "json_object" } });
