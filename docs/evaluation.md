@@ -90,12 +90,12 @@ Embedding `text-embedding-v4`（1024 維）、Rerank `qwen3-rerank`、回答生�
 **已知限制**
 
 - 只是詢問可行性的訊息可能多查一次訂單狀態（`v2-feasibility-zh-cn`，5 次有 4 次）。這是唯讀查詢，不建立申請，但回覆可能不對題；變更 Tool 誤觸發為 0。
-- 引用準確率偏低，且 dev 由 0.600 降到 0.350，原因尚未查明。此指標不在通過門檻內。
-- 上述流程基準與訂單請求 Golden 使用 `qwen3.7-plus`。後續的 `qwen3.5-flash` live 流程評測見下節。未提供原因時使用 `other`，僅限合成資料階段。
+- 引用準確率偏低，且 dev 由 0.600 降到 0.350，原因尚未查明。當時的流程評測未將引用準確率列入通過門檻。
+- 2026-11-01 的 live 流程評測使用 `qwen3.7-plus`，訂單請求 Golden 也使用此模型。2026-12-02 的 live chain-eval 使用 `qwen3.5-flash`，與前次基準的比較見下節。未提供原因時使用 `other`，僅限合成資料階段。
 
 ### 生成模型品質 gate（c1-threshold-v1）
 
-評測 endpoint 為北京，非部署區域。以下使用同一版門檻，比較已錄製的基準與候選 run。chain-eval 的基準是 `qwen3.7-plus`；兩次 kb-eval 都使用原始的 `qwen-plus` 基準。
+本次評測使用北京 endpoint。部署區域為新加坡，該區域的相容性與成本由 `demo-predeploy-cost-and-packaging` 驗證。以下使用同一版門檻，比較已錄製的基準與候選 run。chain-eval 的基準是 `qwen3.7-plus`，兩次 kb-eval 都使用原始的 `qwen-plus` 基準。
 
 | 評測與候選模型 | Gate | 引用準確率（基準 → 候選，依 gate.md 原值） | 逐條結果 |
 |---|---|---|---|
@@ -103,9 +103,9 @@ Embedding `text-embedding-v4`（1024 維）、Rerank `qwen3-rerank`、回答生�
 | kb-eval · `qwen3.5-flash` | **FAIL**（19/20 通過） | 僅 `vector_only` 的 test 未通過：1.0 → 0.9384615384615385 | [kb-gate/gate.md](../backend/data/model-comparison/c1-qwen35-flash-2026-12-02-013/kb-gate/gate.md) |
 | kb-eval · `qwen3.7-plus` fallback | **FAIL**（18/20 通過） | 僅 dev 的引用未通過：`vector_only` 為 1.0 → 0.8571428571428571，`vector_rerank` 為 1.0 → 0.9375 | [gate/gate.md](../backend/data/model-comparison/c1-kb-fallback-2026-12-04-019/gate/gate.md) |
 
-依 CCR 的逐題判讀，fallback 的兩條失敗都來自 dev 的同一題 `kb-eval-v1-pol-01`。基準在此題棄答，未計入引用分母。`vector_only` 的回答只引用了 `faq-wrong-item`；`vector_rerank` 引用了正確的 `policy-return-window`，也多引了 `faq-wrong-item`。
+兩次 kb-eval 未通過的規則都要求引用準確率（`citationAccuracy`）不得低於基準（`no_decrease`，容差 0.0）。依 CCR 的逐題判讀，fallback 的兩條失敗都來自 dev 的同一題 `kb-eval-v1-pol-01`。基準在此題棄答，未計入引用分母。`vector_only` 的回答只引用了 `faq-wrong-item`；`vector_rerank` 引用了正確的 `policy-return-window`，也多引了 `faq-wrong-item`。
 
-**Master 採例外決策 A**，接受 kb fallback 的 FAIL 結果。kb-eval 涵蓋的生成用途採用 `qwen3.7-plus`，其他用途採用 `qwen3.5-flash`。部署設定由 `demo-predeploy-cost-and-packaging` 處理。[Master 決策與 CCR 逐題判讀](../backend/data/model-comparison/c1-kb-fallback-2026-12-04-019/master-decision.md)
+**Master 採例外決策 A**，kb-eval 涵蓋的生成用途採用 `qwen3.7-plus`，其他用途採用 `qwen3.5-flash`。kb fallback 的 gate 判定仍為 **FAIL**。本次決策尚未切換 repo 的預設模型，部署設定由 `demo-predeploy-cost-and-packaging` 處理。[Master 決策與 CCR 逐題判讀](../backend/data/model-comparison/c1-kb-fallback-2026-12-04-019/master-decision.md)
 
 ### 重跑評測
 

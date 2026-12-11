@@ -19,12 +19,12 @@ kb-eval 的計分以 `backend/src/knowledge/evaluation/{runner,scorers,stage-lat
 
 - 分母、split、失敗排除、空集合 null 與 nearest-rank percentile 沿用 TS。
 - 比率以絕對誤差 `1e-9` 比對，不使用相對誤差；計數、percentile 與其他數值要求完全相同。缺少欄位與 null 不同。
-- 所有已錄 run 均納入 pytest 與 CI parity。`src/chat_gun_eval/exceptions.json` 是具名、綁定 SHA-256 的早期 run 例外：只允許經提交紀錄證明尚未存在的摘要欄位。舊指標仍全部比較，不能豁免整份 run、篡改的檔案或放寬誤差。新增例外必須附原因、來源提交與窄化欄位清單，經審查後才可加入。
+- CI 使用上方的 `parity` 指令，重算 checkout 中 knowledge-eval、research-eval 與 commerce-eval 三個 results 目錄的 run。`src/chat_gun_eval/exceptions.json` 是具名、綁定 SHA-256 的早期 run 例外：只允許經提交紀錄證明尚未存在的摘要欄位。舊指標仍全部比較，不能豁免整份 run、篡改的檔案或放寬誤差。新增例外必須附原因、來源提交與窄化欄位清單，經審查後才可加入。
 - 比較報告展示已錄摘要；parity 是獨立的真偽檢查。發現不一致時應先調查，不應將比較報告當成已通過 parity 的證明。
 
 ## 生成模型品質 gate
 
-`gate` 對 kb-eval 或 chain-eval 做純離線的確定性判定。第一個目錄是基準 run，第二個是同類型的候選 run。以下範例比較兩次已錄製的 chain-eval：
+`gate` 讀取本機的 kb-eval 或 chain-eval 結果，依門檻做確定性判定，過程不呼叫模型或網路。第一個目錄是基準 run，第二個是同類型的候選 run。以下範例比較兩次已錄製的 chain-eval：
 
 ```sh
 uv run --locked chat-gun-eval gate \
@@ -35,7 +35,7 @@ uv run --locked chat-gun-eval gate \
 
 `--thresholds` 預設使用套件內的版本化門檻定義 [c1-threshold-v1.json](src/chat_gun_eval/c1-threshold-v1.json)，其格式見 [JSON Schema](src/chat_gun_eval/c1-threshold.schema.json)。`--expected-model` 預設為 `qwen3.5-flash`；核對 kb fallback 時使用 `--expected-model qwen3.7-plus`。
 
-`--output` 指定結果目錄，產出機器可讀的 `gate.json` 與逐條列出指標、容差和判定的 `gate.md`。結束碼為 `0`（PASS）、`1`（FAIL）、`2`（輸入錯誤）或 `3`（INCONCLUSIVE）。
+必填參數 `--output` 指定結果目錄，產出機器可讀的 `gate.json` 與逐條列出指標、容差和判定的 `gate.md`。結束碼為 `0`（PASS）、`1`（FAIL）、`2`（輸入錯誤）或 `3`（INCONCLUSIVE）。
 
 ## 品質門檻
 
