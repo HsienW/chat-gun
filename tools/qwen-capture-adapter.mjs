@@ -556,12 +556,17 @@ const SECRET_PATTERNS = Object.freeze({
     const separators = String.raw`[=.:/\-_@#?&+|]*`;
     const composite = String.raw`${separators}(?:${interpolation}${separators})+`;
     const boundary = String.raw`(?=$|[\s"',;)}\]]|\\["nrtbf])`;
+    const compoundName = String.raw`(?:api[_-]?key|access[_-]?token|refresh[_-]?token|password|client[_-]?secret)["']?`;
+    // In stream-json, an escaped newline, carriage return or tab also starts a field.
+    const nameBoundary = String.raw`(?:(?<![A-Za-z0-9])|(?<=\\[nrt]))`;
+    // A quoted JSON key inside tool output has escaped quotes around both the key and its string value.
+    const scopedName = String.raw`${nameBoundary}(?:authorization|cookie)(?:(?<keyEscape>\\)?"|')?`;
     return new RegExp(
-      String.raw`["']?(?:api[_-]?key|access[_-]?token|refresh[_-]?token|password|client[_-]?secret|authorization|cookie)["']?\s*[:=]\s*`
+      String.raw`(?:${compoundName}|${scopedName})\s*[:=]\s*`
       + String.raw`(?!null(?![^\s"',;}]))(?!\\?["'\x60]?(?:[A-Za-z]+[ \t]+)?\$\{[A-Za-z_$][\w$.?]*\}\\?(?:["'\x60]|[\s,;)}]|$))`
       + String.raw`(?!(?:true|false)${boundary})`
-      + String.raw`(?!(?:(\\?["'\x60])${composite}(?:\1${boundary}|(?=;))|${composite}${boundary}))`
-      + String.raw`["']?[^\s"',;}]{4,}`, "i",
+      + String.raw`(?!(?:(?<quote>\\?["'\x60])${composite}(?:\k<quote>${boundary}|(?=;))|${composite}${boundary}))`
+      + String.raw`(?:\k<keyEscape>"|')?[^\s"',;}]{4,}`, "i",
     );
   })(),
 });
