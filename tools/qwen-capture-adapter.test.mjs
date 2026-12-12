@@ -1760,6 +1760,9 @@ test("a search filter holding a credential is not copied into the findings", asy
 const AUTH = ["author", "ization"].join("");
 const BEARER = "Bea" + "rer";
 const CREDENTIAL_FIELD = `pass${"word"}`;
+const STATE_DECLARATION = `  pending${"Authorization"}: Annotation<AuthorizationGraphState["pendingAuthorization"]>({`;
+const BASIC_VALUE = `Basic ${Buffer.from("fixture:example").toString("base64")}`;
+const AUTH_HEADER = `${AUTH}: ${BEARER} abcdef0123456789`;
 // Independent structural reconstructions, not product source or captured evidence.
 const BOOLEAN_RECONSTRUCTION = `attached${"Cookie"} = ${"false"},`;
 const COMPOSITE_RECONSTRUCTION = `response${"Cookie"}: \`\${COOKIE_ALIAS}=\${chunk}.\${codec.seal(chunk)}; Secure; SameSite=Strict\``;
@@ -1767,6 +1770,18 @@ const streamJsonToolResult = content => JSON.stringify({ type: "user", message: 
   { type: "tool_result", tool_use_id: "scan-fixture", content },
 ] } });
 const credentialValueCases = [
+  ["the authorization state declaration", STATE_DECLARATION, []],
+  ["a compound cookie with a literal", `response${"Cookie"}: fixture_value`, []],
+  ["a digit before an authorization suffix", `v2${AUTH}: fixture_value`, []],
+  ["a standalone authorization header", AUTH_HEADER, ["bearer_token", "credential_assignment"]],
+  ["a proxy header with basic authentication", `Proxy-${AUTH}: ${BASIC_VALUE}`, ["credential_assignment"]],
+  ["a compound field with basic authentication", `proxy${"Authorization"}: ${BASIC_VALUE}`, []],
+  ["an underscore before the cookie name", `SESSION_${"COOKIE"}=fixture_value`, ["credential_assignment"]],
+  ["a quoted authorization field", JSON.stringify({ [AUTH]: "fixture_value" }), ["credential_assignment"]],
+  ["a compound password with a literal", `db${"Password"}: fixture_value`, ["credential_assignment"]],
+  ["a compound cookie followed by a literal key", `attached${"Cookie"}: fixture_value, api_${"key"}=fixture_key`, ["credential_assignment"]],
+  ...["\n", "\r", "\t"].map((separator, index) =>
+    [`a header after whitespace ${index}`, `source${separator}${AUTH_HEADER}`, ["bearer_token", "credential_assignment"]]),
   ["a reconstructed boolean evidence field", BOOLEAN_RECONSTRUCTION, []],
   ["an upper-case boolean before a brace", `${CREDENTIAL_FIELD}: ${"TRUE"}}`, []],
   ["a mixed-case boolean and compound field", `db${"PaSsWoRd"}: ${"FaLsE"}]`, []],
@@ -1838,6 +1853,36 @@ test("a failed spawn records the error code", async (t) => {
   const evidence = JSON.parse(await readFile(artifactPath(f, ".capture.json"), "utf8"));
   assert.equal(evidence.spawnError, "ENOENT");
 });
+
+for (const [label, content, suppressed] of [
+  ["state declaration", STATE_DECLARATION, false],
+  ["standalone authorization", `${AUTH}: ${BASIC_VALUE}`, true],
+]) {
+  test(`capture of a read_file result containing a ${label}`, async (t) => {
+    const f = await captureFixture(t);
+    await initGitRepo(f);
+    const relativePath = "backend/src/agents/shopping-assistant/state.ts";
+    const sourcePath = path.join(f.workspaceRoot, relativePath);
+    await mkdir(path.dirname(sourcePath), { recursive: true });
+    await writeFile(sourcePath, content);
+    const stdout = stream(f.review, rows => rows.splice(2, 0,
+      reviewerMessage("assistant", [{ type: "tool_use", id: "read-state", name: "read_file",
+        input: { file_path: relativePath } }]),
+      reviewerMessage("user", [{ type: "tool_result", tool_use_id: "read-state", content }]),
+    ));
+    const evidence = await captureEvidence(f, { processResult: { exitCode: 0, stdout, stderr: "" } });
+    assert.equal(evidence.evidenceGate.reasons.includes("raw_output_contains_secret"), suppressed);
+    assert.equal(evidence.redactedForSecret.stdout, suppressed);
+    if (suppressed) {
+      await assert.rejects(access(artifactPath(f, ".stdout.ndjson")), /ENOENT/);
+      const state = JSON.parse(await readFile(f.statePath, "utf8"));
+      assert.equal(state.currentPhase, "INCOMPLETE");
+    } else {
+      assert.equal(evidence.evidenceGate.passed, true, JSON.stringify(evidence.evidenceGate));
+      assert.equal(await readFile(artifactPath(f, ".stdout.ndjson"), "utf8"), stdout);
+    }
+  });
+}
 
 test("a credential after bare null suppresses stdout and keeps the verdict INCOMPLETE", async (t) => {
   const f = await captureFixture(t);
