@@ -382,7 +382,7 @@ export function createShoppingAssistantGraph(
       ).catch(() => undefined);
       return {
         messages: [reply(REPLIES.productUnavailable)],
-        turnEvidence: { citations: [], answerStatus: "lookup_failed" },
+        turnEvidence: { citations: [], citedCitationIds: [], answerStatus: "lookup_failed" },
         runtimeEvents: [],
       };
     }
@@ -391,7 +391,7 @@ export function createShoppingAssistantGraph(
     if (cards.length === 0) {
       return {
         messages: [reply(REPLIES.productNotFound)],
-        turnEvidence: { citations, answerStatus: "abstained" },
+        turnEvidence: { citations, citedCitationIds: [], answerStatus: "abstained" },
         runtimeEvents: [],
       };
     }
@@ -407,7 +407,7 @@ export function createShoppingAssistantGraph(
     const titles = cards.map((card) => `${card.title} [${card.citationId}]`).join("、");
     return {
       messages: [reply(`找到 ${cards.length} 項相關商品：${titles}。`)],
-      turnEvidence: { citations, answerStatus: "answered" },
+      turnEvidence: { citations, citedCitationIds: cards.map((card) => card.citationId), answerStatus: "answered" },
       runtimeEvents: emitted.runtimeEvents,
       runtimeEventCursor: emitted.runtimeEventCursor,
     };
@@ -431,7 +431,7 @@ export function createShoppingAssistantGraph(
       });
       return {
         messages: [reply(REPLIES.policyUnavailable)],
-        turnEvidence: { citations: [], answerStatus: "lookup_failed" },
+        turnEvidence: { citations: [], citedCitationIds: [], answerStatus: "lookup_failed" },
         runtimeEvents: [],
       };
     }
@@ -439,13 +439,13 @@ export function createShoppingAssistantGraph(
       await audit("shopping.policy.abstained", { promptVersion, reason: "no_source_found" });
       return {
         messages: [reply(REPLIES.policyNotCovered)],
-        turnEvidence: { citations: [], answerStatus: "abstained" },
+        turnEvidence: { citations: [], citedCitationIds: [], answerStatus: "abstained" },
         runtimeEvents: [],
       };
     }
     // Only this turn's citations count as evidence (design §4.2).
     const citations = evidenceCitations(outcome.result);
-    const ended = (answerStatus: ShoppingAnswerStatus) => ({ citations, answerStatus });
+    const ended = (answerStatus: ShoppingAnswerStatus, citedCitationIds: readonly string[] = []) => ({ citations, citedCitationIds, answerStatus });
     const prepared = await dependencies.policyAnswerStream?.prepare(config);
     const stream = prepared?.kind === "stream" ? prepared : undefined;
     const messageId = stream?.messageId;
@@ -483,7 +483,7 @@ export function createShoppingAssistantGraph(
       });
       return { messages: [reply(REPLIES.policyUnverified, messageId)], turnEvidence: ended("unverified"), runtimeEvents: [] };
     }
-    return { messages: [reply(answer.answer, messageId)], turnEvidence: ended("answered"), runtimeEvents: [] };
+    return { messages: [reply(answer.answer, messageId)], turnEvidence: ended("answered", [...new Set(verification.cited)]), runtimeEvents: [] };
   }
 
   async function respondScope(state: ShoppingAssistantState): Promise<Partial<ShoppingAssistantState>> {

@@ -138,6 +138,8 @@ export type ShoppingAnswerStatus = (typeof SHOPPING_ANSWER_STATUSES)[number];
  * Checkpoints written before `answerStatus` existed read it as undefined.
  */
 export interface ShoppingTurnEvidence {
+  /** Verified policy citations or displayed product cards, in presentation order. */
+  citedCitationIds?: readonly string[];
   citations: readonly { citationId: string; chunkId: string; sourceId: string }[];
   answerStatus?: ShoppingAnswerStatus;
 }
