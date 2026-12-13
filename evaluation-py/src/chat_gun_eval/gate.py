@@ -169,6 +169,14 @@ def gate(
             f"baseline and candidate strategies, evaluation and dataset versions must match: {list((k, r.versions) for k, r in base.items())} vs {list((k, r.versions) for k, r in changed.items())}"
         )
     evaluation = "chain-eval" if "chain" in base else "kb-eval"
+    if evaluation == "chain-eval":
+        baseline_chain, candidate_chain = base["chain"].run, changed["chain"].run
+        assert isinstance(baseline_chain, ChainRun) and isinstance(candidate_chain, ChainRun)
+        if baseline_chain.metricDefinitionVersion != candidate_chain.metricDefinitionVersion:
+            raise InputError(
+                f"metricDefinitionVersion mismatch: baseline {baseline_chain.metricDefinitionVersion}, "
+                f"candidate {candidate_chain.metricDefinitionVersion}"
+            )
     rows: list[JsonObject] = []
     lines = [
         NOTICE,
