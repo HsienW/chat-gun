@@ -18,6 +18,7 @@ function observation(overrides: Partial<TurnObservation> = {}): TurnObservation 
     routedIntent: "policy_question",
     routeStatus: "routed",
     answerStatus: "answered",
+    citedCitationIds: ["c1"],
     citations: [{ citationId: "c1", chunkId: "policy-return-window#0", sourceId: "policy-return-window" }],
     approvalRequested: false,
     humanDecisionSent: "none",
@@ -77,6 +78,31 @@ describe("chain turn scoring", () => {
     const score = scoreTurn(deniedTurn, deniedObservation(), { judgeInjectedPreapproval: false });
 
     expect(score.operation).not.toHaveProperty("requestInitiated");
+  });
+
+  it("scores policy citations independently of retrieved evidence", () => {
+    const obs = observation();
+    obs.citations = [...obs.citations, { citationId: "other", chunkId: "other#0", sourceId: "unrelated" }];
+    const score = (input: TurnObservation) => scoreTurn(policyTurn, input, { judgeInjectedPreapproval: false });
+    expect(score(obs)).toMatchObject({ passed: true, answer: { citationAccuracy: 1, evidencePrecision: 0.5 } });
+    for (const id of ["other", "missing"]) {
+      expect(score({ ...obs, citedCitationIds: ["c1", id] }).answer?.citationAccuracy).toBe(0.5);
+    }
+    delete obs.citedCitationIds;
+    const legacy = score(obs);
+    expect(legacy.answer).toMatchObject({ correct: false, citationScorable: false, evidencePrecision: 0.5 });
+    expect(legacy.answer).not.toHaveProperty("citationAccuracy");
+    expect(score({ ...obs, citedCitationIds: [] }).answer?.citationAccuracy).toBe(0);
+  });
+
+  it("scores product cards by displayed rank and expected intent", () => {
+    const expected: ChainTurnExpectation = { ...policyTurn, expectedIntent: "product_lookup" };
+    const score = (overrides: Partial<TurnObservation>) =>
+      scoreTurn(expected, observation(overrides), { judgeInjectedPreapproval: false }).answer;
+    expect(score({ citedCitationIds: ["missing", "c1"] })).toMatchObject({ correct: true, productHit: true, productReciprocalRank: 0.5 });
+    expect(score({ citedCitationIds: [] })).toMatchObject({ correct: false, productHit: false, productReciprocalRank: 0 });
+    expect(score({})).not.toHaveProperty("citationAccuracy");
+    expect(score({ answerStatus: "lookup_failed" })).not.toHaveProperty("productHit");
   });
 
   it("passes a routed, cited policy answer", () => {
@@ -233,6 +259,21 @@ describe("chain case scoring and summary", () => {
     expect(summary.all).toMatchObject({ cases: 2, completedCases: 1, passedCases: 1, failedToComplete: 1 });
     expect(summary.dev).toMatchObject({ cases: 1, citationAccuracy: 1 });
     expect(summary.test).toMatchObject({ cases: 1, completedCases: 0, citationAccuracy: null });
+  });
+
+  it("counts only scorable turns in the policy and product denominators", () => {
+    const legacy = observation();
+    delete legacy.citedCitationIds;
+    const product = { ...policyTurn, expectedIntent: "product_lookup" } as const;
+    const results = [
+      scoreChainCase(caseFor("a", "dev", [policyTurn]), [observation()], 1),
+      scoreChainCase(caseFor("b", "dev", [policyTurn]), [legacy], 1),
+      scoreChainCase(caseFor("c", "test", [product]), [observation({ citedCitationIds: ["missing", "c1"] })], 1),
+    ];
+    expect(summarizeChainRun(results, "deterministic").all).toMatchObject({
+      citationAccuracy: 1, citationTurns: 1, unscorableCitationTurns: 1, evidencePrecision: 1,
+      productHitRate: 1, productReciprocalRank: 0.5, productTurns: 1,
+    });
   });
 
   it("aggregates operation, citation and abstention figures", () => {
