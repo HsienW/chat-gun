@@ -11,7 +11,7 @@
  * and purging it afterwards (B1); without that environment it fails closed.
  * Results go to data/commerce-eval/results/<datasetVersion>-<mode>-<date>/.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,7 +22,7 @@ import { loadRawCorpus, prepareCorpus } from "../../knowledge/corpus.js";
 import { getEnv } from "../../platform/env.js";
 import { loadSyntheticOrderFixture } from "../../tools/orders/synthetic-orders.js";
 import { isChainCase, parseVersionedEvalDataset } from "./chain-case.js";
-import { chainResultDirectoryName, isChainRunPublishable, renderChainReportMarkdown, type ChainEvaluationProvenance } from "./chain-report.js";
+import { chainResultDirectoryName, createChainResultDirectory, isChainRunPublishable, renderChainReportMarkdown, type ChainEvaluationProvenance } from "./chain-report.js";
 import { DEFAULT_EXPIRE_TIMEOUT_MS, runDeterministicChainEvaluation, runLiveChainEvaluation } from "./chain-runner.js";
 import { CHAIN_SCRIPT_VERSION, SCRIPTED_RETRIEVAL_CONFIG_VERSION } from "./chain-script.js";
 import { resolveChainEvaluationPlan } from "./evaluate-options.js";
@@ -117,8 +117,9 @@ async function main(): Promise<void> {
     }
   }
 
-  const outDirectory = join(DATA_ROOT, "commerce-eval", "results", chainResultDirectoryName(dataset.datasetVersion, plan.mode, plan.date));
-  await mkdir(outDirectory, { recursive: true });
+  const outDirectory = await createChainResultDirectory(
+    join(DATA_ROOT, "commerce-eval", "results"), chainResultDirectoryName(dataset.datasetVersion, plan.mode, plan.date)
+  );
   await writeFile(join(outDirectory, "run.json"), `${JSON.stringify(run, null, 2)}\n`);
   await writeFile(join(outDirectory, "report.md"), renderChainReportMarkdown(run, provenance));
   await writeFile(join(outDirectory, "provenance.json"), `${JSON.stringify(provenance, null, 2)}\n`);

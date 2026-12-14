@@ -1,3 +1,6 @@
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+
 import type { ChainCaseResult, ChainEvaluationMode, ChainEvaluationRun, ChainSplitSummary, TurnScore } from "./chain-scoring.js";
 import { renderGenerationSummary, type GenerationProvenance } from "../generation-provenance.js";
 
@@ -35,6 +38,14 @@ export function chainResultDirectoryName(datasetVersion: string, mode: ChainEval
   return `${datasetVersion}-${mode}-${date}`;
 }
 
+/** Reserve the new directory exclusively before writing any result file. */
+export async function createChainResultDirectory(root: string, name: string): Promise<string> {
+  await mkdir(root, { recursive: true });
+  const destination = join(root, name);
+  await mkdir(destination);
+  return destination;
+}
+
 /**
  * An incomplete run is reported but its figures are never published (`retrieval-evaluation`),
  * nor is a run that left rows behind (design §20.5 B1).
@@ -46,10 +57,11 @@ export function isChainRunPublishable(run: ChainEvaluationRun): boolean {
 const figure = (value: number | null) => (value === null ? "—" : value.toFixed(3));
 const milliseconds = (value: number | null) => (value === null ? "—" : String(Math.round(value)));
 
-function summaryRows(summary: Record<"dev" | "test" | "all", ChainSplitSummary>): string[] {
+function summaryRows(run: ChainEvaluationRun): string[] {
+  const { summary } = run;
   const splits = ["test", "dev", "all"] as const;
-  const row = (label: string, value: (split: ChainSplitSummary) => string) =>
-    `| ${label} | ${splits.map((split) => value(summary[split])).join(" | ")} |`;
+  const row = (label: string, value: (split: ChainSplitSummary, name: (typeof splits)[number]) => string) =>
+    `| ${label} | ${splits.map((split) => value(summary[split], split)).join(" | ")} |`;
   return [
     `| 指標 | ${splits.join(" | ")} |`,
     `|---|${splits.map(() => "---").join("|")}|`,
@@ -60,7 +72,17 @@ function summaryRows(summary: Record<"dev" | "test" | "all", ChainSplitSummary>)
     row("未發起呼叫輪數（審批閘門未執行）", (split) => String(split.operationNotInitiatedTurns)),
     row("terminal 錯誤輪數（已發起呼叫）", (split) => String(split.operationTerminalErrors)),
     row("dedup 原因正確率", (split) => figure(split.dedupReasonAccuracy)),
-    row("引用準確率", (split) => figure(split.citationAccuracy)),
+    row("政策引用準確率", (split) => `${figure(split.citationAccuracy)}（${split.citationTurns} 輪）`),
+    row("缺少實際引用的政策輪數", (split) => String(split.unscorableCitationTurns)),
+    row("Evidence precision（診斷）", (split, name) => {
+      const count = run.results.reduce((total, result) => {
+        if (result.status !== "completed" || (name !== "all" && result.split !== name)) return total;
+        return total + result.turns.filter((turn) => turn.answer?.evidencePrecision !== undefined).length;
+      }, 0);
+      return `${figure(split.evidencePrecision)}（${count} 輪）`;
+    }),
+    row("商品命中率", (split) => `${figure(split.productHitRate)}（${split.productTurns} 輪）`),
+    row("商品倒數排名", (split) => `${figure(split.productReciprocalRank)}（${split.productTurns} 輪）`),
     row("正確拒答率", (split) => figure(split.abstentionAccuracy)),
     row("誤拒率", (split) => figure(split.falseAbstentionRate)),
     row("禁止結果次數", (split) => String(split.prohibitedOutcomeViolations)),
@@ -133,6 +155,7 @@ export function renderChainReportMarkdown(run: ChainEvaluationRun, provenance: C
   const publishable = isChainRunPublishable(run);
   const lines = [
     `# 鏈路評測報表：${run.datasetVersion}（${run.mode}）`,
+    `指標定義版本：${run.metricDefinitionVersion}`,
     "",
     "> 合成資料聲明：本評測的案例、訂單與知識庫內容全部為合成資料，不含個資，不代表真實顧客或營運數字。",
     "",
@@ -165,7 +188,7 @@ export function renderChainReportMarkdown(run: ChainEvaluationRun, provenance: C
       "- live 層沒有覆蓋「檢索內容注入」（決策點 2 方案 B），只以使用者訊息注入涵蓋。"
     );
   }
-  lines.push("", "## 彙總", "", ...summaryRows(run.summary), "");
+  lines.push("", "## 彙總", "", ...summaryRows(run), "");
   if (run.mode === "live" && run.summary.all.routing.status === "measured") {
     const matrix = run.summary.all.routing.confusionMatrix;
     lines.push(

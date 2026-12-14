@@ -35,6 +35,7 @@ type Operation = Literal[
     "cancelled_before_effect",
     "outcome_unknown",
 ]
+type MetricVersion = Literal["chain-metric-v1", "chain-metric-v2"]
 type Mode = Literal["deterministic", "live"]
 type RouteStatus = Literal["pending", "routed", "schema_invalid", "provider_error", "cancelled"]
 type AnswerStatus = Literal[
@@ -73,6 +74,10 @@ class Answer(InputModel):
     correct: bool
     falseAbstention: bool
     citationAccuracy: Omittable[Number] = None
+    citationScorable: Omittable[bool] = None
+    evidencePrecision: Omittable[Number] = None
+    productHit: Omittable[bool] = None
+    productReciprocalRank: Omittable[Number] = None
     citationJudgements: Omittable[list[Judgement]] = None
 
 
@@ -119,6 +124,7 @@ class Observation(InputModel):
     routedIntent: Intent | None
     routeStatus: RouteStatus | None
     answerStatus: AnswerStatus | None
+    citedCitationIds: Omittable[list[str]] = None
     citations: list[Evidence]
     operation: Omittable[ObservedOperation] = None
     auxiliary: Omittable[list[ObservedOperation]] = None
@@ -178,6 +184,12 @@ class Summary(InputModel):
     operationNotInitiatedTurns: Omittable[int] = None
     operationTerminalErrors: Omittable[int] = None
     dedupReasonAccuracy: Number | None
+    evidencePrecision: Number | None = None
+    productHitRate: Number | None = None
+    productReciprocalRank: Number | None = None
+    citationTurns: Omittable[int] = None
+    productTurns: Omittable[int] = None
+    unscorableCitationTurns: Omittable[int] = None
     citationAccuracy: Number | None
     abstentionAccuracy: Number | None
     falseAbstentionRate: Number | None
@@ -202,6 +214,7 @@ class Failure(InputModel):
 
 
 class ChainRun(InputModel):
+    metricDefinitionVersion: MetricVersion = "chain-metric-v1"
     mode: Mode
     evaluationRunId: Name
     datasetVersion: Name
@@ -273,7 +286,57 @@ def routing_summary(routes: list[Route], mode: Mode) -> JsonObject:
     )
 
 
-def summarize(cases: list[Completed | Failed], mode: Mode) -> JsonObject:
+def citation_metrics_v2(completed: list[Completed]) -> JsonObject:
+    citations: list[float] = []
+    precision: list[Number] = []
+    hits: list[bool] = []
+    ranks: list[Number] = []
+    unscorable = 0
+    for case in completed:
+        observed = {o.turnIndex: o for o in case.observations}
+        for turn in case.turns:
+            answer = turn.answer
+            intent = turn.route.expected
+            if (
+                not answer
+                or answer.expectedKind != "answerable"
+                or answer.answerStatus != "answered"
+                or intent not in ("policy_question", "product_lookup")
+            ):
+                continue
+            if answer.evidencePrecision is not None:
+                precision.append(answer.evidencePrecision)
+            obs = observed.get(turn.turnIndex)
+            if obs is None or obs.citedCitationIds is None:
+                unscorable += int(intent == "policy_question")
+                continue
+            if intent == "policy_question":
+                sources = {e.citationId: e.sourceId for e in obs.citations}
+                relevant = {
+                    j.citationId
+                    for j in answer.citationJudgements or []
+                    if j.relevant
+                    and j.resolvable
+                    and sources.get(j.citationId) == j.sourceId
+                    and j.citationId in sources
+                }
+                cited = set(obs.citedCitationIds)
+                citations.append(len(cited & relevant) / len(cited) if cited else 0)
+            elif answer.productHit is not None and answer.productReciprocalRank is not None:
+                hits.append(answer.productHit)
+                ranks.append(answer.productReciprocalRank)
+    return {
+        "citationAccuracy": mean(citations),
+        "citationTurns": len(citations),
+        "unscorableCitationTurns": unscorable,
+        "evidencePrecision": mean(precision),
+        "productHitRate": mean(hits),
+        "productTurns": len(hits),
+        "productReciprocalRank": mean(ranks),
+    }
+
+
+def summarize(cases: list[Completed | Failed], mode: Mode, version: MetricVersion) -> JsonObject:
     completed = [c for c in cases if isinstance(c, Completed)]
     turns = [t for c in completed for t in c.turns]
     operations = [t.operation for t in turns if t.operation]
@@ -304,12 +367,17 @@ def summarize(cases: list[Completed | Failed], mode: Mode) -> JsonObject:
         "prohibitedOutcomeViolations": sum(len(t.prohibitedOutcomes) for t in turns),
         "latencyP50Ms": percentile(latency, 0.5),
         "latencyP95Ms": percentile(latency, 0.95),
+        **(citation_metrics_v2(completed) if version == "chain-metric-v2" else {}),
     }
 
 
 def rescore(run: ChainRun) -> JsonObject:
     return {
-        split: summarize([c for c in run.results if split == "all" or c.split == split], run.mode)
+        split: summarize(
+            [c for c in run.results if split == "all" or c.split == split],
+            run.mode,
+            run.metricDefinitionVersion,
+        )
         for split in ("dev", "test", "all")
     }
 
@@ -318,6 +386,16 @@ def sample_size(run: ChainRun, split: str, metric: str) -> int:
     cases = [c for c in run.results if split == "all" or c.split == split]
     completed = [c for c in cases if isinstance(c, Completed)]
     turns = [t for c in completed for t in c.turns]
+    if run.metricDefinitionVersion == "chain-metric-v2":
+        if metric in ("citationAccuracy", "productHitRate", "productReciprocalRank"):
+            metrics = citation_metrics_v2(completed)
+            size = metrics["citationTurns" if metric == "citationAccuracy" else "productTurns"]
+            assert isinstance(size, int)
+            return size
+        if metric == "evidencePrecision":
+            return sum(
+                t.answer is not None and t.answer.evidencePrecision is not None for t in turns
+            )
     if metric.startswith("routing") or metric in ("turns", "prohibitedOutcomeViolations"):
         return len(turns)
     if metric.startswith("operation"):

@@ -455,6 +455,7 @@ describe("shopping assistant policy answers", () => {
     expect(synthesize.mock.calls[0]?.slice(0, 2)).toEqual(["退貨期限多久？", policyEvidence]);
     expect(lastText(state.messages)).toBe("可在 30 天內退貨 [c1]。");
     expect(state.turnEvidence).toEqual({
+      citedCitationIds: ["c1"],
       citations: [
         { citationId: "c1", chunkId: "policy-return-window#c1", sourceId: "policy-return-window" },
         { citationId: "c2", chunkId: "faq-where-is-my-refund#c2", sourceId: "faq-where-is-my-refund" },
@@ -602,6 +603,10 @@ describe("shopping assistant policy answers", () => {
     const first = await createShoppingAssistantGraph(dependencies, { checkpointer })
       .invoke({ messages: [new HumanMessage("退貨期限？")] }, runConfig("thread-restore", "run-1"));
     expect(first.turnEvidence?.citations).toHaveLength(2);
+    const legacy = createShoppingAssistantGraph(dependencies, { checkpointer });
+    const config = runConfig("thread-restore", "run-1");
+    await legacy.updateState(config, { turnEvidence: { citations: first.turnEvidence!.citations, answerStatus: "answered" } });
+    expect((await legacy.getState(config)).values.turnEvidence).not.toHaveProperty("citedCitationIds");
     // A fresh graph instance over the same checkpointer stands in for a restart.
     const restored = await createShoppingAssistantGraph(dependencies, { checkpointer })
       .invoke({ messages: [new HumanMessage("那個呢？")] }, runConfig("thread-restore", "run-2"));
@@ -713,6 +718,7 @@ describe("shopping assistant policy answers", () => {
 
       expect(state.turnEvidence?.answerStatus).toBe(answerStatus);
       expect(state.turnEvidence?.citations).toHaveLength(citationCount);
+      expect(state.turnEvidence?.citedCitationIds).toEqual(answerStatus === "answered" ? ["c1"] : []);
     });
 
     it.each([
@@ -744,6 +750,7 @@ describe("shopping assistant policy answers", () => {
       const state = await graph.invoke({ messages: [new HumanMessage("耳機？")] }, runConfig(`thread-product-status-${answerStatus}`));
 
       expect(state.turnEvidence?.answerStatus).toBe(answerStatus);
+      expect(state.turnEvidence?.citedCitationIds).toEqual(answerStatus === "answered" ? ["c1", "c3"] : []);
     });
 
     it("leaves turn evidence empty on a turn that answers nothing", async () => {

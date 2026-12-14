@@ -46,6 +46,7 @@ import { CHAIN_SCRIPT_VERSION, scriptedOrderCall, scriptedPolicyAnswer, scripted
 import {
   boundedModelText,
   scoreChainCase,
+  CHAIN_METRIC_VERSION,
   summarizeChainRun,
   type ChainCaseResult,
   type ChainEvaluationMode,
@@ -566,6 +567,7 @@ async function runChainEvaluation(input: ChainEvaluationInputBase, evaluationRun
         routedIntent: state.turn?.routedIntent ?? null,
         routeStatus: state.turn?.routeStatus ?? null,
         answerStatus: state.turnEvidence?.answerStatus ?? null,
+        ...(state.turnEvidence?.citedCitationIds !== undefined ? { citedCitationIds: state.turnEvidence.citedCitationIds } : {}),
         citations: state.turnEvidence?.citations ?? [],
         ...(operation
           ? {
@@ -646,6 +648,7 @@ async function runChainEvaluation(input: ChainEvaluationInputBase, evaluationRun
   return {
     mode: layer.mode,
     evaluationRunId,
+    metricDefinitionVersion: CHAIN_METRIC_VERSION,
     datasetVersion: input.datasetVersion,
     status: failedCases.length === 0 ? "completed" : "incomplete",
     failedCases,

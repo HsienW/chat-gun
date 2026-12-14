@@ -1,7 +1,11 @@
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
   chainResultDirectoryName,
+  createChainResultDirectory,
   isChainRunPublishable,
   renderChainReportMarkdown,
   type ChainEvaluationProvenance,
@@ -35,6 +39,7 @@ const provenance: ChainEvaluationProvenance = {
 function run(results: ChainCaseResult[]): ChainEvaluationRun {
   const failedCases = results.filter((result) => result.status === "failed").map((result) => result.caseId);
   return {
+    metricDefinitionVersion: "chain-metric-v2",
     mode: "deterministic",
     evaluationRunId: "chain-eval-run-1",
     datasetVersion: "chain-eval-v1",
@@ -64,6 +69,18 @@ const completedCase: ChainCaseResult = {
 };
 
 describe("chain evaluation report", () => {
+  it("refuses to overwrite an existing result directory", async () => {
+    const root = await mkdtemp(join(tmpdir(), "chain-report-"));
+    try {
+      const directory = await createChainResultDirectory(root, "run");
+      await writeFile(join(directory, "run.json"), "original");
+      await expect(createChainResultDirectory(root, "run")).rejects.toMatchObject({ code: "EEXIST" });
+      expect(await readFile(join(directory, "run.json"), "utf8")).toBe("original");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("names the result directory by dataset, mode and date", () => {
     expect(chainResultDirectoryName("chain-eval-v1", "deterministic", "2026-10-27")).toBe("chain-eval-v1-deterministic-2026-10-27");
   });
@@ -73,6 +90,7 @@ describe("chain evaluation report", () => {
 
     expect(isChainRunPublishable(run([completedCase]))).toBe(true);
     expect(report).toContain("deterministic");
+    expect(report).toContain("chain-metric-v2");
     expect(report).toContain("not_measured");
     expect(report).toContain("合成資料");
     expect(report).toContain("chain-eval-v1-policy-01");

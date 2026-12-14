@@ -77,6 +77,7 @@ def candidate(tmp_path):
 @pytest.mark.parametrize(
     "change,fragment",
     [
+        ("version", "metricDefinitionVersion"),
         ("route", "route.actual"),
         ("missing", "status"),
         ("operation", "operation.actual"),
@@ -88,6 +89,8 @@ def test_invalid_chain(candidate, change, fragment, capsys):
     data = read(p)
     if change == "missing":
         del data["results"][0]["status"]
+    elif change == "version":
+        data["metricDefinitionVersion"] = "chain-metric-future"
     elif change == "route":
         data["results"][0]["turns"][0]["route"]["actual"] = "unknown_route"
     elif change == "operation":
@@ -101,6 +104,42 @@ def test_invalid_chain(candidate, change, fragment, capsys):
     err = capsys.readouterr().err
     assert str(p) in err
     assert fragment in err or change == "missing" and "discriminator" in err
+
+
+def test_metric_version_gate(candidate, tmp_path, capsys):
+    p = candidate / "run.json"
+    data = read(p)
+    data["metricDefinitionVersion"] = "chain-metric-v2"
+    write(p, data)
+    out = tmp_path / "mismatch"
+    assert invoke(CHAIN, candidate, out) == 2
+    msg = capsys.readouterr().err
+    assert "chain-metric-v1" in msg and "chain-metric-v2" in msg
+    assert not out.exists()
+    assert invoke(candidate, candidate, tmp_path / "same") == 0
+
+
+def test_v2_missing_citations_excluded(candidate):
+    data = read(candidate / "run.json")
+    data["metricDefinitionVersion"] = "chain-metric-v2"
+    case, turn = next(
+        (case, turn)
+        for case in data["results"]
+        for turn in case.get("turns", [])
+        if turn["route"]["expected"] == "policy_question"
+        and turn.get("answer", {}).get("answerStatus") == "answered"
+    )
+    obs = next(o for o in case["observations"] if o["turnIndex"] == turn["turnIndex"])
+
+    def all_metrics():
+        return chain.rescore(chain.ChainRun.model_validate(data))["all"]
+
+    before = all_metrics()
+    assert before["citationTurns"] == 0 and before["citationAccuracy"] is None
+    obs["citedCitationIds"] = []
+    after = all_metrics()
+    assert after["citationTurns"] == 1 and after["citationAccuracy"] == 0
+    assert after["unscorableCitationTurns"] == before["unscorableCitationTurns"] - 1
 
 
 def test_chain_forward_and_tampered(candidate, capsys):
