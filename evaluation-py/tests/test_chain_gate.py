@@ -130,6 +130,7 @@ def test_v2_missing_citations_excluded(candidate):
         and turn.get("answer", {}).get("answerStatus") == "answered"
     )
     obs = next(o for o in case["observations"] if o["turnIndex"] == turn["turnIndex"])
+
     def all_metrics():
         return chain.rescore(chain.ChainRun.model_validate(data))["all"]
 

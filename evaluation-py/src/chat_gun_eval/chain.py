@@ -313,8 +313,11 @@ def citation_metrics_v2(completed: list[Completed]) -> JsonObject:
             if intent == "policy_question":
                 sources = {e.citationId: e.sourceId for e in obs.citations}
                 relevant = {
-                    j.citationId for j in answer.citationJudgements or []
-                    if j.relevant and j.resolvable and sources.get(j.citationId) == j.sourceId
+                    j.citationId
+                    for j in answer.citationJudgements or []
+                    if j.relevant
+                    and j.resolvable
+                    and sources.get(j.citationId) == j.sourceId
                     and j.citationId in sources
                 }
                 cited = set(obs.citedCitationIds)
@@ -372,7 +375,8 @@ def rescore(run: ChainRun) -> JsonObject:
     return {
         split: summarize(
             [c for c in run.results if split == "all" or c.split == split],
-            run.mode, run.metricDefinitionVersion,
+            run.mode,
+            run.metricDefinitionVersion,
         )
         for split in ("dev", "test", "all")
     }
@@ -389,7 +393,9 @@ def sample_size(run: ChainRun, split: str, metric: str) -> int:
             assert isinstance(size, int)
             return size
         if metric == "evidencePrecision":
-            return sum(t.answer is not None and t.answer.evidencePrecision is not None for t in turns)
+            return sum(
+                t.answer is not None and t.answer.evidencePrecision is not None for t in turns
+            )
     if metric.startswith("routing") or metric in ("turns", "prohibitedOutcomeViolations"):
         return len(turns)
     if metric.startswith("operation"):
