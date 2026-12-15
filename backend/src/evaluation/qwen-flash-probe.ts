@@ -8,6 +8,7 @@ export interface ProbeResult {
   capability: ProbeCapability;
   status: "passed" | "failed" | "not_executed";
   errorCode?: ProbeErrorCode;
+  providerErrorCode?: string;
 }
 export interface QwenFlashProbeSettings {
   isEnabled?: boolean;
@@ -18,8 +19,12 @@ export interface QwenFlashProbeSettings {
   signal?: AbortSignal;
 }
 const DEFAULT_PROBE_TIMEOUT_MS = 20_000;
-// Synthetic 1×1 PNG; no external image host or personal information.
-const SYNTHETIC_IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=";
+// A synthetic 64x64 grayscale image exceeds the provider minimum without personal data or an external host.
+const SYNTHETIC_IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAAAG0lEQVR4nO3BgQAAAADDoPlT3+AEVQEAAAB8AxBAAAFGOA0dAAAAAElFTkSuQmCC";
+const MAX_ERROR_BODY_BYTES = 8 * 1024;
+const providerCodeSchema = z.string().regex(/^[A-Za-z0-9_.-]{1,64}$/u);
+const rootErrorSchema = z.object({ code: providerCodeSchema });
+const nestedErrorSchema = z.object({ error: rootErrorSchema });
 const answerSchema = z.object({ ok: z.literal(true) }).strict();
 const envelopeSchema = z.object({
   choices: z.array(z.object({ message: z.object({
@@ -57,7 +62,43 @@ function validateProbeResponse(capability: ProbeCapability, payload: unknown): b
   return capability !== "thinking_off" || (parsed.data.usage?.completion_tokens_details?.reasoning_tokens ?? 0) === 0;
 }
 
-/** Returns only classifications. Never returns provider bodies, headers, keys or full URLs. */
+async function readProviderErrorCode(response: Response, signal: AbortSignal): Promise<string | undefined> {
+  if (!response.body) return undefined;
+  const reader = response.body.getReader();
+  const cancelRead = () => {
+    // Cancellation can reject if the transport already errored.
+    void reader.cancel().catch(() => undefined);
+  };
+  signal.addEventListener("abort", cancelRead, { once: true });
+  try {
+    if (signal.aborted) { cancelRead(); return undefined; }
+    const buffer = Buffer.alloc(MAX_ERROR_BODY_BYTES);
+    let length = 0;
+    while (!signal.aborted) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value.byteLength > buffer.length - length) {
+        cancelRead();
+        return undefined;
+      }
+      buffer.set(value, length);
+      length += value.byteLength;
+    }
+    if (signal.aborted) return undefined;
+    const payload: unknown = JSON.parse(buffer.toString("utf8", 0, length));
+    const nested = nestedErrorSchema.safeParse(payload);
+    if (nested.success) return nested.data.error.code;
+    const root = rootErrorSchema.safeParse(payload);
+    return root.success ? root.data.code : undefined;
+  } catch {
+    return undefined;
+  } finally {
+    signal.removeEventListener("abort", cancelRead);
+    reader.releaseLock();
+  }
+}
+
+/** Returns classifications and validated provider codes. Never returns provider bodies, headers, keys or full URLs. */
 export async function runQwenFlashProbe(settings: QwenFlashProbeSettings, fetcher: typeof fetch = fetch) {
   let host = "";
   let url: URL | undefined;
@@ -83,7 +124,13 @@ export async function runQwenFlashProbe(settings: QwenFlashProbeSettings, fetche
         body: JSON.stringify(requestBody(capability, settings.model)),
       });
       if (!response.ok) {
-        results.push({ capability, status: "failed", errorCode: [400, 404, 422, 501].includes(response.status) ? "unsupported" : "provider_error" });
+        const providerErrorCode = await readProviderErrorCode(response, signal);
+        settings.signal?.throwIfAborted();
+        results.push({
+          capability, status: "failed",
+          errorCode: [400, 404, 422, 501].includes(response.status) ? "unsupported" : "provider_error",
+          ...(providerErrorCode && { providerErrorCode }),
+        });
       } else {
         let isValid = false;
         try { isValid = validateProbeResponse(capability, await response.json()); } catch (error) {
