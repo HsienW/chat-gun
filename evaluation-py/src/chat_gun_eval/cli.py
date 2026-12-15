@@ -4,11 +4,13 @@ import argparse
 import sys
 from pathlib import Path
 
+from .bootstrap import Sampling
 from .gate import DEFAULT_THRESHOLDS, gate
 from .parity import check
 from .reader import InputError, discover, read_run
 from .repeatability import repeatability
 from .report import atomic_write, compare
+from .statistics import statistics
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     gating.add_argument("baseline", type=Path)
     gating.add_argument("candidate", type=Path)
+    gating.add_argument("--extra-baseline", type=Path, action="append")
+    gating.add_argument("--extra-candidate", type=Path, action="append")
+    gating.add_argument("--seed", type=int)
+    gating.add_argument("--historical", action="store_true")
     gating.add_argument("--thresholds", type=Path, default=DEFAULT_THRESHOLDS)
     gating.add_argument("--output", type=Path, required=True)
     repeated = commands.add_parser(
@@ -41,13 +47,39 @@ def main(argv: list[str] | None = None) -> int:
     repeated.add_argument("paths", type=Path, nargs="+")
     repeated.add_argument("--thresholds", type=Path, default=None)
     repeated.add_argument("--output", type=Path, required=True)
+    summary = commands.add_parser("stats")
+    summary.add_argument("paths", type=Path, nargs="+")
+    paired = commands.add_parser("paired")
+    paired.add_argument("--baseline", type=Path, nargs="+", required=True)
+    paired.add_argument("--candidate", type=Path, nargs="+", required=True)
+    for command in (summary, paired):
+        command.add_argument("--output", type=Path, required=True)
+        command.add_argument("--seed", type=int)
+        command.add_argument("--draws", type=int, default=10_000)
+        command.add_argument("--historical", action="store_true")
     args = parser.parse_args(argv)
     try:
+        if args.command in ("stats", "paired"):
+            return statistics(
+                args.paths if args.command == "stats" else args.baseline,
+                None if args.command == "stats" else args.candidate,
+                args.output,
+                Sampling(args.draws, args.seed),
+                args.historical,
+            )
         if args.command == "repeatability":
             return repeatability(args.paths, args.output, args.thresholds)
         if args.command == "gate":
             return gate(
-                args.baseline, args.candidate, args.thresholds, args.output, args.expected_model
+                args.baseline,
+                args.candidate,
+                args.thresholds,
+                args.output,
+                args.expected_model,
+                args.extra_baseline,
+                args.extra_candidate,
+                Sampling(seed=args.seed),
+                args.historical,
             )
         runs = [read_run(p) for p in discover(args.paths)]
         if args.command == "compare":

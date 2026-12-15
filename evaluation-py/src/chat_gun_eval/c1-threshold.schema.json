@@ -147,6 +147,174 @@
       "title": "Rule",
       "type": "object"
     },
+    "StatisticalRule": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "required": [
+                "strategy"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "evaluation": {
+                "const": "kb-eval"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "strategy": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "strategy"
+            ]
+          }
+        },
+        {
+          "else": {
+            "not": {
+              "required": [
+                "referenceValue"
+              ]
+            },
+            "properties": {
+              "tolerance": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "tolerance"
+            ]
+          },
+          "if": {
+            "properties": {
+              "direction": {
+                "const": "equals"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "tolerance"
+              ]
+            },
+            "properties": {
+              "referenceValue": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "referenceValue"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "evaluation": {
+          "enum": [
+            "kb-eval",
+            "chain-eval"
+          ],
+          "title": "Evaluation",
+          "type": "string"
+        },
+        "strategy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Strategy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "split": {
+          "enum": [
+            "dev",
+            "test",
+            "all"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "metricPath": {
+          "minLength": 1,
+          "title": "Metricpath",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "no_decrease",
+            "no_increase",
+            "equals"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "tolerance": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tolerance"
+        },
+        "referenceValue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Referencevalue"
+        },
+        "minN": {
+          "exclusiveMinimum": 0,
+          "title": "Minn",
+          "type": "integer"
+        },
+        "minRuns": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Minruns",
+          "type": "integer"
+        },
+        "decision": {
+          "default": "point",
+          "enum": [
+            "point",
+            "ci"
+          ],
+          "title": "Decision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evaluation",
+        "split",
+        "metricPath",
+        "direction",
+        "minN"
+      ],
+      "title": "StatisticalRule",
+      "type": "object"
+    },
     "Strategy": {
       "enum": [
         "vector_only",
@@ -156,6 +324,26 @@
     }
   },
   "additionalProperties": false,
+  "else": {
+    "properties": {
+      "rules": {
+        "items": {
+          "not": {
+            "required": [
+              "minN"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "version": {
+        "const": "c1-threshold-v2"
+      }
+    }
+  },
   "properties": {
     "version": {
       "minLength": 1,
@@ -164,7 +352,14 @@
     },
     "rules": {
       "items": {
-        "$ref": "#/$defs/Rule"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Rule"
+          },
+          {
+            "$ref": "#/$defs/StatisticalRule"
+          }
+        ]
       },
       "minItems": 1,
       "title": "Rules",
@@ -175,6 +370,30 @@
     "version",
     "rules"
   ],
+  "then": {
+    "properties": {
+      "rules": {
+        "items": {
+          "not": {
+            "properties": {
+              "direction": {
+                "const": "equals"
+              },
+              "decision": {
+                "const": "ci"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "required": [
+            "minN"
+          ]
+        }
+      }
+    }
+  },
   "title": "Thresholds",
   "type": "object"
 }

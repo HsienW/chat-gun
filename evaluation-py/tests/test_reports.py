@@ -172,6 +172,7 @@ def test_dependencies_and_imports_have_no_network_or_model_sdk() -> None:
         "math",
         "os",
         "pathlib",
+        "random",
         "re",
         "sys",
         "tempfile",

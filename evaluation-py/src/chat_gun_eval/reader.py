@@ -57,7 +57,7 @@ class LoadedRun:
         )
 
 
-def read_run(path: Path) -> LoadedRun:
+def read_run(path: Path, *, summary_only: bool = False) -> LoadedRun:
     path = safe_path(path)
     provenance_path = safe_path(path.parent / "provenance.json")
     try:
@@ -65,6 +65,10 @@ def read_run(path: Path) -> LoadedRun:
         shape = json.loads(raw)
         if not isinstance(shape, dict):
             raise InputError(f"{path}: <root>: expected an object")
+        if summary_only:
+            # Legacy gates consume the envelope only, never interpret per-case scores.
+            shape["results"] = []
+            raw = json.dumps(shape)
         try:
             if path.name == "run.json":
                 run: KBRun | ResearchRun | ChainRun = ChainRun.model_validate_json(raw)

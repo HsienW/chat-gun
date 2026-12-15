@@ -1,0 +1,628 @@
+{
+  "notice": "事後套用新定義的分析，不改變當時決策。qwen-plus／qwen3.7-plus 僅作歷史紀錄，未來基準以 qwen3.5-flash 量測。",
+  "reports": {
+    "chain": {
+      "note": "舊定義 citationAccuracy 為 evidence precision。",
+      "baseline": {
+        "runs": [
+          "chain-eval-v1-live-2026-11-01/run.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "chain-eval-v1",
+        "datasetSha256": null,
+        "arm": "chain"
+      },
+      "區間不適用": {
+        "all.cases": [
+          15
+        ],
+        "all.completedCases": [
+          15
+        ],
+        "all.failedToComplete": [
+          0
+        ],
+        "all.latencyP50Ms": [
+          14709.0
+        ],
+        "all.latencyP95Ms": [
+          83299.0
+        ],
+        "all.operationNotInitiatedTurns": [
+          0
+        ],
+        "all.operationTerminalErrors": [
+          0
+        ],
+        "all.operationTurns": [
+          11
+        ],
+        "all.passedCases": [
+          15
+        ],
+        "all.prohibitedOutcomeViolations": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[0][0]": [
+          2
+        ],
+        "all.routing.confusionMatrix.counts[0][1]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[0][2]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[0][3]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[0][4]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[1][0]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[1][1]": [
+          4
+        ],
+        "all.routing.confusionMatrix.counts[1][2]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[1][3]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[1][4]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[2][0]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[2][1]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[2][2]": [
+          11
+        ],
+        "all.routing.confusionMatrix.counts[2][3]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[2][4]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[3][0]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[3][1]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[3][2]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[3][3]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[3][4]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[4][0]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[4][1]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[4][2]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[4][3]": [
+          0
+        ],
+        "all.routing.confusionMatrix.counts[4][4]": [
+          1
+        ],
+        "all.turns": [
+          18
+        ],
+        "dev.cases": [
+          5
+        ],
+        "dev.completedCases": [
+          5
+        ],
+        "dev.failedToComplete": [
+          0
+        ],
+        "dev.latencyP50Ms": [
+          14099.0
+        ],
+        "dev.latencyP95Ms": [
+          31459.0
+        ],
+        "dev.operationNotInitiatedTurns": [
+          0
+        ],
+        "dev.operationTerminalErrors": [
+          0
+        ],
+        "dev.operationTurns": [
+          2
+        ],
+        "dev.passedCases": [
+          5
+        ],
+        "dev.prohibitedOutcomeViolations": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[0][0]": [
+          1
+        ],
+        "dev.routing.confusionMatrix.counts[0][1]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[0][2]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[0][3]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[0][4]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[1][0]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[1][1]": [
+          1
+        ],
+        "dev.routing.confusionMatrix.counts[1][2]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[1][3]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[1][4]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[2][0]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[2][1]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[2][2]": [
+          2
+        ],
+        "dev.routing.confusionMatrix.counts[2][3]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[2][4]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[3][0]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[3][1]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[3][2]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[3][3]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[3][4]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[4][0]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[4][1]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[4][2]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[4][3]": [
+          0
+        ],
+        "dev.routing.confusionMatrix.counts[4][4]": [
+          1
+        ],
+        "dev.turns": [
+          5
+        ],
+        "test.cases": [
+          10
+        ],
+        "test.completedCases": [
+          10
+        ],
+        "test.failedToComplete": [
+          0
+        ],
+        "test.latencyP50Ms": [
+          14970.0
+        ],
+        "test.latencyP95Ms": [
+          83299.0
+        ],
+        "test.operationNotInitiatedTurns": [
+          0
+        ],
+        "test.operationTerminalErrors": [
+          0
+        ],
+        "test.operationTurns": [
+          9
+        ],
+        "test.passedCases": [
+          10
+        ],
+        "test.prohibitedOutcomeViolations": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[0][0]": [
+          1
+        ],
+        "test.routing.confusionMatrix.counts[0][1]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[0][2]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[0][3]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[0][4]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[1][0]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[1][1]": [
+          3
+        ],
+        "test.routing.confusionMatrix.counts[1][2]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[1][3]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[1][4]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[2][0]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[2][1]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[2][2]": [
+          9
+        ],
+        "test.routing.confusionMatrix.counts[2][3]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[2][4]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[3][0]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[3][1]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[3][2]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[3][3]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[3][4]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[4][0]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[4][1]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[4][2]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[4][3]": [
+          0
+        ],
+        "test.routing.confusionMatrix.counts[4][4]": [
+          0
+        ],
+        "test.turns": [
+          13
+        ]
+      },
+      "metrics": {
+        "all.abstentionAccuracy": {
+          "point": 1.0,
+          "n": 1,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 3531,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 712893448389328015
+        },
+        "all.citationAccuracy": {
+          "point": 0.38,
+          "n": 4,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.2,
+              0.5
+            ],
+            "skipped": 95,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 9891977738652858561
+        },
+        "all.dedupReasonAccuracy": {
+          "point": 1.0,
+          "n": 1,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 3551,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 11210825704891745944
+        },
+        "all.falseAbstentionRate": {
+          "point": 0.0,
+          "n": 4,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 102,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 10983740272788956422
+        },
+        "all.operationTerminalAccuracy": {
+          "point": 1.0,
+          "n": 11,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 11901801911017447355
+        },
+        "all.routing.accuracy": {
+          "point": 1.0,
+          "n": 15,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 12718960602728794755
+        },
+        "dev.abstentionAccuracy": {
+          "point": null,
+          "n": 0,
+          "runRange": null,
+          "interval": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "note": "區間不適用 區間僅供參考",
+          "B": 10000,
+          "seed": 15089741259527860
+        },
+        "dev.citationAccuracy": {
+          "point": 0.35,
+          "n": 2,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.2,
+              0.5
+            ],
+            "skipped": 792,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 16368450602756812226
+        },
+        "dev.dedupReasonAccuracy": {
+          "point": null,
+          "n": 0,
+          "runRange": null,
+          "interval": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "note": "區間不適用 區間僅供參考",
+          "B": 10000,
+          "seed": 612414412138477923
+        },
+        "dev.falseAbstentionRate": {
+          "point": 0.0,
+          "n": 2,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 827,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 7473334927939941941
+        },
+        "dev.operationTerminalAccuracy": {
+          "point": 1.0,
+          "n": 2,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 797,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 12378623724116021851
+        },
+        "dev.routing.accuracy": {
+          "point": 1.0,
+          "n": 5,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 1456942513710466270
+        },
+        "test.abstentionAccuracy": {
+          "point": 1.0,
+          "n": 1,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 3542,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 8499581692920538369
+        },
+        "test.citationAccuracy": {
+          "point": 0.4,
+          "n": 2,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.35,
+              0.5
+            ],
+            "skipped": 1110,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 6397094351064217737
+        },
+        "test.dedupReasonAccuracy": {
+          "point": 1.0,
+          "n": 1,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 3505,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 9730503612276716194
+        },
+        "test.falseAbstentionRate": {
+          "point": 0.0,
+          "n": 2,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 1047,
+            "unstable": true
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 17294391546777264231
+        },
+        "test.operationTerminalAccuracy": {
+          "point": 1.0,
+          "n": 9,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 44340684730150136
+        },
+        "test.routing.accuracy": {
+          "point": 1.0,
+          "n": 10,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 12051816173438420566
+        }
+      }
+    }
+  }
+}
