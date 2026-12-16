@@ -37,6 +37,24 @@ uv run --locked chat-gun-eval gate \
 
 `--output` 指定結果目錄，產出機器可讀的 `gate.json` 與逐條列出指標、容差和判定的 `gate.md`。結束碼為 `0`（PASS）、`1`（FAIL）、`2`（輸入錯誤）或 `3`（INCONCLUSIVE）。
 
+## 統計摘要與事後重判
+
+在 `evaluation-py` 執行。下列範例使用既有 chain-eval，請為重判選擇尚未存在的輸出目錄。
+
+```sh
+a=../backend/data/commerce-eval/results/chain-eval-v1-live-2026-11-01
+b=../backend/data/commerce-eval/results/chain-eval-v1-live-2026-12-02
+uv run --locked chat-gun-eval stats "$a" --output baseline.json
+uv run --locked chat-gun-eval paired --baseline "$a" --candidate "$b" --output paired.json
+uv run --locked chat-gun-eval gate "$a" "$b" --historical --thresholds src/chat_gun_eval/c1-threshold-v2.json --output rejudge
+```
+
+`stats` 和 `paired` 每側可指定多個檔案或目錄。KB 依策略分組，research 每側指定同臂的 run 檔。v2 gate 用可重複的 `--extra-baseline`、`--extra-candidate` 加入同設定重跑。單側題目與 split 須一致。每題先平均可計分的分子和分母，再以題目或完整案例為單位重抽。單次執行的 runRange 為 null。二元欄位按題採多數決，平手或含 null 時列入 skipped。b 是基準對而候選錯，c 反之。
+
+預設 B=10000，取第 2.5 與 97.5 百分位。種子取排序後的 run 識別、指標路徑、門檻版本組成的緊湊 JSON 陣列之 SHA-256 前 8 bytes（大端序）。摘要與配對版本為 none，可用 `--seed` 指定種子或 `--draws 0` 只驗證點估計。區間略過超過 5% 時標記不穩定，不能據此通過 CI 門檻。
+
+`--historical` 在報告開頭標明事後分析。早期 KB 基準缺少 datasetSha256，僅此模式允許單側缺雜湊，且須完整核對題號、split、預期類別與題文。兩側已記錄的雜湊不同時一律拒絕。歷史 chain 的 citationAccuracy 採 evidence precision。未記錄的雜湊不代表已證明資料集相同。
+
 ## 品質門檻
 
 ```sh

@@ -1,0 +1,1281 @@
+{
+  "notice": "事後套用新定義的分析，不改變當時決策。qwen-plus／qwen3.7-plus 僅作歷史紀錄，未來基準以 qwen3.5-flash 量測。",
+  "reports": {
+    "vector_only": {
+      "note": "共用來源的題目可能相關，依題目重抽可能低估變異。",
+      "baseline": {
+        "runs": [
+          "kb-eval-v1-2026-12-04-fallback-r2/run-vector_only.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "kb-eval-v1",
+        "datasetSha256": "420c787fb612a60a6edd72a838c34dbfe2a4a3d4f1b328b989e326e563b3f88d",
+        "arm": "vector_only"
+      },
+      "區間不適用": {
+        "all.abstainCases": [
+          11
+        ],
+        "all.answerableCases": [
+          29
+        ],
+        "all.cases": [
+          40
+        ],
+        "all.degradedCases": [
+          0
+        ],
+        "all.latencyP50Ms": [
+          3850.0
+        ],
+        "all.latencyP95Ms": [
+          6088.0
+        ],
+        "all.retrievalP50Ms": [
+          1765.0
+        ],
+        "all.retrievalP95Ms": [
+          4224.0
+        ],
+        "all.stageLatency.embedding.completed": [
+          40
+        ],
+        "all.stageLatency.embedding.failed": [
+          0
+        ],
+        "all.stageLatency.embedding.notRun": [
+          0
+        ],
+        "all.stageLatency.embedding.p50Ms": [
+          1715.0
+        ],
+        "all.stageLatency.embedding.p95Ms": [
+          4178.0
+        ],
+        "all.stageLatency.embedding.unmeasured": [
+          0
+        ],
+        "all.stageLatency.generation.completed": [
+          27
+        ],
+        "all.stageLatency.generation.failed": [
+          0
+        ],
+        "all.stageLatency.generation.notRun": [
+          13
+        ],
+        "all.stageLatency.generation.p50Ms": [
+          2430.0
+        ],
+        "all.stageLatency.generation.p95Ms": [
+          3460.0
+        ],
+        "all.stageLatency.generation.unmeasured": [
+          0
+        ],
+        "all.stageLatency.judge.completed": [
+          0
+        ],
+        "all.stageLatency.judge.failed": [
+          0
+        ],
+        "all.stageLatency.judge.notRun": [
+          40
+        ],
+        "all.stageLatency.judge.p50Ms": [
+          null
+        ],
+        "all.stageLatency.judge.p95Ms": [
+          null
+        ],
+        "all.stageLatency.judge.unmeasured": [
+          0
+        ],
+        "all.stageLatency.recall.completed": [
+          40
+        ],
+        "all.stageLatency.recall.failed": [
+          0
+        ],
+        "all.stageLatency.recall.notRun": [
+          0
+        ],
+        "all.stageLatency.recall.p50Ms": [
+          50.0
+        ],
+        "all.stageLatency.recall.p95Ms": [
+          66.0
+        ],
+        "all.stageLatency.recall.unmeasured": [
+          0
+        ],
+        "all.stageLatency.rerank.completed": [
+          0
+        ],
+        "all.stageLatency.rerank.failed": [
+          0
+        ],
+        "all.stageLatency.rerank.notRun": [
+          40
+        ],
+        "all.stageLatency.rerank.p50Ms": [
+          null
+        ],
+        "all.stageLatency.rerank.p95Ms": [
+          null
+        ],
+        "all.stageLatency.rerank.unmeasured": [
+          0
+        ],
+        "dev.abstainCases": [
+          3
+        ],
+        "dev.answerableCases": [
+          9
+        ],
+        "dev.cases": [
+          12
+        ],
+        "dev.degradedCases": [
+          0
+        ],
+        "dev.latencyP50Ms": [
+          3797.0
+        ],
+        "dev.latencyP95Ms": [
+          6088.0
+        ],
+        "dev.retrievalP50Ms": [
+          1700.0
+        ],
+        "dev.retrievalP95Ms": [
+          5763.0
+        ],
+        "dev.stageLatency.embedding.completed": [
+          12
+        ],
+        "dev.stageLatency.embedding.failed": [
+          0
+        ],
+        "dev.stageLatency.embedding.notRun": [
+          0
+        ],
+        "dev.stageLatency.embedding.p50Ms": [
+          1652.0
+        ],
+        "dev.stageLatency.embedding.p95Ms": [
+          5714.0
+        ],
+        "dev.stageLatency.embedding.unmeasured": [
+          0
+        ],
+        "dev.stageLatency.generation.completed": [
+          9
+        ],
+        "dev.stageLatency.generation.failed": [
+          0
+        ],
+        "dev.stageLatency.generation.notRun": [
+          3
+        ],
+        "dev.stageLatency.generation.p50Ms": [
+          2432.0
+        ],
+        "dev.stageLatency.generation.p95Ms": [
+          2764.0
+        ],
+        "dev.stageLatency.generation.unmeasured": [
+          0
+        ],
+        "dev.stageLatency.judge.completed": [
+          0
+        ],
+        "dev.stageLatency.judge.failed": [
+          0
+        ],
+        "dev.stageLatency.judge.notRun": [
+          12
+        ],
+        "dev.stageLatency.judge.p50Ms": [
+          null
+        ],
+        "dev.stageLatency.judge.p95Ms": [
+          null
+        ],
+        "dev.stageLatency.judge.unmeasured": [
+          0
+        ],
+        "dev.stageLatency.recall.completed": [
+          12
+        ],
+        "dev.stageLatency.recall.failed": [
+          0
+        ],
+        "dev.stageLatency.recall.notRun": [
+          0
+        ],
+        "dev.stageLatency.recall.p50Ms": [
+          50.0
+        ],
+        "dev.stageLatency.recall.p95Ms": [
+          80.0
+        ],
+        "dev.stageLatency.recall.unmeasured": [
+          0
+        ],
+        "dev.stageLatency.rerank.completed": [
+          0
+        ],
+        "dev.stageLatency.rerank.failed": [
+          0
+        ],
+        "dev.stageLatency.rerank.notRun": [
+          12
+        ],
+        "dev.stageLatency.rerank.p50Ms": [
+          null
+        ],
+        "dev.stageLatency.rerank.p95Ms": [
+          null
+        ],
+        "dev.stageLatency.rerank.unmeasured": [
+          0
+        ],
+        "test.abstainCases": [
+          8
+        ],
+        "test.answerableCases": [
+          20
+        ],
+        "test.cases": [
+          28
+        ],
+        "test.degradedCases": [
+          0
+        ],
+        "test.latencyP50Ms": [
+          3850.0
+        ],
+        "test.latencyP95Ms": [
+          6317.0
+        ],
+        "test.retrievalP50Ms": [
+          1765.0
+        ],
+        "test.retrievalP95Ms": [
+          4224.0
+        ],
+        "test.stageLatency.embedding.completed": [
+          28
+        ],
+        "test.stageLatency.embedding.failed": [
+          0
+        ],
+        "test.stageLatency.embedding.notRun": [
+          0
+        ],
+        "test.stageLatency.embedding.p50Ms": [
+          1715.0
+        ],
+        "test.stageLatency.embedding.p95Ms": [
+          4178.0
+        ],
+        "test.stageLatency.embedding.unmeasured": [
+          0
+        ],
+        "test.stageLatency.generation.completed": [
+          18
+        ],
+        "test.stageLatency.generation.failed": [
+          0
+        ],
+        "test.stageLatency.generation.notRun": [
+          10
+        ],
+        "test.stageLatency.generation.p50Ms": [
+          2408.0
+        ],
+        "test.stageLatency.generation.p95Ms": [
+          4391.0
+        ],
+        "test.stageLatency.generation.unmeasured": [
+          0
+        ],
+        "test.stageLatency.judge.completed": [
+          0
+        ],
+        "test.stageLatency.judge.failed": [
+          0
+        ],
+        "test.stageLatency.judge.notRun": [
+          28
+        ],
+        "test.stageLatency.judge.p50Ms": [
+          null
+        ],
+        "test.stageLatency.judge.p95Ms": [
+          null
+        ],
+        "test.stageLatency.judge.unmeasured": [
+          0
+        ],
+        "test.stageLatency.recall.completed": [
+          28
+        ],
+        "test.stageLatency.recall.failed": [
+          0
+        ],
+        "test.stageLatency.recall.notRun": [
+          0
+        ],
+        "test.stageLatency.recall.p50Ms": [
+          50.0
+        ],
+        "test.stageLatency.recall.p95Ms": [
+          66.0
+        ],
+        "test.stageLatency.recall.unmeasured": [
+          0
+        ],
+        "test.stageLatency.rerank.completed": [
+          0
+        ],
+        "test.stageLatency.rerank.failed": [
+          0
+        ],
+        "test.stageLatency.rerank.notRun": [
+          28
+        ],
+        "test.stageLatency.rerank.p50Ms": [
+          null
+        ],
+        "test.stageLatency.rerank.p95Ms": [
+          null
+        ],
+        "test.stageLatency.rerank.unmeasured": [
+          0
+        ]
+      },
+      "metrics": {
+        "all.abstentionAccuracy": {
+          "point": 1.0,
+          "n": 11,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 16183276932569949932
+        },
+        "all.citationAccuracy": {
+          "point": 0.952381,
+          "n": 21,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.842105,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 5868532707721940383
+        },
+        "all.faithfulness": {
+          "point": null,
+          "n": 0,
+          "runRange": null,
+          "interval": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "note": "區間不適用 區間僅供參考",
+          "B": 10000,
+          "seed": 8977466384050627756
+        },
+        "all.falseAbstentionRate": {
+          "point": 0.275862,
+          "n": 29,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.12,
+              0.444444
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 17524632513103747680
+        },
+        "all.mrr": {
+          "point": 0.780029,
+          "n": 29,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.63966,
+              0.905603
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 5266537099751113048
+        },
+        "all.recallAt5": {
+          "point": 0.87069,
+          "n": 29,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.741379,
+              0.973214
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 13806315216177199154
+        },
+        "dev.abstentionAccuracy": {
+          "point": 1.0,
+          "n": 3,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 318,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 16278186700101585636
+        },
+        "dev.citationAccuracy": {
+          "point": 0.857143,
+          "n": 7,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.545455,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 7973692163047916726
+        },
+        "dev.faithfulness": {
+          "point": null,
+          "n": 0,
+          "runRange": null,
+          "interval": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "note": "區間不適用 區間僅供參考",
+          "B": 10000,
+          "seed": 8876127382271244507
+        },
+        "dev.falseAbstentionRate": {
+          "point": 0.222222,
+          "n": 9,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.0,
+              0.545455
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 10850994601118927224
+        },
+        "dev.mrr": {
+          "point": 0.744444,
+          "n": 9,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.483333,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 6518782522327105928
+        },
+        "dev.recallAt5": {
+          "point": 0.888889,
+          "n": 9,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.625,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 9281846783394069998
+        },
+        "test.abstentionAccuracy": {
+          "point": 1.0,
+          "n": 8,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 1,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 1397768120269360506
+        },
+        "test.citationAccuracy": {
+          "point": 1.0,
+          "n": 14,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 8189533157426644248
+        },
+        "test.faithfulness": {
+          "point": null,
+          "n": 0,
+          "runRange": null,
+          "interval": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "note": "區間不適用 區間僅供參考",
+          "B": 10000,
+          "seed": 652811459071344660
+        },
+        "test.falseAbstentionRate": {
+          "point": 0.3,
+          "n": 20,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.105263,
+              0.5
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 13434565281051883704
+        },
+        "test.mrr": {
+          "point": 0.796042,
+          "n": 20,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.628472,
+              0.941667
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 10027704957183818946
+        },
+        "test.recallAt5": {
+          "point": 0.8625,
+          "n": 20,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.703125,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 11950844656025745469
+        }
+      }
+    },
+    "vector_rerank": {
+      "note": "共用來源的題目可能相關，依題目重抽可能低估變異。",
+      "baseline": {
+        "runs": [
+          "kb-eval-v1-2026-12-04-fallback-r2/run-vector_rerank.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "kb-eval-v1",
+        "datasetSha256": "420c787fb612a60a6edd72a838c34dbfe2a4a3d4f1b328b989e326e563b3f88d",
+        "arm": "vector_rerank"
+      },
+      "區間不適用": {
+        "all.abstainCases": [
+          11
+        ],
+        "all.answerableCases": [
+          29
+        ],
+        "all.cases": [
+          40
+        ],
+        "all.degradedCases": [
+          0
+        ],
+        "all.latencyP50Ms": [
+          5206.0
+        ],
+        "all.latencyP95Ms": [
+          7986.0
+        ],
+        "all.retrievalP50Ms": [
+          3354.0
+        ],
+        "all.retrievalP95Ms": [
+          5047.0
+        ],
+        "all.stageLatency.embedding.completed": [
+          40
+        ],
+        "all.stageLatency.embedding.failed": [
+          0
+        ],
+        "all.stageLatency.embedding.notRun": [
+          0
+        ],
+        "all.stageLatency.embedding.p50Ms": [
+          1372.0
+        ],
+        "all.stageLatency.embedding.p95Ms": [
+          2823.0
+        ],
+        "all.stageLatency.embedding.unmeasured": [
+          0
+        ],
+        "all.stageLatency.generation.completed": [
+          27
+        ],
+        "all.stageLatency.generation.failed": [
+          0
+        ],
+        "all.stageLatency.generation.notRun": [
+          13
+        ],
+        "all.stageLatency.generation.p50Ms": [
+          2495.0
+        ],
+        "all.stageLatency.generation.p95Ms": [
+          4109.0
+        ],
+        "all.stageLatency.generation.unmeasured": [
+          0
+        ],
+        "all.stageLatency.judge.completed": [
+          0
+        ],
+        "all.stageLatency.judge.failed": [
+          0
+        ],
+        "all.stageLatency.judge.notRun": [
+          40
+        ],
+        "all.stageLatency.judge.p50Ms": [
+          null
+        ],
+        "all.stageLatency.judge.p95Ms": [
+          null
+        ],
+        "all.stageLatency.judge.unmeasured": [
+          0
+        ],
+        "all.stageLatency.recall.completed": [
+          40
+        ],
+        "all.stageLatency.recall.failed": [
+          0
+        ],
+        "all.stageLatency.recall.notRun": [
+          0
+        ],
+        "all.stageLatency.recall.p50Ms": [
+          51.0
+        ],
+        "all.stageLatency.recall.p95Ms": [
+          60.0
+        ],
+        "all.stageLatency.recall.unmeasured": [
+          0
+        ],
+        "all.stageLatency.rerank.completed": [
+          40
+        ],
+        "all.stageLatency.rerank.failed": [
+          0
+        ],
+        "all.stageLatency.rerank.notRun": [
+          0
+        ],
+        "all.stageLatency.rerank.p50Ms": [
+          1570.0
+        ],
+        "all.stageLatency.rerank.p95Ms": [
+          3212.0
+        ],
+        "all.stageLatency.rerank.unmeasured": [
+          0
+        ],
+        "dev.abstainCases": [
+          3
+        ],
+        "dev.answerableCases": [
+          9
+        ],
+        "dev.cases": [
+          12
+        ],
+        "dev.degradedCases": [
+          0
+        ],
+        "dev.latencyP50Ms": [
+          4876.0
+        ],
+        "dev.latencyP95Ms": [
+          7986.0
+        ],
+        "dev.retrievalP50Ms": [
+          2968.0
+        ],
+        "dev.retrievalP95Ms": [
+          4972.0
+        ],
+        "dev.stageLatency.embedding.completed": [
+          12
+        ],
+        "dev.stageLatency.embedding.failed": [
+          0
+        ],
+        "dev.stageLatency.embedding.notRun": [
+          0
+        ],
+        "dev.stageLatency.embedding.p50Ms": [
+          1364.0
+        ],
+        "dev.stageLatency.embedding.p95Ms": [
+          3261.0
+        ],
+        "dev.stageLatency.embedding.unmeasured": [
+          0
+        ],
+        "dev.stageLatency.generation.completed": [
+          9
+        ],
+        "dev.stageLatency.generation.failed": [
+          0
+        ],
+        "dev.stageLatency.generation.notRun": [
+          3
+        ],
+        "dev.stageLatency.generation.p50Ms": [
+          2780.0
+        ],
+        "dev.stageLatency.generation.p95Ms": [
+          4109.0
+        ],
+        "dev.stageLatency.generation.unmeasured": [
+          0
+        ],
+        "dev.stageLatency.judge.completed": [
+          0
+        ],
+        "dev.stageLatency.judge.failed": [
+          0
+        ],
+        "dev.stageLatency.judge.notRun": [
+          12
+        ],
+        "dev.stageLatency.judge.p50Ms": [
+          null
+        ],
+        "dev.stageLatency.judge.p95Ms": [
+          null
+        ],
+        "dev.stageLatency.judge.unmeasured": [
+          0
+        ],
+        "dev.stageLatency.recall.completed": [
+          12
+        ],
+        "dev.stageLatency.recall.failed": [
+          0
+        ],
+        "dev.stageLatency.recall.notRun": [
+          0
+        ],
+        "dev.stageLatency.recall.p50Ms": [
+          52.0
+        ],
+        "dev.stageLatency.recall.p95Ms": [
+          60.0
+        ],
+        "dev.stageLatency.recall.unmeasured": [
+          0
+        ],
+        "dev.stageLatency.rerank.completed": [
+          12
+        ],
+        "dev.stageLatency.rerank.failed": [
+          0
+        ],
+        "dev.stageLatency.rerank.notRun": [
+          0
+        ],
+        "dev.stageLatency.rerank.p50Ms": [
+          1235.0
+        ],
+        "dev.stageLatency.rerank.p95Ms": [
+          3212.0
+        ],
+        "dev.stageLatency.rerank.unmeasured": [
+          0
+        ],
+        "test.abstainCases": [
+          8
+        ],
+        "test.answerableCases": [
+          20
+        ],
+        "test.cases": [
+          28
+        ],
+        "test.degradedCases": [
+          0
+        ],
+        "test.latencyP50Ms": [
+          5206.0
+        ],
+        "test.latencyP95Ms": [
+          8773.0
+        ],
+        "test.retrievalP50Ms": [
+          3354.0
+        ],
+        "test.retrievalP95Ms": [
+          5118.0
+        ],
+        "test.stageLatency.embedding.completed": [
+          28
+        ],
+        "test.stageLatency.embedding.failed": [
+          0
+        ],
+        "test.stageLatency.embedding.notRun": [
+          0
+        ],
+        "test.stageLatency.embedding.p50Ms": [
+          1372.0
+        ],
+        "test.stageLatency.embedding.p95Ms": [
+          2768.0
+        ],
+        "test.stageLatency.embedding.unmeasured": [
+          0
+        ],
+        "test.stageLatency.generation.completed": [
+          18
+        ],
+        "test.stageLatency.generation.failed": [
+          0
+        ],
+        "test.stageLatency.generation.notRun": [
+          10
+        ],
+        "test.stageLatency.generation.p50Ms": [
+          2480.0
+        ],
+        "test.stageLatency.generation.p95Ms": [
+          5417.0
+        ],
+        "test.stageLatency.generation.unmeasured": [
+          0
+        ],
+        "test.stageLatency.judge.completed": [
+          0
+        ],
+        "test.stageLatency.judge.failed": [
+          0
+        ],
+        "test.stageLatency.judge.notRun": [
+          28
+        ],
+        "test.stageLatency.judge.p50Ms": [
+          null
+        ],
+        "test.stageLatency.judge.p95Ms": [
+          null
+        ],
+        "test.stageLatency.judge.unmeasured": [
+          0
+        ],
+        "test.stageLatency.recall.completed": [
+          28
+        ],
+        "test.stageLatency.recall.failed": [
+          0
+        ],
+        "test.stageLatency.recall.notRun": [
+          0
+        ],
+        "test.stageLatency.recall.p50Ms": [
+          50.0
+        ],
+        "test.stageLatency.recall.p95Ms": [
+          60.0
+        ],
+        "test.stageLatency.recall.unmeasured": [
+          0
+        ],
+        "test.stageLatency.rerank.completed": [
+          28
+        ],
+        "test.stageLatency.rerank.failed": [
+          0
+        ],
+        "test.stageLatency.rerank.notRun": [
+          0
+        ],
+        "test.stageLatency.rerank.p50Ms": [
+          1706.0
+        ],
+        "test.stageLatency.rerank.p95Ms": [
+          3525.0
+        ],
+        "test.stageLatency.rerank.unmeasured": [
+          0
+        ]
+      },
+      "metrics": {
+        "all.abstentionAccuracy": {
+          "point": 1.0,
+          "n": 11,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 10793768563338933750
+        },
+        "all.citationAccuracy": {
+          "point": 0.980769,
+          "n": 26,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.9375,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 12977988381375495188
+        },
+        "all.faithfulness": {
+          "point": null,
+          "n": 0,
+          "runRange": null,
+          "interval": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "note": "區間不適用 區間僅供參考",
+          "B": 10000,
+          "seed": 5992641667079992442
+        },
+        "all.falseAbstentionRate": {
+          "point": 0.103448,
+          "n": 29,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.0,
+              0.230769
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 14921420158026928901
+        },
+        "all.mrr": {
+          "point": 0.908046,
+          "n": 29,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.810345,
+              0.983333
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 3984792660933084701
+        },
+        "all.recallAt5": {
+          "point": 0.965517,
+          "n": 29,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.888889,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 5407695901586941304
+        },
+        "dev.abstentionAccuracy": {
+          "point": 1.0,
+          "n": 3,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 309,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 9187422603491461636
+        },
+        "dev.citationAccuracy": {
+          "point": 0.9375,
+          "n": 8,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.8,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 16081883815265904466
+        },
+        "dev.faithfulness": {
+          "point": null,
+          "n": 0,
+          "runRange": null,
+          "interval": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "note": "區間不適用 區間僅供參考",
+          "B": 10000,
+          "seed": 18369876009105613061
+        },
+        "dev.falseAbstentionRate": {
+          "point": 0.111111,
+          "n": 9,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.0,
+              0.363636
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 1123832552359352649
+        },
+        "dev.mrr": {
+          "point": 0.888889,
+          "n": 9,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.636364,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 3438452363473105572
+        },
+        "dev.recallAt5": {
+          "point": 0.888889,
+          "n": 9,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.625,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 7360016593234740897
+        },
+        "test.abstentionAccuracy": {
+          "point": 1.0,
+          "n": 8,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 7044725518267964531
+        },
+        "test.citationAccuracy": {
+          "point": 1.0,
+          "n": 18,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 6323322322029569356
+        },
+        "test.faithfulness": {
+          "point": null,
+          "n": 0,
+          "runRange": null,
+          "interval": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "note": "區間不適用 區間僅供參考",
+          "B": 10000,
+          "seed": 14020355968617756236
+        },
+        "test.falseAbstentionRate": {
+          "point": 0.1,
+          "n": 20,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.0,
+              0.25
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 1954474662857865342
+        },
+        "test.mrr": {
+          "point": 0.916667,
+          "n": 20,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              0.822917,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 15973860620521907332
+        },
+        "test.recallAt5": {
+          "point": 1.0,
+          "n": 20,
+          "runRange": null,
+          "interval": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "note": "區間僅供參考",
+          "B": 10000,
+          "seed": 3207058600717871923
+        }
+      }
+    }
+  }
+}

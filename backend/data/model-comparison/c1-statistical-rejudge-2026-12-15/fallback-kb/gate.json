@@ -1,0 +1,1170 @@
+{
+  "notice": "事後套用新定義的分析，不改變當時決策。qwen-plus／qwen3.7-plus 僅作歷史紀錄，未來基準以 qwen3.5-flash 量測。",
+  "note": "共用來源的題目可能相關，依題目重抽可能低估變異。",
+  "version": "c1-threshold-v2",
+  "evaluation": "kb-eval",
+  "verdict": "INCONCLUSIVE",
+  "ruleCount": 20,
+  "groups": {
+    "vector_only": {
+      "baseline": {
+        "runs": [
+          "kb-eval-v1-2026-10-27-r2/run-vector_only.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "kb-eval-v1",
+        "datasetSha256": null,
+        "arm": "vector_only"
+      },
+      "candidate": {
+        "runs": [
+          "kb-eval-v1-2026-12-04-fallback-r2/run-vector_only.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "kb-eval-v1",
+        "datasetSha256": "420c787fb612a60a6edd72a838c34dbfe2a4a3d4f1b328b989e326e563b3f88d",
+        "arm": "vector_only"
+      },
+      "alignment": {
+        "baselineOnly": [],
+        "candidateOnly": [],
+        "common": 40,
+        "hashCheck": "雜湊未完整記錄，無法驗證完整資料集"
+      },
+      "modelEvidence": [
+        {
+          "configured": {
+            "chat": "qwen3.7-plus"
+          },
+          "observed": [
+            "qwen3.7-plus"
+          ],
+          "mismatch": false
+        }
+      ]
+    },
+    "vector_rerank": {
+      "baseline": {
+        "runs": [
+          "kb-eval-v1-2026-10-27-r2/run-vector_rerank.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "kb-eval-v1",
+        "datasetSha256": null,
+        "arm": "vector_rerank"
+      },
+      "candidate": {
+        "runs": [
+          "kb-eval-v1-2026-12-04-fallback-r2/run-vector_rerank.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "kb-eval-v1",
+        "datasetSha256": "420c787fb612a60a6edd72a838c34dbfe2a4a3d4f1b328b989e326e563b3f88d",
+        "arm": "vector_rerank"
+      },
+      "alignment": {
+        "baselineOnly": [],
+        "candidateOnly": [],
+        "common": 40,
+        "hashCheck": "雜湊未完整記錄，無法驗證完整資料集"
+      },
+      "modelEvidence": [
+        {
+          "configured": {
+            "chat": "qwen3.7-plus"
+          },
+          "observed": [
+            "qwen3.7-plus"
+          ],
+          "mismatch": false
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 14,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 14,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 10333045782424038105,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 8,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 8,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 3594572760432600181,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "falseAbstentionRate",
+      "direction": "no_increase",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.3,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.105263,
+            0.5
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.3,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.105263,
+            0.5
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 15799904332872284656,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.8625,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.704545,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.8625,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.704545,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 12295540335829435504,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "test",
+      "metricPath": "mrr",
+      "direction": "no_decrease",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.796042,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.631818,
+            0.948529
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.796042,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.631818,
+            0.948529
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 15953777735270809900,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 6,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 3,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.857143,
+        "n": 7,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": -0.142857,
+      "difference": {
+        "ci95": [
+          -0.5,
+          0.0
+        ],
+        "skipped": 3,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 7204089887476426104,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 3,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 304,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 3,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 304,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 304,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 2785817431003346943,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "falseAbstentionRate",
+      "direction": "no_increase",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.333333,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.666667
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.222222,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": -0.111111,
+      "difference": {
+        "ci95": [
+          -0.333333,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 2461246685716200927,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.888889,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.625,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.888889,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.625,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 3427819213012208886,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_only",
+      "split": "dev",
+      "metricPath": "mrr",
+      "direction": "no_decrease",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.744444,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.47,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.744444,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.47,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 12022162868060605281,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 18,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 18,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 7784369404581654239,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 8,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 8,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 5487774920860710095,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "falseAbstentionRate",
+      "direction": "no_increase",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.1,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.25
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.1,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.25
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 3122085622190087006,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 1.0,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 4507618232696921277,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "test",
+      "metricPath": "mrr",
+      "direction": "no_decrease",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.916667,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.818182,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.916667,
+        "n": 20,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.818182,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 28,
+      "seed": 15001856634954889654,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 8,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.9375,
+        "n": 8,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.8,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": -0.0625,
+      "difference": {
+        "ci95": [
+          -0.2,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 2884170261382317320,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 3,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 286,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 3,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 286,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 286,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 4220762580281992880,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "falseAbstentionRate",
+      "direction": "no_increase",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.111111,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.363636
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.111111,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.363636
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 15761632319007151049,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.888889,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.636364,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.888889,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.636364,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 5320043345556582983,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "vector_rerank",
+      "split": "dev",
+      "metricPath": "mrr",
+      "direction": "no_decrease",
+      "tolerance": 0.1,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.888889,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.636364,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.888889,
+        "n": 9,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.636364,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 12,
+      "seed": 8662890089148284891,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    }
+  ]
+}

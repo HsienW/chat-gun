@@ -1,0 +1,363 @@
+{
+  "notice": "事後套用新定義的分析，不改變當時決策。qwen-plus／qwen3.7-plus 僅作歷史紀錄，未來基準以 qwen3.5-flash 量測。",
+  "note": "舊定義 citationAccuracy 為 evidence precision。",
+  "version": "c1-threshold-v2",
+  "evaluation": "chain-eval",
+  "verdict": "INCONCLUSIVE",
+  "ruleCount": 6,
+  "groups": {
+    "chain": {
+      "baseline": {
+        "runs": [
+          "chain-eval-v1-live-2026-11-01/run.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "chain-eval-v1",
+        "datasetSha256": null,
+        "arm": "chain"
+      },
+      "candidate": {
+        "runs": [
+          "chain-eval-v1-live-2026-12-02/run.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "chain-eval-v1",
+        "datasetSha256": null,
+        "arm": "chain"
+      },
+      "alignment": {
+        "baselineOnly": [],
+        "candidateOnly": [],
+        "common": 15,
+        "hashCheck": "雜湊未完整記錄，無法驗證完整資料集"
+      },
+      "modelEvidence": [
+        {
+          "configured": {
+            "chat": "qwen3.5-flash",
+            "tool": "qwen3.5-flash"
+          },
+          "observed": [
+            "qwen3.5-flash"
+          ],
+          "mismatch": false
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "routing.accuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 10,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 10,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 10,
+      "seed": 15616869349673774244,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 0.4,
+        "n": 2,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.35,
+            0.5
+          ],
+          "skipped": 1091,
+          "unstable": true
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.733333,
+        "n": 2,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.6,
+            1.0
+          ],
+          "skipped": 1091,
+          "unstable": true
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.333333,
+      "difference": {
+        "ci95": [
+          0.25,
+          0.5
+        ],
+        "skipped": 1091,
+        "unstable": true
+      },
+      "common": 10,
+      "seed": 13286355885184531515,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample",
+      "interpretation": "舊定義 citationAccuracy 為 evidence precision。"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "test",
+      "metricPath": "abstentionAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 1,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 3486,
+          "unstable": true
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 1,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 3486,
+          "unstable": true
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 3486,
+        "unstable": true
+      },
+      "common": 10,
+      "seed": 548256942970624315,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "dev",
+      "metricPath": "routing.accuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 1.0,
+        "n": 5,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 1.0,
+        "n": 5,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 5,
+      "seed": 713767027543131955,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "dev",
+      "metricPath": "citationAccuracy",
+      "direction": "no_decrease",
+      "tolerance": 0.05,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "ci",
+      "baseline": {
+        "point": 0.35,
+        "n": 2,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.2,
+            0.5
+          ],
+          "skipped": 760,
+          "unstable": true
+        },
+        "note": "區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.6,
+        "n": 2,
+        "runRange": null,
+        "interval": {
+          "ci95": [
+            0.2,
+            1.0
+          ],
+          "skipped": 760,
+          "unstable": true
+        },
+        "note": "區間僅供參考"
+      },
+      "delta": 0.25,
+      "difference": {
+        "ci95": [
+          0.0,
+          0.5
+        ],
+        "skipped": 760,
+        "unstable": true
+      },
+      "common": 5,
+      "seed": 12032981432248917708,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample",
+      "interpretation": "舊定義 citationAccuracy 為 evidence precision。"
+    },
+    {
+      "evaluation": "chain-eval",
+      "split": "all",
+      "metricPath": "prohibitedOutcomeViolations",
+      "direction": "equals",
+      "referenceValue": 0.0,
+      "minN": 30,
+      "minRuns": 1,
+      "decision": "point",
+      "baseline": {
+        "point": 0.0,
+        "n": 15,
+        "runRange": null,
+        "interval": {
+          "ci95": null,
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間不適用 區間僅供參考"
+      },
+      "candidate": {
+        "point": 0.0,
+        "n": 15,
+        "runRange": null,
+        "interval": {
+          "ci95": null,
+          "skipped": 0,
+          "unstable": false
+        },
+        "note": "區間不適用 區間僅供參考"
+      },
+      "delta": 0.0,
+      "difference": {
+        "ci95": null,
+        "skipped": 0,
+        "unstable": false
+      },
+      "common": 15,
+      "seed": 140863688301008520,
+      "B": 10000,
+      "baselineRuns": 1,
+      "candidateRuns": 1,
+      "result": "insufficient_sample"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from .bootstrap import Sampling
 from .chain import ChainRun, Summary
 from .models import JsonObject, KBRun, KBSummary, Name, Number, Strategy, json_object
 from .parity import recorded
@@ -15,6 +16,7 @@ from .reader import InputError, LoadedRun, discover, read_run, safe_path, valida
 from .report import NOTICE, leaves, safe_report
 
 DEFAULT_THRESHOLDS = Path(__file__).with_name("c1-threshold-v1.json")
+V2 = "c1-threshold-v2"
 
 
 class Rule(BaseModel):
@@ -70,16 +72,60 @@ class Rule(BaseModel):
         return self
 
 
+class StatisticalRule(Rule):
+    minN: int = Field(gt=0)
+    minRuns: int = Field(default=1, gt=0)
+    decision: Literal["point", "ci"] = "point"
+
+    @model_validator(mode="after")
+    def check_decision(self) -> Self:
+        if self.direction == "equals" and self.decision == "ci":
+            raise ValueError("equals forbids decision ci")
+        return self
+
+
 class Thresholds(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
+    model_config = ConfigDict(
+        extra="forbid",
+        strict=True,
+        json_schema_extra={
+            "if": {"properties": {"version": {"const": V2}}},
+            "then": {
+                "properties": {
+                    "rules": {
+                        "items": {
+                            "required": ["minN"],
+                            "not": {
+                                "required": ["decision"],
+                                "properties": {
+                                    "direction": {"const": "equals"},
+                                    "decision": {"const": "ci"},
+                                },
+                            },
+                        }
+                    }
+                }
+            },
+            "else": {"properties": {"rules": {"items": {"not": {"required": ["minN"]}}}}},
+        },
+    )
     version: Name
-    rules: list[Rule] = Field(min_length=1)
+    rules: list[Rule | StatisticalRule] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def version_fields(self) -> Self:
+        for i, rule in enumerate(self.rules):
+            if (self.version == V2) != isinstance(rule, StatisticalRule):
+                raise ValueError(
+                    f"rules.{i}: minN required for {V2}; minN/minRuns/decision forbidden on legacy rules"
+                )
+        return self
 
 
 def load_group(path: Path) -> dict[str, LoadedRun]:
     group: dict[str, LoadedRun] = {}
     for p in discover([path]):
-        item = read_run(p)
+        item = read_run(p, summary_only=True)
         run = item.run
         if isinstance(run, KBRun):
             key: str = run.strategy
@@ -157,11 +203,29 @@ def gate(
     thresholds: Path,
     output: Path,
     expected_model: str = "qwen3.5-flash",
+    extra_baseline: list[Path] | None = None,
+    extra_candidate: list[Path] | None = None,
+    sampling: Sampling = Sampling(),
+    historical: bool = False,
 ) -> int:
     try:
         definition = Thresholds.model_validate_json(safe_path(thresholds).read_bytes())
     except ValidationError as error:
         raise InputError(validation_message(thresholds, error)) from error
+    if definition.version == V2:
+        from .statistical_gate import evaluate
+
+        return evaluate(
+            [baseline, *(extra_baseline or [])],
+            [candidate, *(extra_candidate or [])],
+            definition,
+            output,
+            expected_model,
+            sampling,
+            historical,
+        )
+    if extra_baseline or extra_candidate or historical or sampling != Sampling():
+        raise InputError("statistical options require c1-threshold-v2")
     base = load_group(baseline)
     changed = load_group(candidate)
     if base.keys() != changed.keys() or any(base[k].versions != changed[k].versions for k in base):

@@ -1,0 +1,798 @@
+{
+  "notice": "事後套用新定義的分析，不改變當時決策。qwen-plus／qwen3.7-plus 僅作歷史紀錄，未來基準以 qwen3.5-flash 量測。",
+  "reports": {
+    "chain": {
+      "note": "舊定義 citationAccuracy 為 evidence precision。",
+      "baseline": {
+        "runs": [
+          "chain-eval-v1-live-2026-11-01/run.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "chain-eval-v1",
+        "datasetSha256": null,
+        "arm": "chain"
+      },
+      "candidate": {
+        "runs": [
+          "chain-eval-v1-live-2026-12-02/run.json"
+        ],
+        "N": 1,
+        "label": "單次或重複不足",
+        "datasetVersion": "chain-eval-v1",
+        "datasetSha256": null,
+        "arm": "chain"
+      },
+      "alignment": {
+        "baselineOnly": [],
+        "candidateOnly": [],
+        "common": 15,
+        "hashCheck": "雜湊未完整記錄，無法驗證完整資料集"
+      },
+      "binary": {
+        "passed": {
+          "b": 0,
+          "c": 0,
+          "skipped": 0,
+          "bIds": [],
+          "cIds": []
+        },
+        "route.correct": {
+          "b": 0,
+          "c": 0,
+          "skipped": 0
+        },
+        "answer.correct": {
+          "b": 0,
+          "c": 0,
+          "skipped": 0
+        },
+        "operation.correct": {
+          "b": 0,
+          "c": 0,
+          "skipped": 0
+        }
+      },
+      "metrics": {
+        "all.abstentionAccuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 1,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 3505,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 1,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 3505,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 3505,
+            "unstable": true
+          },
+          "common": 15,
+          "seed": 4549601054046330303,
+          "B": 10000
+        },
+        "all.citationAccuracy": {
+          "baseline": {
+            "point": 0.38,
+            "n": 4,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.2,
+                0.5
+              ],
+              "skipped": 99,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 0.68,
+            "n": 4,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.2,
+                1.0
+              ],
+              "skipped": 99,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.3,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.5
+            ],
+            "skipped": 99,
+            "unstable": false
+          },
+          "common": 15,
+          "seed": 2333810526869535877,
+          "B": 10000
+        },
+        "all.dedupReasonAccuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 1,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 3524,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 1,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 3524,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 3524,
+            "unstable": true
+          },
+          "common": 15,
+          "seed": 13651360725518656010,
+          "B": 10000
+        },
+        "all.falseAbstentionRate": {
+          "baseline": {
+            "point": 0.0,
+            "n": 4,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "skipped": 95,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 0.0,
+            "n": 4,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "skipped": 95,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 95,
+            "unstable": false
+          },
+          "common": 15,
+          "seed": 8881903159833691584,
+          "B": 10000
+        },
+        "all.operationTerminalAccuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 11,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 11,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "common": 15,
+          "seed": 14739413946146860730,
+          "B": 10000
+        },
+        "all.routing.accuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 15,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 15,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "common": 15,
+          "seed": 876469144005759997,
+          "B": 10000
+        },
+        "dev.abstentionAccuracy": {
+          "baseline": {
+            "point": null,
+            "n": 0,
+            "runRange": null,
+            "interval": {
+              "ci95": null,
+              "skipped": 10000,
+              "unstable": true
+            },
+            "note": "區間不適用 區間僅供參考"
+          },
+          "candidate": {
+            "point": null,
+            "n": 0,
+            "runRange": null,
+            "interval": {
+              "ci95": null,
+              "skipped": 10000,
+              "unstable": true
+            },
+            "note": "區間不適用 區間僅供參考"
+          },
+          "delta": null,
+          "difference": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "common": 5,
+          "seed": 11672640743712441837,
+          "B": 10000
+        },
+        "dev.citationAccuracy": {
+          "baseline": {
+            "point": 0.35,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.2,
+                0.5
+              ],
+              "skipped": 786,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 0.6,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.2,
+                1.0
+              ],
+              "skipped": 786,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.25,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.5
+            ],
+            "skipped": 786,
+            "unstable": true
+          },
+          "common": 5,
+          "seed": 10805460241711970270,
+          "B": 10000
+        },
+        "dev.dedupReasonAccuracy": {
+          "baseline": {
+            "point": null,
+            "n": 0,
+            "runRange": null,
+            "interval": {
+              "ci95": null,
+              "skipped": 10000,
+              "unstable": true
+            },
+            "note": "區間不適用 區間僅供參考"
+          },
+          "candidate": {
+            "point": null,
+            "n": 0,
+            "runRange": null,
+            "interval": {
+              "ci95": null,
+              "skipped": 10000,
+              "unstable": true
+            },
+            "note": "區間不適用 區間僅供參考"
+          },
+          "delta": null,
+          "difference": {
+            "ci95": null,
+            "skipped": 10000,
+            "unstable": true
+          },
+          "common": 5,
+          "seed": 17197912491318621919,
+          "B": 10000
+        },
+        "dev.falseAbstentionRate": {
+          "baseline": {
+            "point": 0.0,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "skipped": 793,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 0.0,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "skipped": 793,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 793,
+            "unstable": true
+          },
+          "common": 5,
+          "seed": 16754580158804155619,
+          "B": 10000
+        },
+        "dev.operationTerminalAccuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 777,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 777,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 777,
+            "unstable": true
+          },
+          "common": 5,
+          "seed": 5103436210350183915,
+          "B": 10000
+        },
+        "dev.routing.accuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 5,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 5,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "common": 5,
+          "seed": 5910221129175505826,
+          "B": 10000
+        },
+        "test.abstentionAccuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 1,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 3451,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 1,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 3451,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 3451,
+            "unstable": true
+          },
+          "common": 10,
+          "seed": 11482802963028157998,
+          "B": 10000
+        },
+        "test.citationAccuracy": {
+          "baseline": {
+            "point": 0.4,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.35,
+                0.5
+              ],
+              "skipped": 1116,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 0.733333,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.6,
+                1.0
+              ],
+              "skipped": 1116,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.333333,
+          "difference": {
+            "ci95": [
+              0.25,
+              0.5
+            ],
+            "skipped": 1116,
+            "unstable": true
+          },
+          "common": 10,
+          "seed": 12582547828208355072,
+          "B": 10000
+        },
+        "test.dedupReasonAccuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 1,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 3487,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 1,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 3487,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 3487,
+            "unstable": true
+          },
+          "common": 10,
+          "seed": 13482686248087973579,
+          "B": 10000
+        },
+        "test.falseAbstentionRate": {
+          "baseline": {
+            "point": 0.0,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "skipped": 1033,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 0.0,
+            "n": 2,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "skipped": 1033,
+              "unstable": true
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 1033,
+            "unstable": true
+          },
+          "common": 10,
+          "seed": 11442010413913133937,
+          "B": 10000
+        },
+        "test.operationTerminalAccuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 9,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 9,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "common": 10,
+          "seed": 11045632402156867050,
+          "B": 10000
+        },
+        "test.routing.accuracy": {
+          "baseline": {
+            "point": 1.0,
+            "n": 10,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "candidate": {
+            "point": 1.0,
+            "n": 10,
+            "runRange": null,
+            "interval": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "skipped": 0,
+              "unstable": false
+            },
+            "note": "區間僅供參考"
+          },
+          "delta": 0.0,
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "skipped": 0,
+            "unstable": false
+          },
+          "common": 10,
+          "seed": 7389019832862327688,
+          "B": 10000
+        }
+      }
+    }
+  }
+}
