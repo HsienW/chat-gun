@@ -30,6 +30,10 @@ describe("opt-in Qwen compatibility probe", () => {
     const image = JSON.stringify(bodies[3]).match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/u)![1]!;
     const png = Buffer.from(image, "base64");
     expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(JSON.stringify(bodies[3])).not.toMatch(/https?:\/\//u);
+    expect(png.toString("ascii", 12, 16)).toBe("IHDR");
+    expect(png.readUInt32BE(16)).toBeGreaterThanOrEqual(64);
+    expect(png.readUInt32BE(20)).toBeGreaterThanOrEqual(64);
     for (let offset = 8; offset < png.length;) {
       const length = png.readUInt32BE(offset);
       let crc = 0xffffffff;
@@ -43,6 +47,78 @@ describe("opt-in Qwen compatibility probe", () => {
     expect(evidence.endpointHost).toBe("example.test");
     expect(JSON.stringify(evidence)).not.toMatch(/fake-secret|hidden|tool_calls|Authorization/u);
   });
+  it.each([
+    [400, { error: { code: "invalid_parameter_error", message: "fake-secret" }, code: "Other" }, "unsupported", "invalid_parameter_error"],
+    [500, { code: "InternalError", message: "fake-secret" }, "provider_error", "InternalError"],
+  ] as const)("retains only the provider code for HTTP %i", async (status, payload, errorCode, providerErrorCode) => {
+    const evidence = await runQwenFlashProbe(settings, async () =>
+      Response.json(payload, { status, headers: { "x-provider-debug": "fake-secret" } }));
+    expect(evidence.results[0]).toEqual({ capability: "text", status: "failed", errorCode, providerErrorCode });
+    expect(JSON.stringify(evidence)).not.toMatch(/fake-secret|Authorization|x-provider-debug|message/u);
+  });
+
+  it.each([
+    "not JSON", "{}", '{"code":42}', '{"code":"bad code"}',
+    JSON.stringify({ code: "A".repeat(65) }),
+    JSON.stringify({ code: "Valid", message: "\u754c".repeat(3000) }),
+  ])("omits unusable codes and continues", async (body) => {
+    const fetcher = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => validResponse(JSON.parse(String(init?.body))))
+      .mockResolvedValueOnce(new Response(body, { status: 422 }));
+    const { results } = await runQwenFlashProbe(settings, fetcher);
+    expect(results[0]).toEqual({ capability: "text", status: "failed", errorCode: "unsupported" });
+    expect(results.slice(1).every((entry) => entry.status === "passed")).toBe(true);
+  });
+
+  it("accepts exactly 8 KiB and cancels the stream on the first excess byte", async () => {
+    const code = "A".repeat(64);
+    const limitBody = new TextEncoder().encode(JSON.stringify({ code }).padEnd(8192));
+    const cancel = vi.fn();
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(limitBody);
+        controller.enqueue(new Uint8Array(1));
+      },
+      cancel,
+    });
+    const fetcher = vi.fn(async () => validResponse({}))
+      .mockResolvedValueOnce(new Response(limitBody, { status: 404 }))
+      .mockResolvedValueOnce(new Response(stream, { status: 501 }));
+    const { results } = await runQwenFlashProbe(settings, fetcher);
+    expect(results[0]).toEqual({ capability: "text", status: "failed", errorCode: "unsupported", providerErrorCode: code });
+    expect(results[1]).toEqual({ capability: "json_object", status: "failed", errorCode: "unsupported" });
+    expect(cancel).toHaveBeenCalledOnce();
+  });
+
+  it.each(["timeout", "cancel"] as const)("handles %s during an error body read", async (mode) => {
+    vi.useFakeTimers();
+    try {
+      const controller = new AbortController();
+      let started!: () => void;
+      const reading = new Promise<void>((resolve) => { started = resolve; });
+      const cancel = vi.fn();
+      const body = new ReadableStream<Uint8Array>({ pull: started, cancel }, { highWaterMark: 0 });
+      const fetcher = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => validResponse(JSON.parse(String(init?.body))))
+        .mockResolvedValueOnce(validResponse({}))
+        .mockResolvedValueOnce(new Response(body, { status: 400 }));
+      const pending = runQwenFlashProbe({ ...settings, signal: controller.signal }, fetcher);
+      await reading;
+      if (mode === "cancel") controller.abort();
+      else await vi.advanceTimersByTimeAsync(settings.timeoutMs);
+      const { results } = await pending;
+      expect(cancel).toHaveBeenCalledOnce();
+      expect(results[0]?.status).toBe("passed");
+      if (mode === "cancel") {
+        expect(fetcher).toHaveBeenCalledTimes(2);
+        for (const entry of results.slice(1)) {
+          expect(entry).toEqual({ capability: entry.capability, status: "not_executed", errorCode: "cancelled" });
+        }
+      } else {
+        expect(results[1]).toEqual({ capability: "json_object", status: "failed", errorCode: "unsupported" });
+        expect(results.slice(2).every((entry) => entry.status === "passed")).toBe(true);
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
   it("continues after provider, unsupported, schema and timeout failures", async () => {
     let index = 0;
     const evidence = await runQwenFlashProbe(settings, async (_url, init) => {
