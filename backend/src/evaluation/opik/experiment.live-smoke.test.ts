@@ -1,6 +1,7 @@
 /**
  * Opt-in hosted Opik evaluation.
  *
+ * Run twice in separate processes, setting QWEN_RESEARCH_MODEL to A then B.
  * Required:
  * RUN_OPIK_EVALUATION=true
  * OPIK_ENABLED=true
@@ -30,7 +31,7 @@ function requireEnv(name: string): string {
 
 describe.runIf(liveEvaluationEnabled)("hosted Opik evaluation", () => {
   it(
-    "runs two versioned experiments with different agent models",
+    "runs the configured model and rejects the other comparison model",
     async () => {
       const runtime = getAgentRuntimeConfig();
       if (
@@ -88,68 +89,39 @@ describe.runIf(liveEvaluationEnabled)("hosted Opik evaluation", () => {
       );
       const loadDataset = createPinnedDatasetLoader(dataset);
 
-      const first = await runExperiment(
-        {
-          ...common,
-          agentConfig: {
-            model: modelA,
-            provider: "qwen",
-            promptVersion: "weather-agent-v1-a",
-          },
-          metrics: createMetrics(),
-        },
-        { loadDataset }
-      );
-      const second = await runExperiment(
-        {
-          ...common,
-          agentConfig: {
-            model: modelB,
-            provider: "qwen",
-            promptVersion: "weather-agent-v1-b",
-          },
-          metrics: createMetrics(),
-        },
-        { loadDataset }
-      );
-
-      expect(first.datasetVersion).toBe("v1.0.0");
-      expect(second.datasetVersion).toBe("v1.0.0");
-      expect(first.agentConfig.model).not.toBe(second.agentConfig.model);
-      expect(first.traceIds.length).toBeGreaterThan(0);
-      expect(second.traceIds.length).toBeGreaterThan(0);
-      expect(first.hostedStatus).toBe("SUCCEEDED");
-      expect(second.hostedStatus).toBe("SUCCEEDED");
-      if (
-        first.hostedStatus !== "SUCCEEDED" ||
-        second.hostedStatus !== "SUCCEEDED"
-      ) {
-        throw new Error("Hosted Opik experiments must be created");
-      }
-      expect(first.hostedExperimentId).toBeTruthy();
-      expect(second.hostedExperimentId).toBeTruthy();
-      expect(first.hostedExperimentId).not.toBe(second.hostedExperimentId);
-      expect(first.hostedExperimentUrl).toBeTruthy();
-      expect(second.hostedExperimentUrl).toBeTruthy();
+      const model = requireEnv("QWEN_RESEARCH_MODEL");
+      if (model !== modelA && model !== modelB) throw new Error("Set QWEN_RESEARCH_MODEL to comparison model A or B");
+      const run = (declared: string) => runExperiment({
+        ...common,
+        agentConfig: { model: declared, provider: "qwen", promptVersion: "weather-agent-v1" },
+        metrics: createMetrics(),
+      }, { loadDataset });
+      await expect(run(model === modelA ? modelB : modelA)).rejects.toThrow(/configured research model/);
+      const result = await run(model);
+      expect(result.datasetVersion).toBe("v1.0.0");
+      expect(result.agentConfig.model).toBe(model);
+      expect(result.traceIds.length).toBeGreaterThan(0);
+      expect(result.hostedStatus).toBe("SUCCEEDED");
+      if (result.hostedStatus !== "SUCCEEDED") throw new Error("Hosted Opik experiment must be created");
+      expect(result.hostedExperimentId).toBeTruthy();
+      expect(result.hostedExperimentUrl).toBeTruthy();
       const expectedCompletedItems = Math.min(maxItems, dataset.items.length);
-      for (const result of [first, second]) {
-        const completedItems = result.items.filter(
-          (item) => item.status === "COMPLETED"
+      const completedItems = result.items.filter(
+        (item) => item.status === "COMPLETED"
+      );
+      expect(completedItems).toHaveLength(expectedCompletedItems);
+      for (const item of completedItems) {
+        const toolCallScore = item.metrics.find(
+          (metric) => metric.name === "tool_call_correctness"
         );
-        expect(completedItems).toHaveLength(expectedCompletedItems);
-        for (const item of completedItems) {
-          const toolCallScore = item.metrics.find(
-            (metric) => metric.name === "tool_call_correctness"
-          );
-          expect(toolCallScore?.value).toBeGreaterThan(0);
-          expect(toolCallScore?.reason).not.toBe("No tool calls executed");
-        }
-        expect(
-          result.items
-            .slice(expectedCompletedItems)
-            .every((item) => item.status === "SKIPPED")
-        ).toBe(true);
+        expect(toolCallScore?.value).toBeGreaterThan(0);
+        expect(toolCallScore?.reason).not.toBe("No tool calls executed");
       }
+      expect(
+        result.items
+          .slice(expectedCompletedItems)
+          .every((item) => item.status === "SKIPPED")
+      ).toBe(true);
     },
     LIVE_TIMEOUT_MS
   );

@@ -25,6 +25,9 @@ import {
 } from "./experiment.js";
 import type { EvaluationDataset } from "./types.js";
 
+const invokeGraph = vi.hoisted(() => vi.fn());
+vi.mock("../../agents/deep-researcher.js", () => ({ deepResearcherGraph: { invoke: invokeGraph } }));
+
 const tempDirectories: string[] = [];
 
 const dataset: EvaluationDataset = {
@@ -212,6 +215,40 @@ describe("runExperiment", () => {
         dependencies()
       )
     ).rejects.toBeInstanceOf(TypeError);
+  });
+
+  it("checks research configuration only for the default agent before loading or publishing", async () => {
+    vi.stubEnv("LLM_PROVIDER", "qwen");
+    vi.stubEnv("QWEN_RESEARCH_MODEL", "configured");
+    try {
+      const dir = await mkdtemp(join(tmpdir(), "opik-eval-"));
+      tempDirectories.push(dir);
+      const deps = dependencies();
+      const loadDataset = vi.spyOn(deps, "loadDataset");
+      const publish = vi.spyOn(deps, "publishHostedExperiment");
+      const defaults: Partial<ExperimentDependencies> = deps;
+      const { runAgent, ...withoutAgent } = defaults;
+      expect(runAgent).toBeDefined();
+      await expect(runExperiment(baseConfig(dir), withoutAgent)).rejects.toThrow(
+        /^Declared agent model does not match the configured research model$/
+      );
+      expect(loadDataset).not.toHaveBeenCalled();
+      expect(invokeGraph).not.toHaveBeenCalled();
+      expect(publish).not.toHaveBeenCalled();
+      await expect(runExperiment(baseConfig(dir), deps)).resolves.toMatchObject({ agentConfig: { model: "agent-a" } });
+
+      invokeGraph.mockRejectedValueOnce(new DOMException("aborted", "AbortError"))
+        .mockImplementationOnce(() => new Promise(() => undefined))
+        .mockResolvedValueOnce({ messages: [new AIMessage("done")] });
+      loadDataset.mockResolvedValue({ ...dataset, items: [...dataset.items, { id: "third", input: { intent: "weather" } }] });
+      const result = await runExperiment({ ...baseConfig(dir, "configured"), perItemTimeoutMs: 50 }, withoutAgent);
+      expect(result.agentConfig.model).toBe("configured");
+      expect(result.items.map(item => item.status)).toEqual(["FAILED", "TIMEOUT", "COMPLETED"]);
+      for (const [input] of invokeGraph.mock.calls) expect(input).not.toHaveProperty("reasoning_model");
+    } finally {
+      vi.unstubAllEnvs();
+      invokeGraph.mockReset();
+    }
   });
 
   it("rejects a default-runner provider label that differs from the gateway", () => {
