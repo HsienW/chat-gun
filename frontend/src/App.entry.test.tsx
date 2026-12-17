@@ -44,18 +44,18 @@ vi.mock('@langchain/langgraph-sdk/react', () => ({
 }));
 
 function WorkspaceControls(props: {
-  onSubmit: (input: string, effort: string, model: string, attachments: unknown[]) => void;
+  onSubmit: (input: string, effort: string, attachments: unknown[]) => void;
   deepResearch?: DeepResearchProp;
   onCancel: () => void;
 }) {
   return (
     <>
-      <button type="button" onClick={() => props.onSubmit('hello', 'medium', 'qwen-plus', [])}>
+      <button type="button" onClick={() => props.onSubmit('hello', 'medium', [])}>
         send
       </button>
       <button
         type="button"
-        onClick={() => props.onSubmit('請深入研究並比較退款政策', 'medium', 'qwen-plus', [])}
+        onClick={() => props.onSubmit('請深入研究並比較退款政策', 'medium', [])}
       >
         send-research-words
       </button>
@@ -80,7 +80,7 @@ function WorkspaceControls(props: {
 vi.mock('@/components/WelcomeScreen', () => ({
   WelcomeScreen: (props: {
     entry: { name: string };
-    handleSubmit: (input: string, effort: string, model: string, attachments: unknown[]) => void;
+    handleSubmit: (input: string, effort: string, attachments: unknown[]) => void;
     deepResearch?: DeepResearchProp;
     onCancel: () => void;
   }) => (
@@ -98,7 +98,7 @@ vi.mock('@/components/WelcomeScreen', () => ({
 vi.mock('@/components/ChatMessagesView', () => ({
   ChatMessagesView: (props: {
     messages: Message[];
-    onSubmit: (input: string, effort: string, model: string, attachments: unknown[]) => void;
+    onSubmit: (input: string, effort: string, attachments: unknown[]) => void;
     onCancel: () => void;
     deepResearch?: DeepResearchProp;
     historicalActivities: Record<string, Array<{ title: string }>>;
@@ -272,7 +272,26 @@ describe('target assistant', () => {
     expect(mocks.options?.assistantId).toBe('deep_researcher');
     fireEvent.click(screen.getByRole('button', { name: 'send' }));
     const [input] = lastSubmission() ?? [];
-    expect(input).toMatchObject({ kind: 'prompt', reasoning_model: 'qwen-plus' });
+    expect(input).toMatchObject({ kind: 'prompt', initial_search_query_count: 1, max_research_loops: 1 });
+    expect(input).not.toHaveProperty('reasoning_model');
+  });
+
+  it('resubmits deep research after a BFF error without a generation model', () => {
+    render(<App />);
+    enter('Gun Chat');
+    fireEvent.click(screen.getByRole('switch', { name: '深度研究' }));
+    const send = screen.getByRole('button', { name: 'send' });
+    fireEvent.click(send);
+    act(() => {
+      mocks.options?.onError?.(JSON.stringify({
+        error: { source: 'bff', stage: 'langgraph_stream_proxy', code: 'bff_timeout', message: 'Stream ended' },
+      }));
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'send' }));
+    expect(mocks.thread.submit).toHaveBeenCalledTimes(2);
+    for (const [request] of mocks.thread.submit.mock.calls) {
+      expect(request).toEqual({ kind: 'prompt', messages: expect.any(Array), initial_search_query_count: 1, max_research_loops: 1 });
+    }
   });
 
   it('ignores the wording of the message when choosing the target', () => {

@@ -577,7 +577,6 @@ function ChatWorkspace({
     targetRunId?: string;
     initial_search_query_count: number;
     max_research_loops: number;
-    reasoning_model: string;
   }>({
     apiUrl: getLangGraphApiUrl(),
     assistantId: targetAgentId,
@@ -717,7 +716,6 @@ function ChatWorkspace({
     (
       submittedInputValue: string,
       effort: string,
-      model: string,
       attachments: ProcessedImageAttachment[]
     ) => {
       if (weatherClarificationMessages || rateLimitRetryAfter !== null) return;
@@ -784,7 +782,6 @@ function ChatWorkspace({
               kind: 'prompt',
               messages: newMessages,
               ...runConfig,
-              reasoning_model: model,
             },
             submitOptions
           );
@@ -824,7 +821,7 @@ function ChatWorkspace({
     return typeof lastHuman?.content === 'string' && lastHuman.content.trim() ? lastHuman.content : undefined;
   }, [thread.messages]);
   const handleRegenerateAnswer = useCallback(() => {
-    if (lastHumanText) handleSubmit(lastHumanText, '', '', []);
+    if (lastHumanText) handleSubmit(lastHumanText, '', []);
   }, [handleSubmit, lastHumanText]);
 
   const handleClarificationResume = useCallback(
