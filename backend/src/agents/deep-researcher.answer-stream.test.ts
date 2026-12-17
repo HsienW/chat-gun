@@ -58,6 +58,14 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 describe("deep researcher answer stream", () => {
+  it("keeps the synthesis error message on provider failure", async () => {
+    const { cfg, wiring } = fixture(false);
+    vi.spyOn(llmGateway, "createChatModel").mockReturnValue({ invoke: vi.fn().mockRejectedValue(new Error("offline")) });
+    const result = await internals.synthesizeAnswer({ ...researchState(), reasoning_model: "qwen-plus" }, cfg, wiring);
+    expect(result.messages?.[0]).toBeInstanceOf(AIMessage);
+    expect(result.messages?.[0].content).toMatch(/^Research synthesis failed:/);
+  });
+
   it.each([false, true])("publishes the draft and serializes the guarded final content (array content: %s)", async (useBlocks) => {
     const { cfg, writer, wiring, prepare } = fixture();
     const invoke = vi.fn(async (_prompt: unknown, options?: ChatModelInvokeOptions) => {

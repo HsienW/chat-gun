@@ -273,6 +273,7 @@ const DeepResearchState = Annotation.Root({
     reducer: (_left, right) => right,
     default: () => DEFAULT_MAX_FETCHED_SOURCES,
   }),
+  /** @deprecated Retained for legacy inputs and checkpoints. Gateway resolves the research model. */
   reasoning_model: Annotation<string>({
     reducer: (_left, right) => right,
     default: () => DEFAULT_RESEARCH_MODEL,
@@ -1039,14 +1040,10 @@ type WeatherLlmDiagnosticFailureCode =
 const SENSITIVE_DIAGNOSTIC_KEY = /(api[-_]?key|authorization|token|password|secret|credential)/i;
 const JSON_OBJECT_RESPONSE_FORMAT = { type: "json_object" } as const;
 
-function createResearchJsonChatModel(
-  state: typeof DeepResearchState.State
-) {
-  const model = state.reasoning_model.trim() || undefined;
+function createResearchJsonChatModel() {
   const capabilities = getConfiguredLlmCapabilities("research");
   return llmGateway.createChatModel({
     purpose: "research",
-    model,
     temperature: 0,
     ...(capabilities.supportsStructuredOutput
       ? { responseFormat: JSON_OBJECT_RESPONSE_FORMAT }
@@ -1156,7 +1153,7 @@ async function repairWeatherRequest(
   ].join("\n");
 
   try {
-    const llm = createResearchJsonChatModel(state);
+    const llm = createResearchJsonChatModel();
     const response = await llm.invoke(prompt, { signal: config?.signal, attribution: readUsageAttribution(config) });
     const rawContent = messageContentToString(response);
     const parsedResult = parseJsonObjectWithDiagnostics<WeatherRepairResponse>(rawContent);
@@ -1394,7 +1391,7 @@ async function retryWeatherPlannerExtraction(
   ].join("\n");
 
   try {
-    const llm = createResearchJsonChatModel(state);
+    const llm = createResearchJsonChatModel();
     const response = await llm.invoke(prompt, { signal: config?.signal, attribution: readUsageAttribution(config) });
     const rawContent = messageContentToString(response);
     const parsedResult = parseJsonObjectWithDiagnostics<WeatherPlannerExtractionResponse>(rawContent);
@@ -1516,7 +1513,7 @@ async function planResearch(
           "Current user request:",
           question,
         ].join("\n");
-    const llm = createResearchJsonChatModel(state);
+    const llm = createResearchJsonChatModel();
     const response = await llm.invoke(prompt, { signal: config?.signal, attribution: readUsageAttribution(config) });
     const rawContent = messageContentToString(response);
     const parsedResult = parseJsonObjectWithDiagnostics<Partial<ResearchPlan>>(rawContent);
@@ -2119,7 +2116,7 @@ async function resolveClarificationWithPlanner(
 
   let response: BaseMessage;
   try {
-    const llm = createResearchJsonChatModel(state);
+    const llm = createResearchJsonChatModel();
     response = await llm.invoke(prompt, { signal: config?.signal, attribution: readUsageAttribution(config) });
   } catch (error) {
     await recordWeatherLlmDiagnostic({
@@ -3147,8 +3144,7 @@ async function synthesizeAnswer(
           "Conversation:",
           getResearchTopic(conversationMessages(state)),
         ].join("\n\n");
-    const model = state.reasoning_model.trim() || undefined;
-    const llm = llmGateway.createChatModel({ purpose: "research", model, temperature: 0.1 });
+    const llm = llmGateway.createChatModel({ purpose: "research", temperature: 0.1 });
     const prepared = plan.answerMode === "research" ? await answerStream.prepare(config) : undefined;
     const streaming = prepared?.kind === "stream" ? prepared : undefined;
     const response = await llm.invoke(prompt, {
