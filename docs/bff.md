@@ -68,7 +68,7 @@ cp bff/.env.example bff/.env
 
 圖片輸入另受 `BFF_IMAGE_UPLOAD_*` 限制。常用設定範例請參閱 [`bff/.env.example`](../bff/.env.example)。
 
-Docker Compose 會把 `BFF_MAX_BODY_BYTES` 預設覆寫為 `1048576`（1 MiB）。需要上傳較大的圖片 payload 時，請在啟動 Compose 前明確設定合適的上限。
+BFF 與 Docker Compose 的 request body 上限預設皆為 50 MiB。部署時可用 `BFF_MAX_BODY_BYTES` 覆寫，設定較低的值會減少可上傳的圖片總量。換算方式見 [Upload validation](#upload-validation)。
 
 ## Authentication
 
@@ -150,7 +150,17 @@ BFF 會設定 `x-request-id` 及驗證後的 `x-bff-*` identity headers；client
 - 副檔名與 MIME type
 - 可選的 object-storage URL
 
-不符合限制時回傳 `400`；body 超過 `BFF_MAX_BODY_BYTES` 時回傳 `413`。Frontend 與 Backend 也有各自的圖片 preflight，三層限制應保持一致。
+Frontend、BFF、Backend 的圖片限制應保持一致，預設每次最多 6 張，每張原檔最多 5 MiB。BFF 另以 `BFF_MAX_BODY_BYTES` 限制整份 HTTP request body，包含 data URL、文字及 JSON 結構。
+
+Base64 每 3 bytes 會編成 4 個字元。估算上限時，至少要預留
+`BFF_IMAGE_UPLOAD_MAX_FILES × 4 × ceil(BFF_IMAGE_UPLOAD_MAX_BYTES / 3) + 1 MiB`。
+以預設值計算，6 張 5 MiB 圖片編碼後約 40 MiB，再為 data URL 前綴、文字與 JSON 預留 1 MiB，約需 41 MiB，低於 50 MiB 的預設上限。
+
+圖片驗證失敗會回傳 `400`。若整份 body 超過上限，LangGraph proxy 不會轉送請求。它與 `/api/identity/anonymous-migrate` 都會回傳 HTTP `413`、`x-request-id` 和 `Connection: close`，並在送出以下 JSON 後關閉連線。
+
+```json
+{ "error": { "code": "PAYLOAD_TOO_LARGE", "message": "Request body too large" } }
+```
 
 ## Timeout、streaming 與 cancellation
 
