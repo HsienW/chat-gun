@@ -10,10 +10,14 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 
 from .bootstrap import Sampling
 from .chain import ChainRun, Summary
-from .models import JsonObject, KBRun, KBSummary, Name, Number, Strategy, json_object
+from .hybrid_gate import VERSION as HYBRID
+from .hybrid_gate import read_frozen
+from .models import JsonObject, KBRun, KBSummary, Name, Number, json_object
 from .parity import recorded
 from .reader import InputError, LoadedRun, discover, read_run, safe_path, validation_message
 from .report import NOTICE, leaves, safe_report
+
+type Strategy = Literal["vector_only", "vector_rerank"]
 
 DEFAULT_THRESHOLDS = Path(__file__).with_name("c1-threshold-v1.json")
 V2 = "c1-threshold-v2"
@@ -207,7 +211,30 @@ def gate(
     extra_candidate: list[Path] | None = None,
     sampling: Sampling = Sampling(),
     historical: bool = False,
+    mapping: list[str] | None = None,
 ) -> int:
+    envelope = json.loads(safe_path(thresholds).read_bytes())
+    if (
+        thresholds.stem == HYBRID
+        or isinstance(envelope, dict)
+        and envelope.get("version") == HYBRID
+    ):
+        from .statistical_gate import evaluate
+
+        if not mapping:
+            raise InputError("explicit --mapping required for hybrid gate")
+        return evaluate(
+            [baseline, *(extra_baseline or [])],
+            [candidate, *(extra_candidate or [])],
+            read_frozen(thresholds),
+            output,
+            expected_model,
+            sampling,
+            historical,
+            mapping,
+        )
+    if mapping:
+        raise InputError("--mapping requires hybrid gate")
     try:
         definition = Thresholds.model_validate_json(safe_path(thresholds).read_bytes())
     except ValidationError as error:

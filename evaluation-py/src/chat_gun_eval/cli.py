@@ -52,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
     paired = commands.add_parser("paired")
     paired.add_argument("--baseline", type=Path, nargs="+", required=True)
     paired.add_argument("--candidate", type=Path, nargs="+", required=True)
+    for command in (paired, gating):
+        command.add_argument("--mapping", action="append", metavar="BASELINE:CANDIDATE")
     for command in (summary, paired):
         command.add_argument("--output", type=Path, required=True)
         command.add_argument("--seed", type=int)
@@ -66,6 +68,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.output,
                 Sampling(args.draws, args.seed),
                 args.historical,
+                getattr(args, "mapping", None),
             )
         if args.command == "repeatability":
             return repeatability(args.paths, args.output, args.thresholds)
@@ -80,6 +83,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.extra_candidate,
                 Sampling(seed=args.seed),
                 args.historical,
+                args.mapping,
             )
         runs = [read_run(p) for p in discover(args.paths)]
         if args.command == "compare":

@@ -7,7 +7,7 @@ from pathlib import Path
 from .bootstrap import Interval, Sample, Sampling, Unit, bootstrap, estimate
 from .chain import ChainRun
 from .discordance import discordance
-from .groups import Group, align, load_groups
+from .groups import Group, align, identity, load_groups, map_groups
 from .parity import recorded
 from .reader import InputError
 from .report import atomic_write, leaves, safe_report
@@ -118,13 +118,14 @@ def statistics(
     output: Path,
     sampling: Sampling,
     historical: bool = False,
+    mapping: list[str] | None = None,
 ) -> int:
     if historical and output.exists():
         raise InputError(f"{output}: choose a new historical report path")
     groups = load_groups(left)
     others = load_groups(right) if right else {}
-    if right and groups.keys() != others.keys():
-        raise InputError("mismatched evaluation or strategies")
+    if right:
+        groups = map_groups(groups, others, mapping)
     reports: dict[str, object] = {}
     protected: list[Path] = []
     for k, g in groups.items():
@@ -143,6 +144,14 @@ def statistics(
                 binary=discordance(g, other),
             )
             paths = paths & other.first.ratios
+            if mapping:
+                paths = {f"{split}.hand_authored.recallAt5" for split in ("dev", "test")}
+                report["lexical"] = {
+                    name: identity(other.first.item).get(name)
+                    for name in ("tokenizerVersion", "fusion", "configVersion", "thresholdVersion")
+                }
+                report["cross_lingual"] = "僅判定非劣性"
+                report["mapping"] = dict(baseline=g.info()["arm"], candidate=other.info()["arm"])
         else:
             # Emit only numeric summary leaves, never arbitrary input text.
             totals = [leaves(recorded(u.item)) for u in g.runs]

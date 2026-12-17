@@ -1,11 +1,13 @@
 """Group repeated executions and align evaluation units without exposing their text."""
 
+import hashlib
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
 from .chain import ChainRun
 from .models import KBRun, ResearchRun
-from .reader import InputError, LoadedRun, discover, read_run
+from .reader import InputError, LoadedRun, discover, read_run, require_publishable_lexical
 from .repeatability import identity as kb_identity
 from .units import Units, extract
 
@@ -68,6 +70,15 @@ def identity(item: LoadedRun) -> dict[str, object]:
     fields = item.provenance.model_dump(exclude_unset=True)
     if isinstance(run, KBRun):
         result: dict[str, object] = dict(kb_identity(item))
+        result.update(
+            {k: v for k, v in fields.items() if k not in {"date", "runCount", "lexicalByStrategy"}}
+        )
+        if run.lexical:
+            result.update(
+                run.lexical.model_dump(
+                    exclude={"lexicalCoverage", "lexicalDegradations", "lexicalDegradationCount"}
+                )
+            )
     else:
         if isinstance(run, ChainRun):
             names: tuple[str, ...] = CHAIN_FIELDS
@@ -123,6 +134,7 @@ def group(items: list[LoadedRun]) -> Group:
     missing = object()
     for item in items:
         run = item.run
+        require_publishable_lexical(item)
         if (
             isinstance(run, KBRun)
             and (run.status != "completed" or run.failedCases)
@@ -203,3 +215,83 @@ def align(left: Group, right: Group, historical: bool = False) -> dict[str, obje
         common=len(common),
         hashCheck="matched" if ah and bh else "雜湊未完整記錄，無法驗證完整資料集",
     )
+
+
+def map_groups(
+    base: dict[str, Group], changed: dict[str, Group], mapping: list[str] | None
+) -> dict[str, Group]:
+    """Key baseline groups by explicitly selected candidate strategy."""
+    if not mapping:
+        if base.keys() != changed.keys():
+            raise InputError("mismatched evaluation or strategies: explicit --mapping required")
+        return base
+    mapped: dict[str, Group] = {}
+    used: set[str] = set()
+    for spec in mapping:
+        source, _, target = spec.partition(":")
+        if (
+            (source, target)
+            not in {
+                ("vector_only", "hybrid"),
+                ("vector_rerank", "hybrid_rerank"),
+                ("vector_only", "bm25_only"),
+            }
+            or source not in base
+            or target not in changed
+            or target in mapped
+        ):
+            raise InputError(f"invalid --mapping {spec}")
+        left, right = base[source], changed[target]
+        align(left, right)
+        a, b = identity(left.first.item), identity(right.first.item)
+        derived = {
+            "thresholdVersion",
+            "configVersion",
+            "fusion",
+            "bm25",
+            "tokenizerVersion",
+            "lexicalDegradation",
+        }
+        missing = object()
+        differences = sorted(
+            k for k in (a.keys() | b.keys()) - derived if a.get(k, missing) != b.get(k, missing)
+        )
+        if differences:
+            raise InputError(f"execution identity differs: {differences}")
+        if (
+            a.get("datasetVersion") != "kb-eval-v2"
+            or a.get("datasetSha256")
+            != "d5bbc21529c931dd6536dc0cbc842448b564bc31e3f3873e56e141c71f05af6d"
+        ):
+            raise InputError(
+                f"frozen datasetSha256 required: {a.get('datasetSha256')} vs {b.get('datasetSha256')}"
+            )
+
+        def population(u: Units) -> dict[str, object]:
+            run = u.item.run
+            assert isinstance(run, KBRun)
+            return {
+                c.caseId: (c.split, c.expectedKind, c.origin, sorted(c.tags)) for c in run.results
+            }
+
+        # Bind both results and provenance to the three publishable, pre-existing repeats.
+        fingerprints = json.loads(Path(__file__).with_name("kb-hybrid-baselines.json").read_bytes())
+        for unit in left.runs:
+            item = unit.item
+            digest = hashlib.sha256()
+            for path in (item.path, item.provenance_path):
+                digest.update(path.read_text(encoding="utf-8").encode())
+            if fingerprints.get(getattr(item.run, "evaluationRunId", None)) != digest.hexdigest():
+                raise InputError(f"{item.name}: baseline fingerprint mismatch")
+        expected = population(left.first)
+        if len(expected) != 90 or any(population(u) != expected for u in left.runs + right.runs):
+            raise InputError("frozen case population or stratum mismatch")
+        for side in (left, right):
+            ids = [getattr(u.item.run, "evaluationRunId", None) for u in side.runs]
+            if not all(ids) or len(set(ids)) != len(ids):
+                raise InputError("missing or duplicate evaluationRunId")
+        used.add(source)
+        mapped[target] = left
+    if used != base.keys() or mapped.keys() != changed.keys():
+        raise InputError("incomplete --mapping")
+    return mapped
