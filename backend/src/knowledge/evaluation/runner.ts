@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 
 import type { KnowledgeConfig } from "../config.js";
 import { createSystemExecutionContext } from "../connection.js";
-import { isKnowledgeError } from "../errors.js";
+import { KnowledgeError, isKnowledgeError } from "../errors.js";
 import type { KnowledgeModelGateway } from "../model-gateway.js";
-import { buildSearchResult, retrieveCandidates } from "../retrieval.js";
+import { buildSearchResult, retrieveCandidates, type KnowledgeSearchRequest } from "../retrieval.js";
 import type { KnowledgeStore } from "../store.js";
 import type { EvalCase } from "./eval-case.js";
 import { readCaseOrigin, type CaseOrigin } from "./dataset-v2.js";
@@ -12,7 +12,9 @@ import { createStageLatency, instrumentEvaluation, retrievalLatency, summarizeSt
 import { citationAccuracy, mean, percentile, rankedSources, recallAtK, reciprocalRank, type CitationJudgement } from "./scorers.js";
 import type { AnswerSynthesizer, FaithfulnessJudge } from "./synthesis.js";
 
-export type EvaluationStrategy = "vector_only" | "vector_rerank";
+import { evidenceFor, hybridCandidates, strategies, usesLexical, type EvaluationStrategy, type LexicalEvidence } from "./hybrid.js";
+import thresholds from "../../../data/knowledge-eval/thresholds/kb-threshold-v1.json" with { type: "json" };
+export type { EvaluationStrategy } from "./hybrid.js";
 
 export interface CandidateScore {
   sourceId: string;
@@ -29,6 +31,7 @@ export interface EvidenceBlock {
 }
 
 interface CaseMetadata {
+  lexical?: LexicalEvidence;
   stageLatency?: StageLatency;
   tags?: string[];
   origin?: CaseOrigin;
@@ -77,6 +80,8 @@ export type CaseResult = CaseMetadata & (
 export interface EvaluationRunInput {
   cases: readonly EvalCase[];
   strategy: EvaluationStrategy;
+  bm25Threshold?: number;
+  calibration?: boolean;
   tenantId: string;
   store: KnowledgeStore;
   gateway: KnowledgeModelGateway;
@@ -104,9 +109,11 @@ export async function evaluateCase(input: EvaluationRunInput, item: EvalCase): P
     requestId,
     taskId: item.caseId,
   });
-  const base = { caseId: item.caseId, split: item.split, expectedKind: item.expected.kind, requestId, tags: [...item.tags], origin: readCaseOrigin(item), ...(typeof item.provenance.authoredBy === "string" ? { authoredBy: item.provenance.authoredBy } : {}), stageLatency: measured.stageLatency };
+  const lexical = usesLexical(input.strategy) ? evidenceFor(input.strategy, input.config.candidateCount) : undefined;
+  const base = { ...(lexical ? { lexical } : {}), caseId: item.caseId, split: item.split, expectedKind: item.expected.kind, requestId, tags: [...item.tags], origin: readCaseOrigin(item), ...(typeof item.provenance.authoredBy === "string" ? { authoredBy: item.provenance.authoredBy } : {}), stageLatency: measured.stageLatency };
   try {
-    const retrieved = await retrieveCandidates({
+    strategies.parse(input.strategy);
+    const request: KnowledgeSearchRequest = {
       query: item.input.question,
       tenantId: input.tenantId,
       strategy: input.strategy === "vector_only" ? "vector_only" : "auto",
@@ -116,8 +123,15 @@ export async function evaluateCase(input: EvaluationRunInput, item: EvalCase): P
       config: input.config,
       context,
       ...(input.signal ? { signal: input.signal } : {}),
-    });
-    const result = buildSearchResult(retrieved, input.config);
+    };
+    const retrieved = lexical ? await hybridCandidates(request, lexical, measured.measure) : await retrieveCandidates(request);
+    const bm25 = input.strategy === "bm25_only";
+    if (bm25 && !input.calibration && input.bm25Threshold === undefined) throw new KnowledgeError("KB_CONFIG_INVALID");
+    const result = buildSearchResult(retrieved, lexical ? {
+      ...input.config, thresholdVersion: lexical.thresholdVersion,
+      vectorThreshold: bm25 ? input.bm25Threshold ?? 0 : thresholds.vectorOnly.threshold,
+      rerankThreshold: thresholds.vectorRerank.threshold,
+    } : input.config);
     const rankedSourceIds = rankedSources(retrieved.candidates.map((candidate) => candidate.chunk.sourceId));
     const candidateScores = retrieved.candidates.slice(0, CANDIDATE_SCORE_LIMIT).map((candidate) => ({
       sourceId: candidate.chunk.sourceId,
@@ -130,7 +144,7 @@ export async function evaluateCase(input: EvaluationRunInput, item: EvalCase): P
     let answer: string | undefined;
     let accuracy: ReturnType<typeof citationAccuracy> | undefined;
     let faithfulness: { score: number; unsupportedClaims: string[]; supportedClaims?: number; totalClaims?: number } | undefined;
-    if (result.outcome === "evidence_found") {
+    if (!input.calibration && result.outcome === "evidence_found") {
       const synthesized = await measured.synthesizer.synthesize(item.input.question, result, input.signal);
       abstained = synthesized.abstained;
       answer = synthesized.answer;
@@ -152,7 +166,8 @@ export async function evaluateCase(input: EvaluationRunInput, item: EvalCase): P
       ...base,
       status: "completed",
       question: item.input.question,
-      retrievalMode: retrieved.mode,
+      retrievalMode: lexical && !lexical.lexicalDegradation
+        ? retrieved.degradation ? "hybrid_degraded" : input.strategy : retrieved.mode,
       ...(retrieved.degradation ? { degradationReason: retrieved.degradation.reason } : {}),
       ...(retrieved.degradation?.egressErrorCode ? { degradationEgressErrorCode: retrieved.degradation.egressErrorCode } : {}),
       ...(retrieved.degradation?.egressReasonCode ? { degradationEgressReasonCode: retrieved.degradation.egressReasonCode } : {}),
@@ -200,7 +215,14 @@ export interface SplitSummary {
   latencyP95Ms: number | null;
 }
 
+export type LexicalProvenance = Omit<LexicalEvidence, "lexicalDegradation"> & {
+  lexicalDegradationCount: number;
+  lexicalDegradations: string[];
+};
+
 export interface EvaluationRun {
+  lexical?: LexicalProvenance;
+  calibration?: boolean;
   datasetVersion?: string;
   datasetSha256?: string;
   strata?: Record<"dev" | "test" | "all", Record<string, SplitSummary>>;
@@ -222,7 +244,7 @@ export function summarize(results: readonly CaseResult[]): SplitSummary {
     stageLatency: summarizeStages(results),
     retrievalP50Ms: percentile(completed.flatMap((result) => retrievalLatency(result.stageLatency)), 0.5),
     retrievalP95Ms: percentile(completed.flatMap((result) => retrievalLatency(result.stageLatency)), 0.95),
-    degradedCases: completed.filter((result) => result.retrievalMode === "vector_only_degraded").length,
+    degradedCases: completed.filter((result) => result.retrievalMode === "vector_only_degraded" || result.retrievalMode === "hybrid_degraded").length,
     cases: results.length,
     answerableCases: answerable.length,
     abstainCases: abstain.length,
@@ -242,6 +264,10 @@ export function summarizeStrata(results: readonly CaseResult[]): Record<string, 
   return Object.fromEntries([...keys].sort().map((key) => [key, summarize(results.filter((result) => key.startsWith("origin:") ? `origin:${result.origin ?? "unclassified"}` === key : (result.tags ?? []).includes(key.slice(4))))]));
 }
 export async function runEvaluation(rawInput: EvaluationRunInput): Promise<EvaluationRun> {
+  if (!strategies.safeParse(rawInput.strategy).success) throw new Error("EVAL_STRATEGY_INVALID");
+  if (rawInput.calibration && (rawInput.strategy !== "bm25_only" || rawInput.cases.some(c => c.split !== "dev"))) {
+    throw new Error("EVAL_CALIBRATION_DEV_ONLY");
+  }
   const evaluationRunId = rawInput.evaluationRunId ?? `kb-eval-run-${randomUUID()}`;
   const input = { ...rawInput, evaluationRunId };
   const results: CaseResult[] = [];
@@ -253,7 +279,16 @@ export async function runEvaluation(rawInput: EvaluationRunInput): Promise<Evalu
     results.push(await evaluateCase(input, item));
   }
   const failedCases = results.filter((result) => result.status === "failed").map((result) => result.caseId);
+  const reasons = results.flatMap(r => r.lexical?.lexicalDegradation ?? []);
+  const coverage = results.flatMap(r => r.lexical?.lexicalCoverage ?? []);
+  const lexical = usesLexical(input.strategy) ? {
+    ...evidenceFor(input.strategy, input.config.candidateCount),
+    lexicalCoverage: coverage.length === results.length && coverage.length ? Math.min(...coverage) : null,
+    lexicalDegradationCount: reasons.length, lexicalDegradations: reasons,
+  } : undefined;
   return {
+    ...(lexical ? { lexical } : {}),
+    ...(input.calibration ? { calibration: true } : {}),
     ...(input.datasetVersion ? { datasetVersion: input.datasetVersion } : {}),
     ...(input.datasetSha256 ? { datasetSha256: input.datasetSha256 } : {}),
     strata: { dev: summarizeStrata(results.filter((result) => result.split === "dev")), test: summarizeStrata(results.filter((result) => result.split === "test")), all: summarizeStrata(results) },

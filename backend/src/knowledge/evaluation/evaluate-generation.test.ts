@@ -70,6 +70,29 @@ describe("kb-eval generation model and provenance", () => {
     for (const fn of [dependencies.broker, dependencies.createModel, dependencies.mkdir, dependencies.writeFile, dependencies.open]) expect(fn).not.toHaveBeenCalled();
   });
 
+  it.each([["unknown", "EVAL_STRATEGY_INVALID"], ["hybrid", "EVAL_GATE_NOT_FROZEN"], ["vector_only,hybrid", "EVAL_BASELINE_REPLAY_FORBIDDEN"]])(
+    "blocks %s before model construction or writes", async (strategy, code) => {
+      process.argv[3] = strategy;
+      const { FROZEN_DATASET } = await import("./hybrid-policy.js");
+      dependencies.loadDataset.mockResolvedValue({ dataset: { datasetVersion: "kb-eval-v2" }, datasetSha256: FROZEN_DATASET });
+      const { runKnowledgeEvaluationCli } = await import("./evaluate.cli.js");
+      await expect(runKnowledgeEvaluationCli()).rejects.toThrow(code);
+      for (const fn of [dependencies.broker, dependencies.createModel, dependencies.mkdir, dependencies.writeFile]) expect(fn).not.toHaveBeenCalled();
+    });
+
+  it("rejects changed frozen gate before models or credentials", async () => {
+    process.argv[3] = "hybrid";
+    const { FROZEN_DATASET } = await import("./hybrid-policy.js");
+    dependencies.loadDataset.mockResolvedValue({ dataset: { datasetVersion: "kb-eval-v2" }, datasetSha256: FROZEN_DATASET });
+    dependencies.readFile.mockResolvedValueOnce("{}").mockResolvedValueOnce(JSON.stringify({
+      datasetSha256: FROZEN_DATASET, version: "kb-hybrid-gate-v1", sha256: "wrong",
+    }));
+    const { runKnowledgeEvaluationCli } = await import("./evaluate.cli.js");
+    await expect(runKnowledgeEvaluationCli()).rejects.toThrow("EVAL_GATE_HASH_MISMATCH");
+    expect(dependencies.broker).not.toHaveBeenCalled();
+    expect(dependencies.createModel).not.toHaveBeenCalled();
+  });
+
   it("keeps inspection-only input and the default dataset selection", async () => {
     dependencies.readdir.mockResolvedValue(["manual-inspection.json"]);
     await execute();

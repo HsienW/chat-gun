@@ -24,6 +24,8 @@ import {
 } from "../connection.js";
 import { HttpKnowledgeModelGateway } from "../model-gateway.js";
 import { PgKnowledgeStore } from "../store.js";
+import { strategies as strategySchema, usesLexical } from "./hybrid.js";
+import { calibrationArtifact, FROZEN_DATASET, readBm25Threshold, verifyGate } from "./hybrid-policy.js";
 import { loadEvaluationDataset } from "./dataset-loader.js";
 import { publishEvaluationToOpik } from "./opik-publisher.js";
 import {
@@ -65,6 +67,18 @@ export async function runKnowledgeEvaluationCli(signal?: AbortSignal): Promise<v
   signal?.throwIfAborted();
   if (process.argv.includes("--dataset") && (!argument("--dataset") || argument("--dataset")!.startsWith("--"))) throw new Error("EVAL_DATASET_NAME_INVALID");
   const loaded = await loadEvaluationDataset(join(BACKEND_ROOT, "data", "knowledge-eval"), argument("--dataset"));
+  const selected = process.argv.includes("--strategies") ? argument("--strategies") : "vector_only,vector_rerank";
+  const parsed = strategySchema.array().nonempty().safeParse(selected?.split(","));
+  if (!parsed.success || new Set(parsed.data).size !== parsed.data.length) throw new Error("EVAL_STRATEGY_INVALID");
+  const calibration = process.argv.includes("--calibrate-bm25");
+  if (calibration && (parsed.data.length !== 1 || parsed.data[0] !== "bm25_only")) throw new Error("EVAL_CALIBRATION_DEV_ONLY");
+  let threshold: number | undefined;
+  if (parsed.data.some(usesLexical)) {
+    if (parsed.data.some(s => !usesLexical(s))) throw new Error("EVAL_BASELINE_REPLAY_FORBIDDEN");
+    if (loaded.dataset.datasetVersion !== "kb-eval-v2" || loaded.datasetSha256 !== FROZEN_DATASET) throw new Error("EVAL_DATASET_HASH_MISMATCH");
+    await verifyGate(join(BACKEND_ROOT, "..", "evaluation-py", "src", "chat_gun_eval"));
+    if (!calibration) threshold = readBm25Threshold(await readJsonIfPresent(join(BACKEND_ROOT, "data", "knowledge-eval", "thresholds", "kb-threshold-v2.json")));
+  }
   const date = new Date().toISOString().slice(0, 10);
   const directory = resolve(argument("--out") ?? join(BACKEND_ROOT, "data", "knowledge-eval", "results", `${loaded.dataset.datasetVersion}-${date}`));
   await checkOutput(directory);
@@ -79,27 +93,28 @@ export async function runKnowledgeEvaluationCli(signal?: AbortSignal): Promise<v
     // Another writer may have finished between the initial check and our reservation.
     await checkOutput(directory);
     signal?.throwIfAborted();
-    await evaluate(loaded, directory, date);
+    await evaluate(loaded, directory, date, parsed.data, calibration, threshold, signal);
   } finally {
     await lock.close();
     await unlink(lockPath);
   }
 }
 
-async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>>, outDirectory: string, date: string): Promise<void> {
+async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>>, outDirectory: string, date: string,
+  requested: EvaluationStrategy[], calibration: boolean, bm25Threshold?: number, signal?: AbortSignal): Promise<void> {
   const { dataset } = loaded;
   const config = readKnowledgeConfig();
   if (dataset.rejected.length > 0) {
     throw new Error(`Dataset has rejected cases: ${dataset.rejected.map((item) => `${item.caseId ?? item.index}:${item.code}`).join(", ")}`);
   }
   const gateway = new HttpKnowledgeModelGateway(config);
-  const requested = (argument("--strategies") ?? "vector_only,vector_rerank").split(",") as EvaluationStrategy[];
+  const cases = dataset.cases.filter(item => !calibration || item.split === "dev");
   const strategies = requested.filter((strategy) => {
     if (strategy === "vector_rerank" && !gateway.capabilities.supportsRerank) {
       process.stderr.write("Skipping vector_rerank: KB_RERANK_URL is not configured.\n");
       return false;
     }
-    return strategy === "vector_only" || strategy === "vector_rerank";
+    return true;
   });
   if (strategies.length === 0) throw new Error("No runnable strategy");
 
@@ -125,10 +140,10 @@ async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>
   const runs: EvaluationRun[] = [];
   try {
     for (const strategy of strategies) {
-      process.stderr.write(`Running ${strategy} over ${dataset.cases.length} cases...\n`);
+      process.stderr.write(`Running ${strategy} over ${cases.length} cases...\n`);
       runs.push(
         await runEvaluation({
-          cases: dataset.cases,
+          cases, signal, calibration, bm25Threshold,
           strategy,
           tenantId: config.corpusTenantId,
           store: new PgKnowledgeStore(pool),
@@ -162,13 +177,25 @@ async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>
     judgeModel,
     answerPromptVersion: KB_ANSWER_PROMPT_VERSION,
     judgePromptVersion: judgeModel ? KB_FAITHFULNESS_PROMPT_VERSION : null,
-    thresholdVersion: config.thresholdVersion,
-    configVersion: config.configVersion,
+    thresholdVersion: runs[0]?.lexical?.thresholdVersion ?? config.thresholdVersion,
+    configVersion: runs[0]?.lexical?.configVersion ?? config.configVersion,
+    ...(runs.some(run => run.lexical) ? {
+      lexicalByStrategy: Object.fromEntries(runs.flatMap(run => run.lexical ? [[run.strategy, run.lexical]] : [])),
+    } : {}),
     runCount: 1,
     date,
     synthetic: true,
   });
   for (const run of runs) await writeFile(join(outDirectory, `run-${run.strategy}.json`), `${JSON.stringify(run, null, 2)}\n`);
+  if (calibration) {
+    await writeFile(join(outDirectory, "provenance.json"), JSON.stringify(provenanceFor("dev"), null, 2));
+    signal?.throwIfAborted();
+    const artifact = calibrationArtifact(runs[0], cases.map(item => item.caseId));
+    readBm25Threshold(artifact);
+    await writeFile(join(BACKEND_ROOT, "data", "knowledge-eval", "thresholds", "kb-threshold-v2.json"),
+      JSON.stringify(artifact, null, 2) + "\n", { flag: "wx" });
+    return;
+  }
   for (const split of ["test", "dev"] as const) {
     await writeFile(join(outDirectory, `comparison-${split}.md`), renderComparisonMarkdown(runs, provenanceFor(split), inspection));
   }
@@ -195,7 +222,9 @@ async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  runKnowledgeEvaluationCli().catch((error: unknown) => {
+  const controller = new AbortController();
+  for (const name of ["SIGINT", "SIGTERM"]) process.once(name, () => controller.abort());
+  runKnowledgeEvaluationCli(controller.signal).catch((error: unknown) => {
     process.stderr.write(`KB evaluation failed: ${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 1;
   });

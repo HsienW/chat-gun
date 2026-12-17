@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { calibrationArtifact, FROZEN_DATASET, readBm25Threshold } from "./hybrid-policy.js";
 import { prepareCorpus } from "../corpus.js";
 import { KnowledgeError } from "../errors.js";
 import { InMemoryKnowledgeStore } from "../in-memory-store.js";
@@ -304,5 +305,74 @@ describe("evaluation report", () => {
     expect(caseScores(run.results[0])).not.toHaveProperty("abstention_correct");
     expect(caseScores(run.results[1])).toMatchObject({ abstention_correct: 1 });
     expect(caseScores(run.results[1])).not.toHaveProperty("recall_at_5");
+  });
+});
+
+describe("evaluation-only lexical paths", () => {
+  const hit = { chunkId: "extra", sourceId: "extra", sourceType: "policy" as const, sourceVersion: 1,
+    title: "lex", content: "extra", similarity: 0.616, chunkIndex: 0, offsetStart: 0, offsetEnd: 5 };
+  it("uses the inclusive frozen cosine and rerank thresholds over the union", async () => {
+    const input = await evaluationInput({ strategy: "hybrid", datasetVersion: "kb-eval-v2", datasetSha256: FROZEN_DATASET });
+    input.store.lexicalRecall = async () => ({ stale: false, coverage: 1, chunks: [hit, { ...hit, chunkId: "below", similarity: 0.615 }] });
+    const run = await runEvaluation(input);
+    expect(isPublishable([run])).toBe(true);
+    expect(run.lexical).toMatchObject({ lexicalCoverage: 1, lexicalDegradationCount: 0, configVersion: "kb-config-v2" });
+    expect(run.results[0]).toMatchObject({ retrievalMode: "hybrid", stageLatency: { lexical_recall: { status: "completed" }, fusion: { status: "completed" } } });
+    const first = run.results[0];
+    expect(first.status === "completed" && first.evidence?.filter(r => r.sourceId === "extra")).toHaveLength(1);
+    const rerank = vi.spyOn(input.gateway, "rerank").mockImplementation(async (_, docs) => {
+      expect(docs.length).toBe(4);
+      return docs.map((_, index) => ({ index, score: index === 0 ? 0.62 : 0.619 }));
+    });
+    const ranked = await runEvaluation({ ...input, strategy: "hybrid_rerank" });
+    expect(rerank).toHaveBeenCalledTimes(2);
+    expect(ranked.results[0]).toMatchObject({ retrievalMode: "hybrid_rerank", evidence: [{ citationId: "c1" }] });
+  });
+  it("records simultaneous fallback, blocks publication, and never hides embedding failure", async () => {
+    const input = await evaluationInput({ strategy: "hybrid_rerank", gateway: new FakeKnowledgeModelGateway({
+      dimensions: 64, failRerank: new KnowledgeError("KB_RERANK_UNSUPPORTED") }) });
+    const run = await runEvaluation(input);
+    expect(run.results[0]).toMatchObject({ degradationReason: "RERANK_UNAVAILABLE", lexical: { lexicalDegradation: "LEXICAL_UNAVAILABLE" } });
+    expect(isPublishable([run])).toBe(false);
+    input.store.lexicalRecall = async () => ({ coverage: 0.9, stale: false, chunks: [] });
+    const stale = await runEvaluation(input);
+    expect(stale.lexical).toMatchObject({ lexicalDegradationCount: 2, lexicalDegradations: ["LEXICAL_INDEX_STALE","LEXICAL_INDEX_STALE"] });
+    expect(isPublishable([stale])).toBe(false);
+    const report = renderComparisonMarkdown([stale], PROVENANCE, readManualInspection(undefined));
+    expect(report).toContain("LEXICAL_INDEX_STALE");
+    expect(report).toContain("Not publishable");
+    vi.spyOn(input.gateway, "embed").mockRejectedValue(new KnowledgeError("KB_PROVIDER_ERROR"));
+    expect((await runEvaluation(input)).results[0]).toMatchObject({ status: "failed", errorCode: "KB_PROVIDER_ERROR", stageLatency: { lexical_recall: { status: "not_run" } } });
+  });
+  it("returns typed lexical failures, timeout and cancellation without downstream work", async () => {
+    const input = await evaluationInput({ strategy: "bm25_only", bm25Threshold: 0.5 });
+    const embed = vi.spyOn(input.gateway, "embed");
+    expect((await runEvaluation(input)).results[0]).toMatchObject({ errorCode: "KB_LEXICAL_UNAVAILABLE" });
+    input.store.lexicalRecall = async () => ({ coverage: 1, stale: true, chunks: [] });
+    expect((await runEvaluation(input)).results[0]).toMatchObject({ errorCode: "KB_LEXICAL_INDEX_STALE" });
+    input.store.lexicalRecall = () => new Promise(() => {});
+    const run = await runEvaluation({ ...input, config: { ...config, requestTimeoutMs: 5 } });
+    expect(run.status).toBe("incomplete");
+    expect(run.results[0]).toMatchObject({ errorCode: "KB_PROVIDER_TIMEOUT", stageLatency: {
+      lexical_recall: { status: "failed" }, fusion: { status: "not_run" }, generation: { status: "not_run" } } });
+    expect(embed).not.toHaveBeenCalled();
+    const controller = new AbortController();
+    const rerank = vi.spyOn(input.gateway, "rerank");
+    input.store.lexicalRecall = async () => { controller.abort(); return { coverage: 1, stale: false, chunks: [] }; };
+    const cancelled = await runEvaluation({ ...input, strategy: "hybrid_rerank", signal: controller.signal });
+    expect(cancelled.results[0]).toMatchObject({ errorCode: "KB_CANCELLED" });
+    expect(rerank).not.toHaveBeenCalled();
+  });
+  it("calibrates only complete dev results and retains v1 verbatim", async () => {
+    const input = await evaluationInput({ strategy: "bm25_only", datasetSha256: FROZEN_DATASET, datasetVersion: "kb-eval-v2", calibration: true });
+    input.store.lexicalRecall = async q => ({ coverage: 1, stale: false, chunks: q.text === input.cases[0].input.question ? [hit] : [] });
+    await expect(runEvaluation(input)).rejects.toThrow("DEV_ONLY");
+    const run = await runEvaluation({ ...input, cases: input.cases.map(c => ({ ...c, split: "dev" })) });
+    const ids = input.cases.map(c => c.caseId);
+    const artifact = calibrationArtifact(run, ids);
+    expect(readBm25Threshold(artifact)).toBeCloseTo(0.308);
+    expect(artifact.bm25Only.source).toMatchObject({ split: "dev", run: run.evaluationRunId });
+    expect(() => calibrationArtifact({ ...run, status: "incomplete" }, ids)).toThrow();
+    expect(() => readBm25Threshold({ ...artifact, vectorOnly: {} })).toThrow();
   });
 });
