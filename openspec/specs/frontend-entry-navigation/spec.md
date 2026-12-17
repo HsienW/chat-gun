@@ -48,7 +48,8 @@ TBD - created by archiving change homepage-entry-split. Update Purpose after arc
 - **GIVEN** 使用者在 Gun Chat 且沒有進行中的 run
 - **WHEN** 使用者開啟深度研究開關後送出訊息
 - **THEN** 該次 run 的 `assistantId` MUST 為 `deep_researcher`
-- **AND** request MUST 沿用既有欄位附帶 run config 與 `reasoning_model`，payload shape 與本 Change 前相同
+- **AND** request MUST 沿用既有欄位附帶 run config
+- **AND** request MUST NOT 附帶 `reasoning_model`
 
 #### Scenario: Gun Chat 關閉深度研究
 
@@ -75,8 +76,6 @@ TBD - created by archiving change homepage-entry-split. Update Purpose after arc
 - **WHEN** 前端嘗試決定目標 assistant
 - **THEN** 推導結果 MUST 表示沒有目標
 - **AND** 前端 MUST NOT 送出 run，也 MUST NOT 退回任何預設 graph
-
----
 
 ### Requirement: 介面 MUST NOT 提供 agent 選單或暴露未展示的 graph
 
@@ -306,14 +305,15 @@ run 進行中或等待澄清回覆時，深度研究開關 MUST 不可切換；r
 
 ### Requirement: 入口拆分 MUST 保留既有跨層契約
 
-本 Change MUST NOT 改變 Graph ID、BFF Route、Runtime Event、錯誤碼、Terminal State 或 request payload shape，且 MUST NOT 需要 backend 或 BFF 變更。
+入口拆分 MUST NOT 改變 Graph ID、BFF Route、Runtime Event、錯誤碼、Terminal State 或 request payload shape，且入口拆分本身 MUST NOT 需要 backend 或 BFF 變更。唯一例外是深度研究 request 不再附帶 `reasoning_model`，此例外由 `frontend-model-selection` 規定，MUST NOT 延伸到其他欄位。
 
 #### Scenario: 契約不變
 
-- **GIVEN** 本 Change 已實作
-- **WHEN** 比對 `backend/`、`bff/` 與 `backend/langgraph.json` 的 Git Diff
-- **THEN** 這些路徑 MUST 沒有變更
-- **AND** 前端送出的 request 欄位 MUST 與相同目標 assistant 在本 Change 前送出的欄位相同
+- **GIVEN** 入口拆分已實作
+- **WHEN** 比對相同目標 assistant 在入口拆分前後送出的 request
+- **THEN** request 欄位 MUST 相同
+- **AND** 深度研究 request MUST 只差在不附帶 `reasoning_model`
+- **AND** Graph ID 與 BFF Route MUST 沒有變更
 
 #### Scenario: BFF 結構化錯誤在入口工作區中呈現
 
