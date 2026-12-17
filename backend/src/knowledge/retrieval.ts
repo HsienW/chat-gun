@@ -188,6 +188,13 @@ export async function retrieveCandidates(request: KnowledgeSearchRequest): Promi
     ...(request.sourceTypes ? { sourceTypes: request.sourceTypes } : {}),
   });
 
+  return rankCandidates(request, candidates);
+}
+
+export async function rankCandidates(request: KnowledgeSearchRequest, candidates: RecalledChunk[], strictTimeout = false): Promise<RetrievedCandidates> {
+  const { gateway } = request;
+  const callOptions = { credential: request.credential, attribution: request.attribution,
+    ...(request.signal ? { signal: request.signal } : {}), ...(request.context ? { context: request.context } : {}) };
   let mode: RetrievalMode = request.strategy === "vector_only" ? "vector_only_configured" : "vector_rerank";
   let degradation: RetrievalEvidence["degradation"];
   let scored: ScoredCandidate[] = candidates.map((chunk) => ({ chunk }));
@@ -206,6 +213,7 @@ export async function retrieveCandidates(request: KnowledgeSearchRequest): Promi
       if (request.signal?.aborted || (isKnowledgeError(error) && error.code === "KB_CANCELLED")) {
         throw new KnowledgeError("KB_CANCELLED");
       }
+      if (strictTimeout && isKnowledgeError(error) && error.code === "KB_PROVIDER_TIMEOUT") throw error;
       // Rerank failure degrades to recall-only; the degradation is always recorded in the evidence.
       mode = "vector_only_degraded";
       degradation = {
