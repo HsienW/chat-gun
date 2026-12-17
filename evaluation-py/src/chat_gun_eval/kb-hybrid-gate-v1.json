@@ -1,0 +1,137 @@
+{
+  "version": "kb-hybrid-gate-v1",
+  "rules": [
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid",
+      "split": "test",
+      "metricPath": "hand_authored.recallAt5",
+      "direction": "increase",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid",
+      "split": "test",
+      "metricPath": "hand_authored.same_series.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid",
+      "split": "test",
+      "metricPath": "hand_authored.sku_lookup.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid",
+      "split": "test",
+      "metricPath": "hand_authored.cross_lingual.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.2,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid",
+      "split": "test",
+      "metricPath": "hand_authored.multi_answer.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid",
+      "split": "test",
+      "metricPath": "hand_authored.cross_source.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid_rerank",
+      "split": "test",
+      "metricPath": "hand_authored.recallAt5",
+      "direction": "increase",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid_rerank",
+      "split": "test",
+      "metricPath": "hand_authored.same_series.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid_rerank",
+      "split": "test",
+      "metricPath": "hand_authored.sku_lookup.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid_rerank",
+      "split": "test",
+      "metricPath": "hand_authored.cross_lingual.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0.2,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid_rerank",
+      "split": "test",
+      "metricPath": "hand_authored.multi_answer.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    },
+    {
+      "evaluation": "kb-eval",
+      "strategy": "hybrid_rerank",
+      "split": "test",
+      "metricPath": "hand_authored.cross_source.recallAt5",
+      "direction": "no_decrease",
+      "tolerance": 0,
+      "minN": 10,
+      "minRuns": 3,
+      "decision": "ci"
+    }
+  ]
+}
