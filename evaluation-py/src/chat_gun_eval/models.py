@@ -18,11 +18,13 @@ type Split = Literal["dev", "test"]
 type ExpectedKind = Literal["answerable", "abstain"]
 type KBCaseStatus = Literal["completed", "failed"]
 type KBRunStatus = Literal["completed", "incomplete"]
-type Strategy = Literal["vector_only", "vector_rerank"]
+type Strategy = Literal["vector_only", "vector_rerank", "bm25_only", "hybrid", "hybrid_rerank"]
 type Category = Literal["answerable", "no_source", "clarify"]
 type ResearchStatus = Literal["completed", "failed", "timeout"]
 type Ranking = Literal["rule", "rerank", "guard"]
-type Stage = Literal["embedding", "recall", "rerank", "generation", "judge"]
+type Stage = Literal[
+    "embedding", "recall", "lexical_recall", "fusion", "rerank", "generation", "judge"
+]
 SPLITS: tuple[str, ...] = get_args(Split.__value__)
 CATEGORIES: tuple[str, ...] = get_args(Category.__value__)
 STAGES: tuple[str, ...] = get_args(Stage.__value__)
@@ -53,12 +55,42 @@ class Timing(InputModel):
 class StageLatency(InputModel):
     embedding: Timing
     recall: Timing
+    lexical_recall: Timing | None = None
+    fusion: Timing | None = None
     rerank: Timing
     generation: Timing
     judge: Timing
 
 
+type LexicalReason = Literal["LEXICAL_UNAVAILABLE", "LEXICAL_INDEX_STALE"]
+
+
+class Fusion(InputModel):
+    method: Literal["rrf", "none"]
+    strategy: Strategy
+    k: int = Field(gt=0)
+    vectorPool: int = Field(ge=0)
+    lexicalPool: int = Field(gt=0)
+
+
+class LexicalEvidence(InputModel):
+    tokenizerVersion: Name
+    fusion: Fusion
+    lexicalCoverage: float | None = Field(ge=0, le=1)
+    lexicalDegradation: LexicalReason | None = None
+    configVersion: Name
+    thresholdVersion: Name
+
+
+class LexicalProvenance(LexicalEvidence):
+    lexicalDegradationCount: int = Field(ge=0)
+    lexicalDegradations: list[LexicalReason]
+
+
 class KBCaseBase(InputModel):
+    lexical: LexicalEvidence | None = None
+    origin: str | None = None
+    tags: list[str] = Field(default_factory=list)
     caseId: Name
     split: Split
     expectedKind: ExpectedKind
@@ -121,6 +153,8 @@ class StageSummary(InputModel):
 class StageSummaries(InputModel):
     embedding: StageSummary
     recall: StageSummary
+    lexical_recall: StageSummary | None = None
+    fusion: StageSummary | None = None
     rerank: StageSummary
     generation: StageSummary
     judge: StageSummary
@@ -152,6 +186,8 @@ class KBSummaries(InputModel):
 
 
 class KBRun(InputModel):
+    lexical: LexicalProvenance | None = None
+    calibration: bool = False
     strategy: Strategy
     status: KBRunStatus
     failedCases: list[str]
@@ -299,6 +335,7 @@ class ResearchRun(InputModel):
 
 
 class Provenance(InputModel):
+    lexicalByStrategy: dict[Strategy, LexicalProvenance] = Field(default_factory=dict)
     llmEndpointHost: str | None = None
     observedProviderModels: list[str] | None = None
     generationModels: dict[str, str] | None = None

@@ -10,7 +10,15 @@ from pydantic import JsonValue, ValidationError
 from .gate import Thresholds, metric
 from .models import JsonObject, KBCompleted, KBFailed, KBRun, json_object
 from .parity import RATIO_LEAVES, check, recorded
-from .reader import InputError, LoadedRun, discover, read_run, safe_path, validation_message
+from .reader import (
+    InputError,
+    LoadedRun,
+    discover,
+    read_run,
+    require_publishable_lexical,
+    safe_path,
+    validation_message,
+)
 from .report import atomic_write, leaves, safe_report, sample_size
 
 SPLITS = ("dev", "test")
@@ -50,6 +58,7 @@ def load(paths: list[Path]) -> dict[str, list[LoadedRun]]:
     versions: set[str] = set()
     for path in discover(paths):
         item = read_run(path)
+        require_publishable_lexical(item)
         if not isinstance(item.run, KBRun):
             raise InputError(f"{item.name}: repeatability supports kb-eval runs only")
         if item.run.status != "completed" or item.run.failedCases:
@@ -141,15 +150,8 @@ def unstable(items: list[LoadedRun]) -> JsonObject:
         fields = [f for f in CASE_FIELDS if len({json.dumps(case_value(c, f)) for c in cases}) > 1]
         if not fields:
             continue
-        extra = cases[0].model_extra or {}
-        origin = extra.get("origin")
-        case_tags = extra.get("tags")
-        origin_name = origin if isinstance(origin, str) else MISSING
-        tag_names = (
-            sorted(t for t in case_tags if isinstance(t, str))
-            if isinstance(case_tags, list)
-            else []
-        )
+        origin_name = cases[0].origin or MISSING
+        tag_names = sorted(cases[0].tags)
         origins[origin_name] += 1
         tags.update(tag_names)
         rows.append(

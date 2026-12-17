@@ -22,7 +22,7 @@ def percentile(values: Sequence[float], fraction: float) -> float | None:
     return ordered[min(len(ordered) - 1, math.ceil(fraction * len(ordered)) - 1)]
 
 
-def summarize(results: Sequence[KBCase]) -> JsonObject:
+def summarize(results: Sequence[KBCase], *, extended: bool = True) -> JsonObject:
     """runner.ts summarize; failures count in cases, never in metric denominators."""
     completed = [r for r in results if isinstance(r, KBCompleted)]
     answerable = [r for r in completed if r.expectedKind == "answerable"]
@@ -30,7 +30,13 @@ def summarize(results: Sequence[KBCase]) -> JsonObject:
     answered = [r for r in answerable if not r.abstained]
     stages = {}
     for stage in STAGES:
-        timings = [getattr(r.stageLatency, stage) for r in results if r.stageLatency is not None]
+        if not extended and stage in ("lexical_recall", "fusion"):
+            continue
+        timings = [
+            t
+            for r in results
+            if r.stageLatency is not None and (t := getattr(r.stageLatency, stage)) is not None
+        ]
         values = [t.ms for t in timings if t.status == "completed" and t.ms is not None]
         stages[stage] = {
             "completed": len(values),
@@ -43,17 +49,25 @@ def summarize(results: Sequence[KBCase]) -> JsonObject:
     retrieval = []
     for r in completed:
         t = r.stageLatency
-        if t and t.embedding.status == "completed" and t.recall.status == "completed":
-            assert t.embedding.ms is not None and t.recall.ms is not None
-            rerank_ms = 0.0 if t.rerank.status == "not_run" else t.rerank.ms
-            assert rerank_ms is not None
-            retrieval.append(t.embedding.ms + t.recall.ms + rerank_ms)
+        if t and (
+            (t.embedding.status == "completed" and t.recall.status == "completed")
+            or (t.lexical_recall and t.lexical_recall.status == "completed")
+        ):
+            retrieval.append(
+                sum(
+                    s.ms
+                    for s in (t.embedding, t.recall, t.lexical_recall, t.fusion, t.rerank)
+                    if s and s.status != "not_run" and s.ms is not None
+                )
+            )
     return json_object(
         {
             "stageLatency": stages,
             "retrievalP50Ms": percentile(retrieval, 0.5),
             "retrievalP95Ms": percentile(retrieval, 0.95),
-            "degradedCases": sum(r.retrievalMode == "vector_only_degraded" for r in completed),
+            "degradedCases": sum(
+                r.retrievalMode in ("vector_only_degraded", "hybrid_degraded") for r in completed
+            ),
             "cases": len(results),
             "answerableCases": len(answerable),
             "abstainCases": len(abstain),
@@ -70,10 +84,14 @@ def summarize(results: Sequence[KBCase]) -> JsonObject:
 
 
 def rescore(run: KBRun) -> JsonObject:
+    extended = run.lexical is not None or any(
+        r.stageLatency and (r.stageLatency.lexical_recall or r.stageLatency.fusion)
+        for r in run.results
+    )
     return json_object(
         {
-            "dev": summarize([r for r in run.results if r.split == "dev"]),
-            "test": summarize([r for r in run.results if r.split == "test"]),
-            "all": summarize(run.results),
+            "dev": summarize([r for r in run.results if r.split == "dev"], extended=extended),
+            "test": summarize([r for r in run.results if r.split == "test"], extended=extended),
+            "all": summarize(run.results, extended=extended),
         }
     )

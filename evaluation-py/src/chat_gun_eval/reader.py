@@ -57,6 +57,40 @@ class LoadedRun:
         )
 
 
+def require_publishable_lexical(item: LoadedRun) -> None:
+    run = item.run
+    if not isinstance(run, KBRun):
+        return
+    external = getattr(item.provenance, "lexicalByStrategy", {}).get(run.strategy)
+    if (
+        run.calibration
+        or any(
+            info
+            and (
+                info.lexicalDegradationCount
+                or info.lexicalDegradations
+                or info.lexicalCoverage != 1
+            )
+            for info in (external, run.lexical)
+        )
+        or any(case.lexical and case.lexical.lexicalDegradation for case in run.results)
+    ):
+        raise InputError(f"{item.name}: lexical degradation or calibration, not publishable")
+    if run.strategy in ("bm25_only", "hybrid", "hybrid_rerank"):
+        if (
+            not run.lexical
+            or run.lexical != external
+            or run.lexical.fusion.strategy != run.strategy
+        ):
+            raise InputError(f"{item.name}: missing or mismatched lexical provenance")
+        if (
+            run.status != "completed"
+            or run.failedCases
+            or any(r.status != "completed" for r in run.results)
+        ):
+            raise InputError(f"{item.name}: incomplete lexical run")
+
+
 def read_run(path: Path, *, summary_only: bool = False) -> LoadedRun:
     path = safe_path(path)
     provenance_path = safe_path(path.parent / "provenance.json")

@@ -10,7 +10,7 @@ from pydantic import JsonValue
 from . import chain
 from .models import KBCompleted, KBRun, json_object
 from .parity import recorded
-from .reader import InputError, LoadedRun, safe_path
+from .reader import InputError, LoadedRun, require_publishable_lexical, safe_path
 
 NOTICE = "評測 endpoint 為北京，非部署區域；新加坡相容性與成本由 demo-predeploy-cost-and-packaging 驗證。"
 
@@ -96,14 +96,22 @@ def sample_size(loaded: LoadedRun, metric: str) -> int:
         if key.startswith("retrieval"):
             return sum(
                 r.stageLatency is not None
-                and r.stageLatency.embedding.status == "completed"
-                and r.stageLatency.recall.status == "completed"
+                and (
+                    (
+                        r.stageLatency.embedding.status == "completed"
+                        and r.stageLatency.recall.status == "completed"
+                    )
+                    or (
+                        r.stageLatency.lexical_recall is not None
+                        and r.stageLatency.lexical_recall.status == "completed"
+                    )
+                )
                 for r in completed
             )
         if key == "stageLatency" and parts[-1] in {"p50Ms", "p95Ms"}:
             return sum(
                 r.stageLatency is not None
-                and getattr(r.stageLatency, parts[2]).status == "completed"
+                and getattr(getattr(r.stageLatency, parts[2]), "status", None) == "completed"
                 for r in cases
             )
         return len(cases)
@@ -142,6 +150,10 @@ def compare(
         raise InputError("compare requires runs of the same evaluation type")
     if any(isinstance(r.run, chain.ChainRun) and not r.run.publishable for r in runs):
         raise InputError("chain run is not publishable")
+    for item in runs:
+        require_publishable_lexical(item)
+    if any(isinstance(item.run, KBRun) and item.run.lexical for item in runs):
+        raise InputError("use paired --mapping for lexical comparisons")
     cross = len({r.versions for r in runs}) != 1
     if cross and not allow_cross_version:
         raise InputError(
@@ -190,6 +202,23 @@ def compare(
             + " | ".join(cell(p[key]) if key in p else "未記錄" for p in provenance)
             + " |"
         )
+    if runs[0].kind == "kb":
+        for name in (
+            "tokenizerVersion",
+            "fusion",
+            "lexicalCoverage",
+            "lexicalDegradationCount",
+            "lexical_recall",
+        ):
+            values = [
+                "未量測"
+                if isinstance(r.run, KBRun)
+                and not r.run.lexical
+                and not any(c.stageLatency and c.stageLatency.lexical_recall for c in r.run.results)
+                else "未執行"
+                for r in runs
+            ]
+            lines.append("| " + name + " | " + " | ".join(values) + " |")
     summaries = [leaves(recorded(r)) for r in runs]
     lines += [
         "",
