@@ -21,7 +21,7 @@ type CapturedRequest = {
     messages?: Array<{ role: string; content: unknown; tool_call_id?: string }>;
   };
 };
-type GraphRunOptions = { scenario?: "tool" | "malformed"; stream?: boolean };
+type GraphRunOptions = { scenario?: "tool" | "malformed"; stream?: boolean; override?: string; checkpoint?: boolean; research?: string };
 
 function restoreGraphRun() {
   vi.restoreAllMocks();
@@ -52,6 +52,7 @@ async function runGraph(graphId: GraphId, purposeModel: string | undefined, thin
   vi.stubEnv("MCP_LOAD_ON_START", "false");
   for (const key of MODEL_KEYS) vi.stubEnv(key, "");
   if (purposeModel) for (const key of PURPOSE_KEYS) vi.stubEnv(key, purposeModel);
+  if (options.research) vi.stubEnv("QWEN_RESEARCH_MODEL", options.research);
   vi.resetModules();
 
   const admission = await import("../runtime/execution-context/graph-task-admission.js");
@@ -116,7 +117,14 @@ async function runGraph(graphId: GraphId, purposeModel: string | undefined, thin
         const stream: AsyncIterable<unknown> = await graph.stream(input, { ...config, streamMode: ["updates", "custom"] });
         for await (const event of stream) events.push(JSON.parse(JSON.stringify(event)) as unknown);
       } else {
-        output = await graph.invoke(input, config);
+        if (options.checkpoint) {
+          await graph.invoke({ ...input, reasoning_model: "qwen-plus" }, config);
+          requests.length = 0;
+          generationCalls = 0;
+          config.configurable.run_id = crypto.randomUUID();
+          config.configurable["x-request-id"] = crypto.randomUUID();
+        }
+        output = await graph.invoke(options.override ? { ...input, reasoning_model: options.override } : input, config);
       }
     } catch (caught) {
       if (options.scenario !== "malformed" || !(caught instanceof Error)) throw caught;
@@ -236,4 +244,18 @@ describe("registered graphs use the configured generation model with thinking of
     expect(rollback.error?.errorCode).toBe(flash.error?.errorCode);
     expect(shape(rollback.error)).toEqual(shape(flash.error));
   });
+});
+
+describe("deep research model routing", () => {
+  afterEach(restoreGraphRun);
+
+  it.each([
+    { name: "legacy input", options: { override: "qwen-plus" }, expected: "qwen3.5-flash" },
+    { name: "old checkpoint", options: { checkpoint: true }, expected: "qwen3.5-flash" },
+    { name: "research before chat", options: { override: "client-injected", research: "qwen-max" }, expected: "qwen-max" },
+  ])("ignores $name for planning and synthesis", async ({ options, expected }) => {
+    const { requests, output } = await runGraph("deep_researcher", options.research ? "qwen-turbo" : undefined, "", options);
+    expect(output).toMatchObject({ reasoning_model: options.override ?? "qwen-plus" });
+    expect(generation(requests).map(({ body }) => body.model)).toEqual([expected, expected]);
+  }, 60_000);
 });

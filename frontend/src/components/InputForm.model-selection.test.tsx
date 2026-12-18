@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { InputForm } from '@/components/InputForm';
 import { AgentId } from '@/types/agents';
-import { DEFAULT_MODEL } from '@/types/models';
 
 function renderForm(overrides: Partial<React.ComponentProps<typeof InputForm>> = {}) {
   const props: React.ComponentProps<typeof InputForm> = {
@@ -21,15 +20,20 @@ function renderForm(overrides: Partial<React.ComponentProps<typeof InputForm>> =
 }
 
 describe('InputForm model selection', () => {
-  it('submits the Qwen default model for a new Deep Research prompt', () => {
+  it('submits effort and attachments without a model', () => {
     const { onSubmit } = renderForm();
 
     const input = screen.getByPlaceholderText('輸入你的問題...');
     fireEvent.change(input, { target: { value: '幫我查台北今天的天氣' } });
     fireEvent.keyDown(input, { key: 'Enter', shiftKey: false });
 
-    expect(onSubmit).toHaveBeenCalledWith('幫我查台北今天的天氣', 'medium', DEFAULT_MODEL, []);
-    expect(DEFAULT_MODEL).toMatch(/^qwen-/);
+    expect(onSubmit).toHaveBeenCalledWith('幫我查台北今天的天氣', 'medium', []);
+    expect(screen.getAllByRole('combobox')).toHaveLength(1);
+  });
+
+  it.each([AgentId.CHATBOT, AgentId.SHOPPING_ASSISTANT])('has no model selector for %s', targetAgentId => {
+    renderForm({ targetAgentId });
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
   });
 });
 

@@ -30,7 +30,7 @@ vi.mock('@/components/ChatMessagesView', () => ({
     liveActivityEvents: Array<{ title: string }>;
     answerStreamNotices?: Record<string, string>;
     deepResearch?: { onChange: (enabled: boolean) => void };
-    onSubmit: (input: string, effort: string, model: string, attachments: unknown[]) => void;
+    onSubmit: (input: string, effort: string, attachments: unknown[]) => void;
     regenerableAnswerIds?: ReadonlySet<string>;
     onRegenerateAnswer?: () => void;
   }) => (
@@ -38,7 +38,7 @@ vi.mock('@/components/ChatMessagesView', () => ({
       <button type="button" onClick={() => props.deepResearch?.onChange(true)}>
         deep-research-on
       </button>
-      <button type="button" onClick={() => props.onSubmit('next question', 'standard', 'test-model', [])}>
+      <button type="button" onClick={() => props.onSubmit('next question', 'standard', [])}>
         submit-next
       </button>
       <div data-testid="live-activity">{props.liveActivityEvents.map((event) => event.title).join('|')}</div>

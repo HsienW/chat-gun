@@ -23,13 +23,13 @@ function renderedEvent(event: Parameters<typeof runtimeEventToProcessedEvent>[0]
 }
 
 describe('image recognition activity', () => {
-  const model = 'qwen3.5-flash';
   it.each([
-    ['succeeded', '圖片辨識完成（模型：qwen3.5-flash）'],
-    ['failed', '圖片辨識失敗（模型：qwen3.5-flash）'],
-  ])('renders %s using the backend model', (status, title) => {
+    ['succeeded', 'qwen3.5-flash', '圖片辨識完成（模型：qwen3.5-flash）'],
+    ['succeeded', 'qwen-vl-plus', '圖片辨識完成（模型：qwen-vl-plus）'],
+    ['failed', 'qwen3.5-flash', '圖片辨識失敗（模型：qwen3.5-flash）'],
+  ])('renders %s using the backend model', (status, model, title) => {
     const events = extractAgentRuntimeEvents({
-      analyze_images: { reasoning_model: 'qwen-plus', imageRecognition: {
+      analyze_images: { imageRecognition: {
         status, model, provider: 'qwen', imageCount: 1, error: 'private provider diagnostic',
       } },
     });

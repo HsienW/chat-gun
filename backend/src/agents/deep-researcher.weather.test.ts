@@ -1356,6 +1356,18 @@ describe("Deep Research weather structured result integration", () => {
     ).toBe("targeted_tools");
   });
 
+  it("preserves the missing-location fallback when planning and extraction fail", async () => {
+    const invoke = vi.fn().mockRejectedValue(new Error("provider failed"));
+    const create = vi.spyOn(llmGateway, "createChatModel").mockReturnValue({ invoke });
+    const state = makePlannerState([new HumanMessage("明天會下雨嗎？")]);
+    const planned = await deepResearcherWeatherTestInternals.planResearch(state, {});
+    expect(planned.plan?.answerMode).toBe("clarify");
+    expect(invoke).toHaveBeenCalledTimes(2);
+    expect(create.mock.calls.map(([options]) => [options?.purpose, options?.model])).toEqual([
+      ["research", undefined], ["research", undefined],
+    ]);
+  });
+
   it("limits missing-location weather extraction to one retry and skips the weather tool", async () => {
     const question = "\u660e\u5929\u6703\u4e0b\u96e8\u55ce\uff1f";
     const invoke = vi
@@ -2310,6 +2322,9 @@ describe("Deep Research weather structured result integration", () => {
     );
 
     expect(repaired).toEqual([]);
+    const [options] = vi.mocked(llmGateway.createChatModel).mock.calls[0];
+    expect(options?.purpose).toBe("research");
+    expect(options?.model).toBeUndefined();
   });
 
   it("records sanitized planner diagnostics without leaking sensitive fields", async () => {

@@ -339,7 +339,7 @@ Frontend chat MUST not crash or silently treat a trailing SSE `event: error` as 
 - **AND** it MUST NOT append malformed activity data that causes terminal state regression
 
 ### Requirement: 圖片辨識活動 MUST 顯示 backend 回傳的實際模型
-深度研究的研究流程 Timeline MUST 在收到圖片辨識節點更新時顯示圖片辨識活動，並顯示 backend 回傳的實際模型 id。frontend MUST NOT 寫死任何模型名稱，MUST NOT 以模型選單的值代替。活動項目 MUST 使用既有 known runtime event 形狀，不新增 event type。
+深度研究的研究流程 Timeline MUST 在收到圖片辨識節點更新時顯示圖片辨識活動，並顯示 backend 回傳的實際模型 id。frontend MUST NOT 寫死任何模型名稱，MUST NOT 以任何本地模型常數代替或補值。活動項目 MUST 使用既有 known runtime event 形狀，不新增 event type。
 
 #### Scenario: 圖片辨識成功
 - **GIVEN** 圖片辨識節點更新的結果為成功，模型 id 為 `qwen3.5-flash`
@@ -347,11 +347,11 @@ Frontend chat MUST not crash or silently treat a trailing SSE `event: error` as 
 - **THEN** Timeline MUST 顯示圖片辨識完成的活動項目
 - **AND** 該項目 MUST 顯示模型 `qwen3.5-flash`
 
-#### Scenario: 模型 id 來自 backend 而非選單
-- **GIVEN** 使用者在模型選單選擇 `Qwen Plus`
-- **AND** 圖片辨識節點更新的模型 id 為 `qwen3.5-flash`
+#### Scenario: 模型 id 只來自 backend
+- **GIVEN** 圖片辨識節點更新的模型 id 為 `qwen-vl-plus`
 - **WHEN** frontend 顯示圖片辨識活動
-- **THEN** 該項目 MUST 顯示 `qwen3.5-flash`，MUST NOT 顯示 `qwen-plus`
+- **THEN** 該項目 MUST 顯示 `qwen-vl-plus`
+- **AND** frontend MUST NOT 以任何本地模型常數代替或補值
 
 #### Scenario: 圖片辨識失敗
 - **GIVEN** 圖片辨識節點更新的結果為失敗，模型 id 為 `qwen3.5-flash`

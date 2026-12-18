@@ -33,7 +33,6 @@ vi.mock('@/components/WelcomeScreen', () => ({
     handleSubmit: (
       input: string,
       effort: string,
-      model: string,
       attachments: unknown[]
     ) => void;
     isLoading: boolean;
@@ -51,7 +50,7 @@ vi.mock('@/components/WelcomeScreen', () => ({
       <button
         type="button"
         onClick={() =>
-          props.handleSubmit('next question', 'standard', 'test-model', [])
+          props.handleSubmit('next question', 'standard', [])
         }
       >
         submit
@@ -73,7 +72,6 @@ vi.mock('@/components/ChatMessagesView', () => ({
     onSubmit: (
       input: string,
       effort: string,
-      model: string,
       attachments: unknown[]
     ) => void;
     liveActivityEvents: Array<{ title: string }>;
@@ -106,7 +104,7 @@ vi.mock('@/components/ChatMessagesView', () => ({
       <button
         type="button"
         onClick={() =>
-          props.onSubmit('next question', 'standard', 'test-model', [])
+          props.onSubmit('next question', 'standard', [])
         }
       >
         submit-next

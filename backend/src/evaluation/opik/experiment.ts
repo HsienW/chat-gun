@@ -6,7 +6,7 @@ import { HumanMessage } from "@langchain/core/messages";
 
 import { deepResearcherGraph } from "../../agents/deep-researcher.js";
 import { parseExecutedToolCallArtifact } from "../../agents/executed-tool-call.js";
-import { getConfiguredLlmProvider } from "../../platform/llm-gateway.js";
+import { enabledChatModels, getConfiguredLlmProvider } from "../../platform/llm-gateway.js";
 import { TRUSTED_PRINCIPAL_HEADERS } from "../../runtime/authorization/principal.js";
 import { TRUSTED_SCOPE_FIELDS } from "../../runtime/execution-context/read-execution-context.js";
 import { getAgentRuntimeConfig } from "../../platform/runtime-config.js";
@@ -270,7 +270,7 @@ const EVALUATION_ID_PREFIX = "opik-eval";
 /** The part of the deep-researcher graph the default runner calls; tests pass an entry-wrapped stub. */
 interface EvaluationGraph {
   invoke(
-    input: { messages: HumanMessage[]; reasoning_model: string },
+    input: { messages: HumanMessage[] },
     config: { runId: string; signal: AbortSignal; configurable: Record<string, string> }
   ): Promise<unknown>;
 }
@@ -310,7 +310,6 @@ async function runDefaultAgent(
   const output: unknown = await graph.invoke(
     {
       messages: [new HumanMessage(renderStructuredRequest(item))],
-      reasoning_model: context.agentConfig.model,
     },
     {
       runId: context.runId,
@@ -500,10 +499,12 @@ export async function runExperiment(
 ): Promise<ExperimentResult> {
   validateConfig(config);
   if (!dependencies.runAgent) {
-    validateDefaultProvider(
-      config.agentConfig.provider,
-      getConfiguredLlmProvider()
-    );
+    const provider = getConfiguredLlmProvider();
+    validateDefaultProvider(config.agentConfig.provider, provider);
+    const research = enabledChatModels([{ purpose: "research" }]).find(entry => entry.provider === provider);
+    if (!research || config.agentConfig.model !== research.model) {
+      throw new TypeError("Declared agent model does not match the configured research model");
+    }
   }
   const resolvedDependencies: ExperimentDependencies = {
     ...defaultDependencies(),

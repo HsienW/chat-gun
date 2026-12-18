@@ -3,14 +3,12 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Brain,
-  Cpu,
   ImagePlus,
   Search,
   Send,
   SquarePen,
   StopCircle,
   X,
-  Zap,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -32,14 +30,11 @@ import {
   ProcessedImageAttachment,
   validateImageFile,
 } from '@/lib/image-upload';
-import { isValidModelId } from '@/lib/models';
 import { AgentId } from '@/types/agents';
-import { AVAILABLE_MODELS, DEFAULT_MODEL } from '@/types/models';
 
 export type SubmitHandler = (
   inputValue: string,
   effort: string,
-  model: string,
   attachments: ProcessedImageAttachment[]
 ) => void;
 
@@ -85,7 +80,6 @@ export const InputForm: React.FC<InputFormProps> = ({
   const internalInputValue = draft?.value ?? localInputValue;
   const setInternalInputValue = draft?.onChange ?? setLocalInputValue;
   const [effort, setEffort] = useState('medium');
-  const [model, setModel] = useState(DEFAULT_MODEL);
   const [imageItems, setImageItems] = useState<ImageUploadItem[]>([]);
   const [preflightError, setPreflightError] = useState<{ fileName?: string; text: LocalizedText }[] | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -200,16 +194,10 @@ export const InputForm: React.FC<InputFormProps> = ({
       .map((item) => item.attachment)
       .filter((attachment): attachment is ProcessedImageAttachment => Boolean(attachment));
     if (!internalInputValue.trim() && completedAttachments.length === 0) return;
-    onSubmit(internalInputValue, effort, model, completedAttachments);
+    onSubmit(internalInputValue, effort, completedAttachments);
     setInternalInputValue('');
     imageItemsRef.current = [];
     setImageItems([]);
-  };
-
-  const handleModelChange = (value: string) => {
-    if (isValidModelId(value)) {
-      setModel(value);
-    }
   };
 
   const handleInternalKeyDown = (
@@ -230,17 +218,6 @@ export const InputForm: React.FC<InputFormProps> = ({
   const isSubmitDisabled =
     !canSubmitContent || isLoading || hasPendingUploads || hasFailedUploads;
   const showEffortSelector = targetAgentId === AgentId.DEEP_RESEARCHER;
-
-  const getModelIcon = (iconName: string, iconColor: string) => {
-    switch (iconName) {
-      case 'zap':
-        return <Zap className={`h-4 w-4 mr-2 ${iconColor}`} />;
-      case 'cpu':
-        return <Cpu className={`h-4 w-4 mr-2 ${iconColor}`} />;
-      default:
-        return <Cpu className="h-4 w-4 mr-2 text-[#E7D9C1]" />;
-    }
-  };
 
   const controlClass =
     'flex flex-row gap-2 bg-card/90 border border-border text-[#E7D9C1] rounded-xl rounded-t-sm pl-2 pr-2 max-w-[100%] sm:max-w-[90%] shadow-sm';
@@ -433,32 +410,6 @@ export const InputForm: React.FC<InputFormProps> = ({
               </Select>
             </div>
           )}
-
-          <div className={controlClass}>
-            <div className="flex flex-row items-center text-sm ml-2">
-              <Cpu className="h-4 w-4 mr-2" />
-              {i18n.t('workspace:composer.model')}
-            </div>
-            <Select value={model} onValueChange={handleModelChange}>
-              <SelectTrigger className="w-[150px] bg-transparent border-none cursor-pointer">
-                <SelectValue placeholder={i18n.t('workspace:composer.model')} />
-              </SelectTrigger>
-              <SelectContent className={selectContentClass}>
-                {AVAILABLE_MODELS.map((modelInfo) => (
-                  <SelectItem
-                    key={modelInfo.id}
-                    value={modelInfo.id}
-                    className={selectItemClass}
-                  >
-                    <div className="flex items-center">
-                      {getModelIcon(modelInfo.icon, modelInfo.iconColor)}
-                      {modelInfo.name}
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
         </div>
 
         {hasHistory && (
