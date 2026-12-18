@@ -14,6 +14,7 @@ import {
 
 import { House } from 'lucide-react';
 
+import { fetchModelProfile, ModelProfileContext, type ModelProfileState } from '@/lib/model-profile';
 import { WelcomeScreen } from '@/components/WelcomeScreen';
 import { ChatMessagesView } from '@/components/ChatMessagesView';
 import { ChatSettings } from '@/components/ChatSettings';
@@ -805,6 +806,15 @@ function ChatWorkspace({
     ]
   );
 
+  const [modelProfile, setModelProfile] = useState<ModelProfileState>({ status: 'loading' });
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchModelProfile(fetch, controller.signal).then(profile => {
+      if (!controller.signal.aborted) setModelProfile(profile);
+    });
+    return () => controller.abort();
+  }, []);
+
   // Disconnect recovery comes from the BFF profile through the single recovery table (design D12).
   const [applicationProfile, setApplicationProfile] = useState<ApplicationProfile>(FALLBACK_APPLICATION_PROFILE);
   useEffect(() => {
@@ -1012,7 +1022,7 @@ function ChatWorkspace({
     : undefined;
 
   return (
-    <>
+    <ModelProfileContext value={modelProfile}>
       <div className="fixed top-4 left-4 z-50 flex items-center gap-2">
         <ModeSwitcher current={entry} locked={isRunActive} onSelect={requestNavigation} />
         <button
@@ -1079,6 +1089,6 @@ function ChatWorkspace({
           />
         )}
       </div>
-    </>
+    </ModelProfileContext>
   );
 }
