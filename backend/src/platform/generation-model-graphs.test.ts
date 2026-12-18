@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { HumanMessage } from "@langchain/core/messages";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { checkProfile, configureProfile, profileCases } from "../agents/answer-model.fixtures.js";
 import { DEFAULT_GENERATION_MODEL } from "./generation-model-profile.js";
 
 const GRAPH_IDS = ["chatbot", "deep_researcher", "shopping_assistant", "math_agent", "mcp_agent"] as const;
@@ -21,7 +22,7 @@ type CapturedRequest = {
     messages?: Array<{ role: string; content: unknown; tool_call_id?: string }>;
   };
 };
-type GraphRunOptions = { scenario?: "tool" | "malformed"; stream?: boolean; override?: string; checkpoint?: boolean; research?: string };
+type GraphRunOptions = { profile?: typeof profileCases[number]; scenario?: "tool" | "malformed"; stream?: boolean; override?: string; checkpoint?: boolean; research?: string };
 
 function restoreGraphRun() {
   vi.restoreAllMocks();
@@ -52,6 +53,7 @@ async function runGraph(graphId: GraphId, purposeModel: string | undefined, thin
   vi.stubEnv("MCP_LOAD_ON_START", "false");
   for (const key of MODEL_KEYS) vi.stubEnv(key, "");
   if (purposeModel) for (const key of PURPOSE_KEYS) vi.stubEnv(key, purposeModel);
+  if (options.profile) configureProfile(options.profile);
   if (options.research) vi.stubEnv("QWEN_RESEARCH_MODEL", options.research);
   vi.resetModules();
 
@@ -244,6 +246,19 @@ describe("registered graphs use the configured generation model with thinking of
     expect(rollback.error?.errorCode).toBe(flash.error?.errorCode);
     expect(shape(rollback.error)).toEqual(shape(flash.error));
   });
+});
+
+describe("internal model profile matches registered answer calls", () => {
+  afterEach(restoreGraphRun);
+  for (const id of ["chatbot", "deep_researcher"] as const) {
+    it.each(profileCases)(id + " / $label", async (profile) => {
+      const { requests } = await runGraph(id, undefined, "", { profile });
+      const assistants = await checkProfile(profile);
+      const calls = generation(requests);
+      expect(calls).toHaveLength(id === "chatbot" ? 1 : 2);
+      for (const { body } of calls) expect(body.model).toBe(assistants[id].model);
+    }, 60_000);
+  }
 });
 
 describe("deep research model routing", () => {

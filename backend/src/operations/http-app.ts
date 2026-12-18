@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 
+import { resolveAnswerModels } from "../agents/answer-model.js";
 import { metricsApp } from "../platform/metrics/metrics-endpoint.js";
 import { getMetricsCollector } from "../platform/metrics/metrics-collector.js";
 import {
@@ -20,6 +21,7 @@ type SubjectRightsHttpDependencies = Parameters<typeof createSubjectRightsHttpAp
 export interface OperationsHttpAppDependencies {
   healthProbe(): Promise<RuntimeHealthProjection> | RuntimeHealthProjection;
   subjectRightsProvider?(): SubjectRightsHttpDependencies | undefined;
+  answerModels?: typeof resolveAnswerModels;
   usageMetadata?(): Promise<{ version: "usage-ledger@1"; currency: string | null; timeZone: string; keyPrefix: string; shared: boolean; pricesComplete: boolean; ready: boolean }>;
   acceptNewWorkCheck?(): Promise<boolean>;
   /** Defaults to the runtime wiring check: answer streaming enabled but unwired is not ready. */
@@ -88,6 +90,30 @@ export function createOperationsHttpApp(
   dependencies: OperationsHttpAppDependencies = { healthProbe: defaultHealthProbe },
 ) {
   const app = new Hono();
+
+  app.all("/internal/model-profile", (context) => {
+    context.header("cache-control", "no-store");
+    if (context.req.method !== "GET") return context.body(null, 405);
+    try {
+      const models = (dependencies.answerModels ?? resolveAnswerModels)();
+      const profile = (model: string) => {
+        if (!model.trim() || model.length > 128 || /\p{Cc}/u.test(model)) {
+          throw new Error("Invalid answer model");
+        }
+        return { model };
+      };
+      return context.json({
+        schemaVersion: "1",
+        assistants: {
+          chatbot: profile(models.chatbot),
+          deep_researcher: profile(models.deep_researcher),
+          shopping_assistant: profile(models.shopping_assistant),
+        },
+      });
+    } catch {
+      return context.json({ code: "model_profile_unavailable" }, 503);
+    }
+  });
 
   app.get("/internal/usage-ledger/metadata", async (context) => {
     try {
