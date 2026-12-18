@@ -311,18 +311,74 @@ function applyCors(req: IncomingMessage, res: ServerResponse, config: BffConfig)
   );
 }
 
+function prepareJson(
+  res: ServerResponse,
+  status: number,
+  body: Record<string, unknown>,
+  requestId?: string
+): Buffer {
+  const payload = Buffer.from(JSON.stringify(body));
+  res.statusCode = status;
+  res.setHeader("content-type", "application/json; charset=utf-8");
+  res.setHeader("content-length", String(payload.byteLength));
+  if (requestId) res.setHeader("x-request-id", requestId);
+  return payload;
+}
+
 function sendJson(
   res: ServerResponse,
   status: number,
   body: Record<string, unknown>,
   requestId?: string
 ): void {
-  const payload = Buffer.from(JSON.stringify(body));
-  res.statusCode = status;
-  res.setHeader("content-type", "application/json; charset=utf-8");
-  res.setHeader("content-length", String(payload.byteLength));
-  if (requestId) res.setHeader("x-request-id", requestId);
-  res.end(payload);
+  res.end(prepareJson(res, status, body, requestId));
+}
+
+const BODY_REJECTION_DRAIN_MS = 250;
+
+class PayloadTooLargeError extends Error {
+  readonly name = "PayloadTooLargeError";
+  readonly code = "PAYLOAD_TOO_LARGE";
+
+  constructor() {
+    super("Request body too large");
+  }
+}
+
+function sendPayloadTooLarge(
+  req: IncomingMessage,
+  res: ServerResponse,
+  error: PayloadTooLargeError,
+  requestId: string
+): void {
+  if (res.destroyed || res.writableEnded) return;
+  res.setHeader("Connection", "close");
+  const payload = prepareJson(res, 413, {
+    error: { code: error.code, message: error.message },
+  }, requestId);
+  if (req.complete) {
+    res.end(payload);
+    return;
+  }
+
+  // Node closes the socket on finish. Announce 413 immediately, then discard
+  // in-flight bytes briefly so unread TCP data doesn't reset the response.
+  res.flushHeaders();
+  const cleanup = () => {
+    clearTimeout(timer);
+    req.off("end", finish);
+  };
+  const finish = () => {
+    cleanup();
+    if (!res.destroyed && !res.writableEnded) res.end(payload);
+  };
+  const timer = setTimeout(finish, BODY_REJECTION_DRAIN_MS);
+  res.once("close", cleanup);
+  res.once("finish", () => {
+    if (!req.complete) req.destroy();
+  });
+  req.once("end", finish);
+  req.resume();
 }
 
 async function readRequestBody(
@@ -346,18 +402,19 @@ async function readRequestBody(
 
   req.on("close", onClose);
   try {
-    for await (const chunk of req) {
+    // The default async iterator destroys the socket on early return, before the 413.
+    for await (const chunk of req.iterator({ destroyOnReturn: false })) {
       const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
       totalBytes += buffer.byteLength;
       if (totalBytes > maxBytes) {
-        const error = new Error("Request body too large");
-        error.name = "PayloadTooLargeError";
-        throw error;
+        if (closedBeforeComplete) break;
+        throw new PayloadTooLargeError();
       }
       chunks.push(buffer);
     }
   } catch (error) {
-    if (closedBeforeComplete || !req.complete) {
+    if (error instanceof PayloadTooLargeError) throw error;
+    if (closedBeforeComplete) {
       throw createBffAbortError(disconnectReason, error);
     }
     throw error;
@@ -365,7 +422,7 @@ async function readRequestBody(
     req.off("close", onClose);
   }
 
-  if (closedBeforeComplete || !req.complete) {
+  if (closedBeforeComplete) {
     throw createBffAbortError(disconnectReason);
   }
 
@@ -440,8 +497,8 @@ async function handleAnonymousMigration(
     });
     sendJson(res, result.result === "conflict" ? 409 : 200, result, ctx.requestId);
   } catch (error) {
-    if (error instanceof Error && error.name === "PayloadTooLargeError") {
-      sendJson(res, 413, { error: { code: "PAYLOAD_TOO_LARGE", message: "Request body too large" } }, ctx.requestId);
+    if (error instanceof PayloadTooLargeError) {
+      sendPayloadTooLarge(req, res, error, ctx.requestId);
       return;
     }
     if (error instanceof Error && error.message === "ANONYMOUS_CREDENTIAL_INVALID") {
@@ -1352,20 +1409,23 @@ async function proxyLangGraph(
         requestId: ctx.requestId,
       };
     }
+    const oversized = error instanceof PayloadTooLargeError;
     console.error(
       JSON.stringify({
         event: "bff_upstream_error",
         requestId: ctx.requestId,
         method: req.method,
         path: req.url,
-        statusCode: res.headersSent
-          ? res.statusCode
-          : diagnosticStatusForBffErrorCode(abortReason?.code ?? "upstream_error"),
+        statusCode: oversized
+          ? 413
+          : res.headersSent
+            ? res.statusCode
+            : diagnosticStatusForBffErrorCode(abortReason?.code ?? "upstream_error"),
         durationMs: Date.now() - ctx.startedAt,
         upstreamStatus: observedUpstreamStatus,
         upstreamUrl: attemptedUpstreamUrl?.toString(),
         attemptedUpstreamUrls: upstreamUrls.map((url) => url.toString()),
-        errorCode: abortReason?.code,
+        errorCode: oversized ? error.code : abortReason?.code,
         abortReasonCode: abortReason?.code,
         clientDisconnected: abortReason?.code === "client_disconnected",
         streamStarted: res.headersSent,
@@ -1382,8 +1442,8 @@ async function proxyLangGraph(
       })
     );
 
-    if (error instanceof Error && error.name === "PayloadTooLargeError") {
-      sendJson(res, 413, { error: "Request body too large" }, ctx.requestId);
+    if (oversized) {
+      sendPayloadTooLarge(req, res, error, ctx.requestId);
       return;
     }
 
