@@ -1,6 +1,6 @@
 import { getAgentRuntimeConfig } from "../../platform/runtime-config.js";
 import type { EvalCase } from "./eval-case.js";
-import type { EvaluationProvenance } from "./report.js";
+import { isPublishable, type EvaluationProvenance } from "./report.js";
 import type { CaseResult, EvaluationRun } from "./runner.js";
 
 export type OpikPublication =
@@ -48,7 +48,7 @@ export async function publishEvaluationToOpik(
   cases: readonly EvalCase[],
   provenance: EvaluationProvenance
 ): Promise<OpikPublication> {
-  if (runs.some((run) => run.status !== "completed")) return { status: "skipped", reason: "incomplete_run" };
+  if (!isPublishable(runs)) return { status: "skipped", reason: "incomplete_run" };
   const config = getAgentRuntimeConfig();
   if (!config.opikEnabled) return { status: "skipped", reason: "disabled" };
   if (!config.opikRedactEnabled) return { status: "skipped", reason: "redaction_required" };

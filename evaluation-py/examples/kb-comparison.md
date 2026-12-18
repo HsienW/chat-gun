@@ -35,6 +35,11 @@
 | runnerVersion | 未記錄 | 未記錄 |
 | runCount | 1 | 1 |
 | date | 2026-10-27 | 2026-10-27 |
+| tokenizerVersion | 未量測 | 未量測 |
+| fusion | 未量測 | 未量測 |
+| lexicalCoverage | 未量測 | 未量測 |
+| lexicalDegradationCount | 未量測 | 未量測 |
+| lexical_recall | 未量測 | 未量測 |
 
 ## 指標
 

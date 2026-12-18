@@ -1,3 +1,7 @@
+import { readFile } from "node:fs/promises";
+import { lexicalConfig } from "./config.js";
+import { vi } from "vitest";
+import { FakeKnowledgeModelGateway } from "./testing-fakes.js";
 import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -67,7 +71,8 @@ const LIVE_URL = process.env.KNOWLEDGE_TEST_DATABASE_URL;
 
 /** Live pgvector evidence; runs only when a disposable knowledge database is provided. */
 describe.skipIf(LIVE_URL === undefined || LIVE_URL === "")("PgKnowledgeStore against pgvector", () => {
-  const pool = new Pool({ connectionString: LIVE_URL });
+  const schema = `kb_test_${process.pid}_${Date.now()}`;
+  const pool = new Pool({ connectionString: LIVE_URL, options: `-c search_path=${schema},public` });
   const store = new PgKnowledgeStore(pool);
   const space: EmbeddingSpace = { embeddingSpaceId: "live-test:8", provider: "test", model: "live-test", dimensions: 8 };
   const tenant = `tenant-${Date.now()}`;
@@ -87,14 +92,16 @@ describe.skipIf(LIVE_URL === undefined || LIVE_URL === "")("PgKnowledgeStore aga
     store.recall({ tenantId, embeddingSpace: space, queryEmbedding: hashEmbedding(text, 8), limit: 10 });
 
   beforeAll(async () => {
+    const { rows } = await pool.query("SELECT to_regclass('kb_chunk') AS existing, to_regclass('_kb_migrations') AS ledger");
+    if (rows[0].existing || rows[0].ledger) throw Error("Requires an empty disposable test database");
+    await pool.query("CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public");
+    await pool.query(`CREATE SCHEMA ${schema}`);
     await runKnowledgeMigrations(pool);
     await store.ensureEmbeddingSpace(space);
     await store.beginRun({ runId, tenantId: tenant, corpusVersion: "kb-live", embeddingSpaceId: space.embeddingSpaceId, chunkingPolicyVersion: "test" });
   });
   afterAll(async () => {
-    await pool.query("DELETE FROM kb_chunk WHERE tenant_id = ANY($1)", [[tenant, `${tenant}-b`]]);
-    await pool.query("DELETE FROM kb_source WHERE tenant_id = ANY($1)", [[tenant, `${tenant}-b`]]);
-    await pool.query("DELETE FROM kb_ingestion_run WHERE run_id = $1", [runId]);
+    await pool.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);
     await pool.end();
   });
 
@@ -110,6 +117,86 @@ describe.skipIf(LIVE_URL === undefined || LIVE_URL === "")("PgKnowledgeStore aga
     const removed = await store.deleteSource(tenant, "policy-a");
     expect(removed.removedChunks).toBe(1);
     expect(await recall("return within days")).toEqual([]);
+  });
+
+  it("rolls back failed posting inserts, cascades, backfills and reverses only 002", async () => {
+    const id = "lexical-scope";
+    const text = "SKU-17 SKU-17";
+    const count = async () => (await pool.query("SELECT term_frequency FROM kb_lexical_posting WHERE tenant_id=$1 AND term=$2", [tenant, "sku-17"])).rows;
+    await store.publishSourceVersion(source(id, 1, "first"), [chunk(id, 1, text)]);
+    expect(await count()).toEqual([{ term_frequency: 2 }]);
+    await pool.query("ALTER TABLE kb_lexical_posting ADD CONSTRAINT reject_test CHECK (term <> 'reject-1') NOT VALID");
+    try {
+      await expect(store.publishSourceVersion(source(id, 2, "second"), [chunk(id, 2, "reject-1")]))
+        .rejects.toMatchObject({ code: "KB_LEXICAL_UNAVAILABLE" });
+      expect((await recall(text))[0].sourceVersion).toBe(1);
+      expect(await count()).toHaveLength(1);
+    } finally {
+      await pool.query("ALTER TABLE kb_lexical_posting DROP CONSTRAINT reject_test");
+    }
+    await store.publishSourceVersion(source(id, 2, "second"), [chunk(id, 2, "new text")]);
+    expect(await count()).toEqual([]);
+    await store.publishSourceVersion(source(id, 3, "third"), [chunk(id, 3, text)]);
+    const sql = await readFile(new URL("./migrations/002_lexical.sql", import.meta.url), "utf8");
+    await pool.query(sql.split("-- migrate:down")[1]);
+    expect((await recall(text))[0].sourceVersion).toBe(3);
+    await runKnowledgeMigrations(pool);
+    expect(await count()).toEqual([]);
+    const fail = async (): Promise<never> => { throw Error("unexpected model call"); };
+    const embed = vi.spyOn(FakeKnowledgeModelGateway.prototype, "embed").mockImplementation(fail);
+    const rerank = vi.spyOn(FakeKnowledgeModelGateway.prototype, "rerank").mockImplementation(fail);
+    try {
+      const controller = new AbortController();
+      const cancel = new PgKnowledgeStore({
+        connect: async () => {
+          const client = await pool.connect();
+          return { release: () => client.release(), query: async <T extends Record<string, unknown>>(sql: string, args?: readonly unknown[]) => {
+            const result = await client.query<T>(sql, args ? [...args] : []);
+            if (sql.includes("INSERT INTO kb_lexical_posting")) controller.abort();
+            return result;
+          } };
+        },
+        query: pool.query.bind(pool),
+      });
+      await expect(cancel.backfill(tenant, controller.signal)).rejects.toMatchObject({ code: "KB_CANCELLED" });
+      expect(await count()).toEqual([]);
+      expect(await store.backfill(tenant)).toMatchObject({ indexed: 1, coverage: 1 });
+      expect(await store.backfill(tenant)).toMatchObject({ indexed: 0, coverage: 1 });
+      expect(await count()).toEqual([{ term_frequency: 2 }]);
+      expect(embed).not.toHaveBeenCalled();
+      expect(rerank).not.toHaveBeenCalled();
+    } finally {
+      vi.restoreAllMocks();
+    }
+    await store.deleteSource(tenant, id);
+    expect(await count()).toEqual([]);
+    expect((await pool.query("SELECT * FROM kb_lexical_chunk_stats WHERE tenant_id=$1", [tenant])).rows).toEqual([]);
+  });
+
+  it("uses one tenant snapshot for BM25, coverage, normalized upper bound and stored cosine", async () => {
+    const id = "lex-rank";
+    const text = "XYZ-123";
+    await store.publishSourceVersion(source(id, 1, "x"), [chunk(id, 1, text)]);
+    const other = tenant + "-b";
+    await store.publishSourceVersion({ ...source(id, 1, "x"), tenantId: other }, [chunk(id, 1, text, other)]);
+    const query = { text, tenantId: tenant, embeddingSpace: space, config: lexicalConfig("bm25_only", 2), limit: 2 };
+    const result = await store.lexicalRecall(query);
+    expect(result).toMatchObject({ stale: false, coverage: 1 });
+    expect(result.chunks).toHaveLength(1);
+    expect(result.chunks[0].similarity).toBeCloseTo(1 / 2.2);
+    const missing = await store.lexicalRecall({ ...query, text: text + " missing" });
+    expect(missing.chunks[0].similarity).toBeCloseTo(Math.log(2 / 1.5) / (2.2 * (Math.log(2 / 1.5) + Math.log(4))));
+    expect((await store.lexicalRecall({ ...query, sourceTypes: ["faq"] })).chunks).toEqual([]);
+    expect((await store.lexicalRecall({ ...query, text: "" })).chunks).toEqual([]);
+    expect((await store.lexicalRecall({ ...query, embeddingSpace: { ...space, embeddingSpaceId: "other" } })).chunks).toEqual([]);
+    const hybrid = await store.lexicalRecall({ ...query, queryEmbedding: hashEmbedding("different", 8) });
+    expect(hybrid.chunks[0].similarity).toBeCloseTo((await recall("different"))[0].similarity, 7);
+    await pool.query("UPDATE kb_lexical_chunk_stats SET tokenizer_version='old' WHERE tenant_id=$1", [tenant]);
+    expect(await store.lexicalRecall(query)).toEqual({ stale: true, coverage: 1, chunks: [] });
+    await pool.query("DELETE FROM kb_lexical_chunk_stats WHERE tenant_id=$1", [tenant]);
+    expect(await store.lexicalRecall(query)).toEqual({ stale: true, coverage: 0, chunks: [] });
+    await store.deleteSource(tenant, id);
+    expect((await store.lexicalRecall(query)).chunks).toEqual([]);
   });
 
   /** Chunks left without an active source of the same version; must always be zero. */

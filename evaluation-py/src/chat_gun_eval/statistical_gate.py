@@ -5,17 +5,20 @@ from pathlib import Path
 
 from .bootstrap import Interval, Sampling
 from .gate import StatisticalRule, Thresholds, candidate_models, meets, metric, publish
-from .groups import Group, align, load_groups
+from .groups import Group, align, load_groups, map_groups
+from .hybrid_gate import HybridDefinition, HybridRule
 from .reader import InputError
 from .report import safe_report
 from .statistics import HISTORY, Metric, encode, label, measure
 
 
-def noninferiority(rule: StatisticalRule, ci: Interval) -> str:
+def noninferiority(rule: StatisticalRule | HybridRule, ci: Interval) -> str:
     if ci.unstable or ci.ci95 is None:
         return "inconclusive"
     assert rule.tolerance is not None
     low, high = ci.ci95
+    if rule.direction == "increase":
+        return "pass" if low > 0 else "fail" if high <= 0 else "inconclusive"
     if rule.direction == "no_increase":
         low, high = -high, -low
     if low >= -rule.tolerance:
@@ -23,7 +26,7 @@ def noninferiority(rule: StatisticalRule, ci: Interval) -> str:
     return "fail" if high < -rule.tolerance else "inconclusive"
 
 
-def decide(rule: StatisticalRule, result: Metric, runs: int) -> str:
+def decide(rule: StatisticalRule | HybridRule, result: Metric, runs: int) -> str:
     a, b = result.baseline, result.candidate
     assert b is not None and result.difference is not None
     if a.point is None:
@@ -34,6 +37,7 @@ def decide(rule: StatisticalRule, result: Metric, runs: int) -> str:
         return "insufficient_sample"
     if rule.decision == "ci":
         return noninferiority(rule, result.difference)
+    assert isinstance(rule, StatisticalRule)
     return "pass" if meets(rule, a.point, b.point) else "fail"
 
 
@@ -52,15 +56,20 @@ def validate_slice(side: Group, rule: StatisticalRule, baseline: bool) -> None:
 def evaluate(
     baseline: list[Path],
     candidate: list[Path],
-    definition: Thresholds,
+    definition: Thresholds | HybridDefinition,
     output: Path,
     expected_model: str,
     sampling: Sampling,
     historical: bool,
+    mapping: list[str] | None = None,
 ) -> int:
     if output.exists():
         raise InputError(f"{output}: choose a new result directory")
     base, changed = load_groups(baseline), load_groups(candidate)
+    if mapping:
+        base = map_groups(base, changed, mapping)
+        if not changed.keys() <= {"hybrid", "hybrid_rerank"}:
+            raise InputError("bm25_only is diagnostic only")
     if base.keys() != changed.keys() or "research" in base:
         raise InputError("expected matching kb or chain evaluation strategies")
     evaluation = "chain-eval" if "chain" in base else "kb-eval"
@@ -69,7 +78,7 @@ def evaluate(
         right = changed[k]
         alignment = align(left, right, historical)
         evidence = []
-        if [r.item.path for r in left.runs] != [r.item.path for r in right.runs]:
+        if not mapping and [r.item.path for r in left.runs] != [r.item.path for r in right.runs]:
             for u in right.runs:
                 configured, observed = candidate_models(u.item, expected_model)
                 evidence.append(
@@ -97,13 +106,16 @@ def evaluate(
     for rule in definition.rules:
         if rule.evaluation != evaluation:
             continue
-        assert isinstance(rule, StatisticalRule)
+        assert isinstance(rule, (StatisticalRule, HybridRule))
+        if isinstance(rule, HybridRule) and rule.strategy not in changed:
+            continue
         k = rule.strategy or "chain"
         if k not in base:
             raise InputError(f"missing strategy {k}")
         left, right = base[k], changed[k]
-        validate_slice(left, rule, True)
-        validate_slice(right, rule, False)
+        if isinstance(rule, StatisticalRule):
+            validate_slice(left, rule, True)
+            validate_slice(right, rule, False)
         path = f"{rule.split}.{rule.metricPath}"
         r = measure(left, right, path, sampling, definition.version, rule.minN)
         a, b = r.baseline, r.candidate

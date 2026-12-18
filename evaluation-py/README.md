@@ -13,6 +13,23 @@ uv run --locked chat-gun-eval compare ../backend/data/knowledge-eval/results/kb-
 
 比較至少兩份同類型 run，第一份是基準。datasetVersion 不同（kb 另檢查 corpusVersion）會拒絕；只有明確使用 `--allow-cross-version` 才允許，標題會標示「跨資料集版本」。報告包含 summary 全部葉節點、差異、各指標樣本數及已知 provenance 欄位；缺少欄位顯示「未記錄」，不推測模型或設定。時間只取自 provenance，沒有執行時間戳。報告不含逐題 question、answer 或 evidence。範例為同一 kb 資料集的 retrieval 策略比較，不代表統計顯著或線上產品品質。
 
+## 混合檢索配對
+
+跨策略分析使用 `paired` 或 `gate`，每組策略都要明確指定 `--mapping 基準:候選`。
+支援 `vector_only:hybrid`、`vector_rerank:hybrid_rerank`，以及只供診斷的 `vector_only:bm25_only`。
+基準只使用既有 r1、r3、r4 的對應 run 檔。指定單一策略時請傳入檔名，避免載入同目錄其他策略。
+兩側的模型、題目、分層與資料集身分必須相符。校準、未完成或 lexical 降級的結果不能發布。
+
+以下命令只分析已有的結果。A1、A3、A4 代表基準檔，B1、B2、B3 代表三次獨立候選 run 的檔案路徑。
+
+```sh
+uv run --locked chat-gun-eval paired --baseline "$A1" "$A3" "$A4" --candidate "$B1" "$B2" "$B3" --mapping vector_only:hybrid --output paired.json
+uv run --locked chat-gun-eval gate "$A1" "$B1" --extra-baseline "$A3" --extra-baseline "$A4" --extra-candidate "$B2" --extra-candidate "$B3" --mapping vector_only:hybrid --thresholds src/chat_gun_eval/kb-hybrid-gate-v1.json --output hybrid-verdict
+```
+
+gate 只以 test 人工可回答題整體的 Recall@5 檢驗提升。標籤分層只檢驗非劣性。
+雜湊以 UTF-8、LF 計算。既有 parity 例外仍採原始檔案位元組，Windows 驗證環境需保留 Git 的 LF。
+
 ## 指標與 parity
 
 kb-eval 的計分以 `backend/src/knowledge/evaluation/{runner,scorers,stage-latency}.ts` 為準，research-eval 與 commerce 的 chain-eval 則分別以 [research/scoring.ts](../backend/src/evaluation/research/scoring.ts) 與 [commerce/chain-scoring.ts](../backend/src/evaluation/commerce/chain-scoring.ts) 為準。Python 原始碼註明對應函式；不修改 TS 或評測結果。Research 會由 observations 重算 citation／refusal／clarify，再重算 summary；沒有執行 rerank／citation guard 時省略相應摘要。

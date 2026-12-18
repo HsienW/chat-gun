@@ -1,0 +1,15 @@
+{
+  "version": "kb-hybrid-gate-v1",
+  "sha256": "209e0bffc64cd25bb1473cc549a8b298c34013952ada3fd9a642968e426f39af",
+  "frozenAt": "2026-12-17T05:57:52.965Z",
+  "datasetSha256": "d5bbc21529c931dd6536dc0cbc842448b564bc31e3f3873e56e141c71f05af6d",
+  "testAnswerableCounts": {
+    "hand_authored": 15,
+    "same_series": 5,
+    "sku_lookup": 10,
+    "cross_lingual": 5,
+    "multi_answer": 5,
+    "cross_source": 5
+  },
+  "decisionNote": "僅在 test 人工可回答題整體檢驗提升。分層採非劣性，cross_lingual 依 max(1/n, 0.05) 凍結，其餘分層容差為 0。"
+}

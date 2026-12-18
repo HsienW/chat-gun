@@ -21,10 +21,22 @@ class Units:
 
     def ids(self, path: str) -> set[str]:
         split = "all" if self.item.kind == "research" else path.split(".")[0]
+        if ".hand_authored." in path and isinstance(self.item.run, KBRun):
+            parts = path.split(".")
+            return {
+                c.caseId
+                for c in self.item.run.results
+                if c.split == split
+                and c.origin == "hand_authored"
+                and (len(parts) == 3 or parts[2] in c.tags)
+                and c.expectedKind == "answerable"
+            }
         return {k for k, v in self.splits.items() if split == "all" or v == split}
 
     def contribution(self, key: str, path: str) -> Unit:
         metric = path if self.item.kind == "research" else path.split(".", 1)[1]
+        if metric.startswith("hand_authored."):
+            metric = metric.rsplit(".", 1)[1]
         return self.rows[key].get(metric, (0, 0))
 
 

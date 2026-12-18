@@ -4,14 +4,14 @@ import type { KnowledgeStore, RecallQuery } from "../store.js";
 import type { AnswerSynthesizer, FaithfulnessJudge } from "./synthesis.js";
 import { percentile } from "./scorers.js";
 
-export const EVALUATION_STAGES = ["embedding", "recall", "rerank", "generation", "judge"] as const;
+export const EVALUATION_STAGES = ["embedding", "recall", "lexical_recall", "fusion", "rerank", "generation", "judge"] as const;
 export type EvaluationStage = (typeof EVALUATION_STAGES)[number];
 export type StageTiming = { status: "completed" | "failed"; ms: number } | { status: "not_run" };
 export type StageLatency = Record<EvaluationStage, StageTiming>;
 export interface StageSummary { completed: number; failed: number; notRun: number; unmeasured: number; p50Ms: number | null; p95Ms: number | null }
 export type StageLatencySummary = Record<EvaluationStage, StageSummary>;
 export function createStageLatency(): StageLatency {
-  return { embedding: { status: "not_run" }, recall: { status: "not_run" }, rerank: { status: "not_run" }, generation: { status: "not_run" }, judge: { status: "not_run" } };
+  return { lexical_recall: { status: "not_run" }, fusion: { status: "not_run" }, embedding: { status: "not_run" }, recall: { status: "not_run" }, rerank: { status: "not_run" }, generation: { status: "not_run" }, judge: { status: "not_run" } };
 }
 export function instrumentEvaluation(input: { gateway: KnowledgeModelGateway; store: KnowledgeStore; synthesizer: AnswerSynthesizer; judge?: FaithfulnessJudge; signal?: AbortSignal }, now: () => number) {
   const stageLatency = createStageLatency();
@@ -49,12 +49,12 @@ export function instrumentEvaluation(input: { gateway: KnowledgeModelGateway; st
     model: input.judge.model, promptVersion: input.judge.promptVersion,
     judge: (...args) => measure("judge", () => input.judge!.judge(...args)),
   } : undefined;
-  return { stageLatency, gateway, store, synthesizer, judge };
+  return { measure, stageLatency, gateway, store, synthesizer, judge };
 }
 export function summarizeStages(results: readonly { stageLatency?: StageLatency }[]): StageLatencySummary {
   const summary = {} as StageLatencySummary;
   for (const stage of EVALUATION_STAGES) {
-    const timings = results.flatMap((result) => result.stageLatency ? [result.stageLatency[stage]] : []);
+    const timings = results.flatMap((result) => result.stageLatency?.[stage] ? [result.stageLatency[stage]] : []);
     const completed = timings.flatMap((timing) => timing.status === "completed" ? [timing.ms] : []);
     summary[stage] = {
       completed: completed.length, failed: timings.filter((timing) => timing.status === "failed").length,
@@ -66,6 +66,9 @@ export function summarizeStages(results: readonly { stageLatency?: StageLatency 
 }
 /** Incomplete embedding/recall do not supply a retrieval measurement (M2). Failed rerank wait does. */
 export function retrievalLatency(timing: StageLatency | undefined): number[] {
-  if (!timing || timing.embedding.status !== "completed" || timing.recall.status !== "completed") return [];
-  return [timing.embedding.ms + timing.recall.ms + (timing.rerank.status === "not_run" ? 0 : timing.rerank.ms)];
+  if (!timing) return [];
+  const vector = timing.embedding.status === "completed" && timing.recall.status === "completed";
+  if (!vector && timing.lexical_recall?.status !== "completed") return [];
+  return [[timing.embedding, timing.recall, timing.lexical_recall, timing.fusion, timing.rerank]
+    .reduce((sum, t) => sum + (t && t.status !== "not_run" ? t.ms : 0), 0)];
 }

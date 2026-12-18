@@ -4,12 +4,15 @@ import { z } from "zod";
 
 import { renderGenerationSummary, type GenerationProvenance } from "../../evaluation/generation-provenance.js";
 import { summarize, summarizeStrata, type CaseResult, type EvaluationRun, type EvidenceBlock, type SplitSummary } from "./runner.js";
+import { usesLexical } from "./hybrid.js";
+import { FROZEN_DATASET } from "./hybrid-policy.js";
 import { EVALUATION_STAGES, retrievalLatency } from "./stage-latency.js";
 
 export const MANUAL_INSPECTION_MINIMUM = 10;
 export const MIN_CLAIMABLE_STRATUM_CASES = 5;
 
 export interface EvaluationProvenance extends GenerationProvenance {
+  lexicalByStrategy?: Record<string, NonNullable<EvaluationRun["lexical"]>>;
   datasetSha256?: string;
   queryMode?: "raw_question";
   datasetVersion: string;
@@ -174,15 +177,20 @@ function renderImprovement(runs: readonly EvaluationRun[], split: EvaluationProv
   if (!baseline || runs.length < 2) return [...lines, "No configuration pair available."];
   const tags = [...new Set(runs.flatMap((run) => scopeResults(run, split).filter((result) => result.origin === "hand_authored").flatMap((result) => result.tags ?? [])))].sort();
   for (const run of runs.slice(1)) {
-    if (run.status !== "completed" || baseline.status !== "completed") {
-      lines.push(`- ${run.strategy}: comparison refused — incomplete run.`);
+    if (!isPublishable([baseline, run]) && baseline.datasetSha256 === run.datasetSha256) {
+      lines.push(`- ${run.strategy}: comparison refused — incomplete, degraded or unverifiable run.`);
       continue;
     }
     if (!baseline.datasetVersion || !baseline.datasetSha256 || baseline.datasetVersion !== run.datasetVersion || baseline.datasetSha256 !== run.datasetSha256) {
-      lines.push(`- ${run.strategy}: comparison refused — missing or different dataset version/content hash.`);
+      lines.push(`- ${run.strategy}: comparison refused — missing or different dataset version/content hash. ${baseline.datasetSha256} vs ${run.datasetSha256}`);
+      continue;
+    }
+    if (run.lexical || baseline.lexical) {
+      lines.push(`- ${run.strategy} requires explicit paired mapping and kb-hybrid-gate-v1. cross_lingual: non-inferiority only.`);
       continue;
     }
     for (const tag of [undefined, ...tags]) {
+      if (tag === "cross_lingual") { lines.push("- cross_lingual: non-inferiority only."); continue; }
       const select = (candidate: EvaluationRun) => scopeResults(candidate, split).filter((result) => result.origin === "hand_authored" && (tag === undefined || result.tags?.includes(tag)));
       const before = select(baseline);
       const after = select(run);
@@ -217,7 +225,7 @@ function renderImprovement(runs: readonly EvaluationRun[], split: EvaluationProv
   return lines;
 }
 function renderStageLatency(runs: readonly EvaluationRun[], split: EvaluationProvenance["split"]): string[] {
-  const lines = ["", "### Stage latency", "", isPublishable(runs) ? "Completed runs: stage measurements may be published." : "Not publishable: incomplete runs.", "",
+  const lines = ["", "### Stage latency", "", isPublishable(runs) ? "Completed runs: stage measurements may be published." : "Not publishable: incomplete or degraded runs.", "",
     "| Configuration / stage | Completed n | Failed | Not run | Unmeasured | P50 ms | P95 ms |",
     "|---|---|---|---|---|---|---|"];
   for (const run of runs) {
@@ -250,6 +258,12 @@ export function renderComparisonMarkdown(
       ? `> **Not publishable:** ${incomplete.map((run) => `${run.strategy} has ${run.failedCases.length} failed case(s)`).join("; ")}. Incomplete runs are never scored on the successful subset.`
       : "> All cases completed.",
     "",
+    ...runs.map(run => {
+      const reasons = run.results.flatMap(r => r.lexical?.lexicalDegradation ?? []);
+      const info = run.lexical;
+      return `- ${run.strategy} tokenizerVersion=${info?.tokenizerVersion ?? "未量測"}, fusion=${JSON.stringify(info?.fusion) ?? "未量測"}, coverage=${info?.lexicalCoverage ?? "未量測"}, lexical degradations=${info?.lexicalDegradationCount ?? "未量測"} ${reasons.join(", ")}`;
+    }),
+    ...(!isPublishable(runs) ? ["> **Not publishable:** comparison refused."] : []),
     ...renderImprovement(runs, split, inspection),
     "",
     "### Origin strata",
@@ -300,7 +314,11 @@ export function renderComparisonMarkdown(
 }
 
 export function isPublishable(runs: readonly EvaluationRun[]): boolean {
-  return runs.every((run) => run.status === "completed");
+  return runs.every(run => run.status === "completed" && !run.calibration &&
+    (!usesLexical(run.strategy) || (run.datasetVersion === "kb-eval-v2" && run.datasetSha256 === FROZEN_DATASET &&
+      run.lexical?.lexicalCoverage === 1 && run.lexical.lexicalDegradations.length === 0)) &&
+    !run.lexical?.lexicalDegradationCount && !run.results.some(r => r.lexical?.lexicalDegradation) &&
+    run.datasetSha256 === runs[0].datasetSha256);
 }
 
 export type { CaseResult };

@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto";
 
 import type { Queryable } from "../runtime/persistence/rows.js";
+import { lexicalRecall, type LexicalQuery, type LexicalResult } from "./lexical-recall.js";
+import { indexChunk } from "./lexical-index.js";
+import { TOKENIZER_VERSION } from "./tokenizer.js";
 import { KnowledgeError } from "./errors.js";
 
 export const KNOWLEDGE_SOURCE_TYPES = ["product", "policy", "faq"] as const;
@@ -85,6 +88,7 @@ export interface KnowledgeStore {
   hasChunk(key: ChunkNaturalKey): Promise<boolean>;
   /** Marks the source deleted and removes all derived chunks in one transaction. */
   deleteSource(tenantId: string, sourceId: string): Promise<{ removedChunks: number }>;
+  lexicalRecall?(query: LexicalQuery): Promise<LexicalResult>;
   recall(query: RecallQuery): Promise<RecalledChunk[]>;
   countChunks(tenantId: string, sourceId?: string): Promise<number>;
 }
@@ -156,6 +160,7 @@ async function insertChunkRows(client: Queryable, chunks: readonly KnowledgeChun
         vectorLiteral(chunk.embedding),
       ]
     );
+    if (result.rowCount) await indexChunk(client, chunk.tenantId, chunkIdFor(chunk), chunk.content);
     inserted += result.rowCount ?? 0;
   }
   return inserted;
@@ -172,6 +177,49 @@ async function guarded<T>(operation: () => Promise<T>): Promise<T> {
 
 export class PgKnowledgeStore implements KnowledgeStore {
   constructor(private readonly db: TransactionalQueryable) {}
+
+  lexicalRecall(query: LexicalQuery) {
+    const types = query.sourceTypes?.length ? query.sourceTypes : KNOWLEDGE_SOURCE_TYPES;
+    if (query.timeoutMs === undefined) return lexicalRecall(this.db, query, types);
+    return inTransaction(this.db, async client => {
+      if (query.signal?.aborted) throw new KnowledgeError("KB_CANCELLED");
+      await client.query("SELECT set_config('statement_timeout', $1, true)", [String(query.timeoutMs)]);
+      if (query.signal?.aborted) throw new KnowledgeError("KB_CANCELLED");
+      return lexicalRecall(client, query, types);
+    });
+  }
+
+  async backfill(tenant: string, signal?: AbortSignal) {
+    if (!tenant.trim()) throw new KnowledgeError("KB_CONFIG_INVALID");
+    const check = () => { if (signal?.aborted) throw new KnowledgeError("KB_CANCELLED"); };
+    let indexed = 0;
+    while (true) {
+      check();
+      const changed = await guarded(() => inTransaction(this.db, async client => {
+        const { rows } = await client.query<{ chunk_id: string; content: string }>(
+          `SELECT c.chunk_id, c.content FROM kb_chunk c
+           LEFT JOIN kb_lexical_chunk_stats st USING (tenant_id, chunk_id)
+           WHERE c.tenant_id = $1 AND st.tokenizer_version IS DISTINCT FROM $2
+           ORDER BY c.chunk_id LIMIT 64 FOR UPDATE OF c`, [tenant, TOKENIZER_VERSION]
+        );
+        for (const row of rows) {
+          check();
+          await client.query("DELETE FROM kb_lexical_posting WHERE tenant_id = $1 AND chunk_id = $2", [tenant, row.chunk_id]);
+          await indexChunk(client, tenant, row.chunk_id, row.content);
+        }
+        check();
+        return rows.length;
+      }));
+      indexed += changed;
+      if (!changed) break;
+    }
+    check();
+    const { rows: [stats] } = await this.db.query<{ total: number; covered: number }>(
+      `SELECT count(*)::int AS total, count(*) FILTER (WHERE st.tokenizer_version = $2)::int AS covered
+       FROM kb_chunk c LEFT JOIN kb_lexical_chunk_stats st USING (tenant_id, chunk_id)
+       WHERE c.tenant_id = $1`, [tenant, TOKENIZER_VERSION]);
+    return { tenant, indexed, ...stats, coverage: stats.total ? stats.covered / stats.total : 1, tokenizerVersion: TOKENIZER_VERSION };
+  }
 
   ensureEmbeddingSpace(space: EmbeddingSpace): Promise<void> {
     return guarded(async () => {

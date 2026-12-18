@@ -8,6 +8,18 @@ import { KnowledgeError } from "./errors.js";
  */
 export const KNOWLEDGE_CONFIG_VERSION = "kb-config-v1" as const;
 
+export const LEXICAL_STRATEGIES = ["bm25_only", "hybrid", "hybrid_rerank"] as const;
+export type LexicalStrategy = typeof LEXICAL_STRATEGIES[number];
+
+export function lexicalConfig(strategy: LexicalStrategy, candidateCount: number) {
+  return {
+    configVersion: "kb-config-v2",
+    bm25: { k1: 1.2, b: 0.75 },
+    fusion: { strategy, method: strategy === "bm25_only" ? "none" : "rrf", k: 60,
+      vectorPool: strategy === "bm25_only" ? 0 : candidateCount, lexicalPool: candidateCount },
+  } as const;
+}
+
 const positiveInt = z.coerce.number().int().positive();
 const unitInterval = z.coerce.number().min(0).max(1);
 

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { Queryable } from "../runtime/persistence/rows.js";
 
 /** The knowledge store is a separate database, so it keeps its own migration ledger. */
-const KNOWLEDGE_MIGRATION_FILES = ["001_create_knowledge_store.sql"] as const;
+const KNOWLEDGE_MIGRATION_FILES = ["001_create_knowledge_store.sql", "002_lexical.sql"] as const;
 
 const MIGRATIONS_DIR = join(dirname(fileURLToPath(import.meta.url)), "migrations");
 
