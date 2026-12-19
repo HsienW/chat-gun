@@ -1,0 +1,112 @@
+name: Bug 回報
+description: 功能不如預期
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        請附上能重現問題的完整輸入、操作步驟與證據。
+        **不要貼出 API Key、Token、`.env` 內容或個資。** 請先遮蔽文字、截圖、錄影與連結中的敏感資訊。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 發生了什麼？預期是什麼？
+      description: 請分別描述實際結果與預期結果，指出兩者的差異。
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 重現步驟
+      placeholder: |
+        1. 開啟哪個頁面或模式？使用了哪些設定？
+        2. 貼上完整輸入文字。若是多輪對話，請依序列出每一輪輸入。
+        3. 說明接著做了哪些操作，以及在哪一步出現問題。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: entry
+    attributes:
+      label: 入口／模式
+      options:
+        - Gun Chat
+        - Gun Shop（購物助理）
+        - 深度研究
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截圖、錄影或回覆全文
+      description: 請至少提供一項證據，並先遮蔽敏感資訊。
+    validations:
+      required: true
+
+  - type: input
+    id: trace-ids
+    attributes:
+      label: threadId／runId／trace 連結
+      description: 請提供發生問題時的識別碼，或已確認可公開且不含存取憑證的 trace 連結。
+
+  - type: input
+    id: model-profile
+    attributes:
+      label: 介面顯示的模型
+      description: 請填寫當時介面顯示的完整模型名稱或模型設定檔（profile）名稱。
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 執行環境
+      options:
+        - 本機開發
+        - Docker Compose
+        - Demo 部署
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: 瀏覽器與版本
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log／stack trace
+      description: 請只貼出與問題相關的片段，並先移除憑證與個資。
+      render: shell
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影響範圍
+      options:
+        - frontend
+        - bff
+        - 購物助理
+        - 深度研究
+        - 天氣
+        - 知識庫／檢索
+        - 評測
+        - Agent workflow（OpenSpec／CCR／Codex／Qwen）
+        - 部署
+        - 其他
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 送出前確認
+      options:
+        - label: 已搜尋既有 issue
+          required: true
+        - label: 已確認截圖、log 與 trace 不含 API Key、Token 或個資
+          required: true
+    validations:
+      required: true
