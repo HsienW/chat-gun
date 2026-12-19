@@ -1,0 +1,17 @@
+name: 其他
+description: 不屬於 Bug 回報或功能建議的事項
+title: "[Other]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        功能不如預期請使用「Bug 回報」，提出新功能或改進請使用「功能建議」。
+        **請勿在公開 issue 揭露安全漏洞細節。** 如需回報安全問題，請開一則只寫「需要私下回報安全問題」的 issue，不要附上重現方式、端點或任何憑證，維護者會再提供私下聯絡方式。
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 這是關於什麼？
+      description: 請說明背景、相關情況，以及希望維護者協助的事項。
+    validations:
+      required: true
