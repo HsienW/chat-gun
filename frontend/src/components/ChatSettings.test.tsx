@@ -6,6 +6,16 @@ import { ChatSettings } from './ChatSettings';
 afterEach(() => vi.unstubAllGlobals());
 
 describe('ChatSettings', () => {
+  it('keeps identity and data rights in the panel without the language selector', () => {
+    render(<ChatSettings />);
+    fireEvent.click(screen.getByRole('button', { name: 'Setting' }));
+    expect(screen.getByRole('heading', { name: 'Setting' })).toBeVisible();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(screen.queryByText('介面語言')).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: '身份與帳號狀態' })).toBeVisible();
+    expect(screen.getByText('資料權利')).toBeVisible();
+  });
+
   it('keeps data controls inside the popup and expands their submenus', () => {
     render(<ChatSettings />);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

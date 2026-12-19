@@ -22,6 +22,7 @@ import { AdmissionNotice } from '@/components/AdmissionNotice';
 import { createAdmissionTransport, parseAdmissionFailure, type AdmissionFailure } from '@/lib/admission-error';
 import { HomeScreen } from '@/components/HomeScreen';
 import { LeaveConfirmDialog } from '@/components/LeaveConfirmDialog';
+import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 import { ModeSwitcher } from '@/components/ModeSwitcher';
 import {
   getEntryDefinition,
@@ -276,6 +277,7 @@ export default function App() {
   return (
     <div className="flex h-screen bg-background text-foreground font-sans antialiased">
       <main className="flex-1 flex flex-col max-w-4xl mx-auto w-full min-h-0 pb-16">
+        <LocaleSwitcher />
         <ChatSettings
           identityFailure={identityFailure}
           accountStatus={identityFailure?.code === 'IDENTITY_ACCOUNT_SUSPENDED'
