@@ -1,0 +1,64 @@
+name: 功能建議
+description: 提出新功能或改進
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        請說明你想解決的問題，以及希望如何改善。非簡單需求會先建立 OpenSpec Change，確認規格後再進入實作。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 問題／動機
+      description: 你想完成什麼任務？目前在哪個步驟遇到困難？
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建議方案
+      description: 請描述理想的操作流程與預期結果。
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 目前狀態截圖、mockup 或範例
+      description: 可以用一組輸入和預期回覆說明需求。請先遮蔽敏感資訊。
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考慮過的替代方案
+      description: 你試過哪些做法？還有哪些需求無法滿足？
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影響範圍
+      options:
+        - frontend
+        - bff
+        - 購物助理
+        - 深度研究
+        - 天氣
+        - 知識庫／檢索
+        - 評測
+        - Agent workflow（OpenSpec／CCR／Codex／Qwen）
+        - 部署
+        - 其他
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 送出前確認
+      options:
+        - label: 已搜尋既有 issue
+          required: true
+    validations:
+      required: true
