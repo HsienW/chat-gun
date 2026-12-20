@@ -32,7 +32,9 @@ describe('admission degradation', () => {
     expect(stream.submit).toHaveBeenCalledTimes(1);
     act(() => stream.options?.onError?.(envelope('usage_budget_exhausted')));
     expect(screen.getByRole('textbox')).toHaveValue('保留這段輸入');
-    expect(screen.getByRole('status')).toHaveTextContent('今日使用額度已用完');
+    const notice = screen.getByText(/今日使用額度已用完/).closest('[role="status"]');
+    expect(notice).toBeVisible();
+    expect(notice).toHaveTextContent('今日使用額度已用完');
     expect(screen.queryByText('Provider text is not used')).not.toBeInTheDocument();
     expect(stream.submit).toHaveBeenCalledTimes(1);
   });
@@ -44,7 +46,9 @@ describe('admission degradation', () => {
     act(() => stream.options?.onError?.(envelope('usage_budget_exhausted', 'deep_research')));
     expect(screen.getByRole('switch', { name: '深度研究' })).toHaveAttribute('aria-checked', 'false');
     expect(screen.getByRole('switch', { name: '深度研究' })).toBeDisabled();
-    expect(screen.getByRole('status')).toHaveTextContent('一般對話仍可使用');
+    const notice = screen.getByText(/一般對話仍可使用/).closest('[role="status"]');
+    expect(notice).toBeVisible();
+    expect(notice).toHaveTextContent('一般對話仍可使用');
     expect(screen.getByTestId('chat-submit')).toBeEnabled();
     fireEvent.click(screen.getByTestId('chat-submit')); expect(stream.submit).toHaveBeenCalledTimes(2);
   });

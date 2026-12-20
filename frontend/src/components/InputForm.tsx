@@ -1,8 +1,9 @@
 import { i18n } from '@/i18n';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Brain,
+  Cpu,
   ImagePlus,
   Search,
   Send,
@@ -30,6 +31,7 @@ import {
   ProcessedImageAttachment,
   validateImageFile,
 } from '@/lib/image-upload';
+import { answerModel, ModelProfileContext } from '@/lib/model-profile';
 import { AgentId } from '@/types/agents';
 
 export type SubmitHandler = (
@@ -217,6 +219,12 @@ export const InputForm: React.FC<InputFormProps> = ({
   const canSubmitContent = internalInputValue.trim().length > 0 || completedAttachmentCount > 0;
   const isSubmitDisabled =
     !canSubmitContent || isLoading || hasPendingUploads || hasFailedUploads;
+  const profile = useContext(ModelProfileContext);
+  const model = answerModel(profile, targetAgentId);
+  const modelLabel = i18n.t('workspace:composer.model');
+  const modelText = model ?? (profile.status === 'loading'
+    ? i18n.t('workspace:composer.modelLoading')
+    : i18n.t('workspace:composer.modelUnavailable'));
   const showEffortSelector = targetAgentId === AgentId.DEEP_RESEARCHER;
 
   const controlClass =
@@ -358,8 +366,8 @@ export const InputForm: React.FC<InputFormProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex flex-row flex-wrap gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-row flex-wrap gap-2">
           {deepResearch && (
             <button
               type="button"
@@ -385,6 +393,30 @@ export const InputForm: React.FC<InputFormProps> = ({
               )}
             </button>
           )}
+
+          <div className={controlClass}>
+            <div className="flex shrink-0 items-center gap-2 text-sm">
+              <Cpu className="h-4 w-4" aria-hidden="true" />
+              {modelLabel}
+            </div>
+            <Select value="current" disabled={!model}>
+              <SelectTrigger
+                aria-label={modelLabel}
+                title={model}
+                className="min-w-0 max-w-[min(52vw,16rem)] cursor-pointer border-none bg-transparent"
+              >
+                <span className="truncate">{modelText}</span>
+              </SelectTrigger>
+              {model && (
+                <SelectContent className={selectContentClass}>
+                  <SelectItem value="current" className={selectItemClass} title={model}>
+                    <Cpu className="h-4 w-4" aria-hidden="true" />
+                    <span className="max-w-[min(65vw,24rem)] truncate">{model}</span>
+                  </SelectItem>
+                </SelectContent>
+              )}
+            </Select>
+          </div>
 
           {showEffortSelector && !hasHistory && (
             <div className={controlClass}>

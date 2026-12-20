@@ -4,6 +4,7 @@ import { projectRuntimeHealth } from "./operations/metrics/health.js";
 import { configureChatModelDefaults, configureUsageModelValidator, enabledChatModels, supportsConfiguredThinkingControl } from "./platform/llm-gateway.js";
 import { getUsageRuntime } from "./platform/usage/runtime.js";
 import { readKnowledgeConfig } from "./knowledge/config.js";
+import { answerModelRequests } from "./agents/answer-model.js";
 import { readShoppingAssistantModelSettings } from "./agents/shopping-assistant/model-settings.js";
 import { validateDemoBackend } from "./demo/profile.js";
 import { validateMonetaryBudgetConfiguration } from "./platform/usage/budget-configuration.js";
@@ -15,8 +16,8 @@ const shop = readShoppingAssistantModelSettings();
 const knowledge = readKnowledgeConfig();
 const models = [
   ...enabledChatModels([
-    { purpose: "chat", model: process.env.CHAT_MODEL }, { purpose: "math" }, { purpose: "research" }, { purpose: "vision" }, { purpose: "tool" },
-    { purpose: "chat", model: shop.model }, { purpose: "tool", model: shop.model },
+    answerModelRequests.chatbot(), { purpose: "math" }, answerModelRequests.deep_researcher(), { purpose: "vision" }, { purpose: "tool" },
+    answerModelRequests.shopping_assistant(shop), { purpose: "tool", model: shop.model },
   ]),
   { provider: "qwen", model: knowledge.embeddingModel, callKind: "embedding" as const },
   ...(knowledge.rerankUrl ? [{ provider: "qwen", model: knowledge.rerankModel, callKind: "rerank" as const }] : []),

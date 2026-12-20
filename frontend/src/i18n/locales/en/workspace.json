@@ -22,6 +22,8 @@
     "placeholder": "Enter your question...",
     "effort": "Effort",
     "model": "Model",
+    "modelLoading": "Loading…",
+    "modelUnavailable": "Model unavailable",
     "low": "Low",
     "medium": "Medium",
     "high": "High",

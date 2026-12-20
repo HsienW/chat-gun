@@ -2,7 +2,7 @@ import { AIMessage, type BaseMessage } from "@langchain/core/messages";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 import { END, MessagesAnnotation, START, StateGraph } from "@langchain/langgraph";
 
-import { getEnv } from "../platform/env.js";
+import { answerModelRequests } from "./answer-model.js";
 import { isContextHardLimitError } from "../context/context-errors.js";
 import { toAnswerStreamRunError } from "../platform/answer-text-sink.js";
 import { chatModelDefaults, llmGateway } from "../platform/llm-gateway.js";
@@ -70,9 +70,8 @@ function createChatResponseNode(answerStream: AnswerStreamWiring) {
           })).text
         : legacyChatbotPrompt(chatbotInstructions, state.messages);
       const llm = llmGateway.createChatModel({
-        purpose: "chat",
+        ...answerModelRequests.chatbot(),
         ...chatModelDefaults(),
-        model: getEnv("CHAT_MODEL").trim() || undefined,
         temperature: Number(process.env.CHAT_TEMPERATURE ?? 0.7),
       });
       // Decided before generation: the message id allocated here is the final message's id.

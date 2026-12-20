@@ -1,7 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { setLocale } from '@/i18n';
-import { SUPPORTED_LOCALES } from '@/i18n/locale-config';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useEffect, useId, useRef, useState, type ComponentProps } from 'react';
 import { Settings, X } from 'lucide-react';
 
@@ -10,24 +7,7 @@ import { IdentityLifecyclePanel } from '@/components/IdentityLifecyclePanel';
 import { SubjectRightsPanel } from '@/components/SubjectRightsPanel';
 
 export function ChatSettings(props: ComponentProps<typeof IdentityLifecyclePanel>) {
-  const { t, i18n } = useTranslation('settings');
-  const languageId = useId();
-  const [languageNotice, setLanguageNotice] = useState<'language.saveFailed' | 'language.switchFailed' | null>(null);
-  const [switching, setSwitching] = useState(false);
-  async function selectLanguage(value: string) {
-    const selected = SUPPORTED_LOCALES.find(({ code }) => code === value);
-    if (!selected) return;
-    setSwitching(true);
-    setLanguageNotice(null);
-    try {
-      const { persisted } = await setLocale(selected.code);
-      if (!persisted) setLanguageNotice('language.saveFailed');
-    } catch {
-      setLanguageNotice('language.switchFailed');
-    } finally {
-      setSwitching(false);
-    }
-  }
+  const { t } = useTranslation('settings');
   const [open, setOpen] = useState(false);
   const popupId = useId();
   const titleId = useId();
@@ -40,7 +20,6 @@ export function ChatSettings(props: ComponentProps<typeof IdentityLifecyclePanel
     closeRef.current?.focus();
 
     const dismissOutside = (event: Event) => {
-      if (event.target instanceof Element && event.target.closest('[data-locale-options]')) return;
       if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
         setOpen(false);
       }
@@ -99,16 +78,6 @@ export function ChatSettings(props: ComponentProps<typeof IdentityLifecyclePanel
           >
             <X aria-hidden="true" />
           </Button>
-        </div>
-        <div className="grid gap-1 px-3 py-2">
-          <label htmlFor={languageId}>{t('language.label')}</label>
-          <Select value={i18n.language} onValueChange={value => void selectLanguage(value)} disabled={switching}>
-            <SelectTrigger id={languageId}><SelectValue /></SelectTrigger>
-            <SelectContent data-locale-options="">
-              {SUPPORTED_LOCALES.map(({ code, name }) => <SelectItem key={code} value={code}>{name}</SelectItem>)}
-            </SelectContent>
-          </Select>
-          {languageNotice && <p role="status" className="text-sm">{t(languageNotice)}</p>}
         </div>
         <IdentityLifecyclePanel {...props} />
         <SubjectRightsPanel />

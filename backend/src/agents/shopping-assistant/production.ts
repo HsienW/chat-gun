@@ -29,7 +29,8 @@ import { PgOriginalOperationResolver, unresolvableOriginalOperation } from "./or
 import { LlmPolicyAnswerSynthesizer } from "./policy-answer.js";
 import { createConfiguredSyntheticOrderProvider } from "./order-owner-binding.js";
 
-const { model, temperature, intentTimeoutMs, thinkingEnabled } = readShoppingAssistantModelSettings();
+const settings = readShoppingAssistantModelSettings();
+const { model, temperature, intentTimeoutMs, thinkingEnabled } = settings;
 // Structured output is chosen by declared capability, never by model name.
 const routingCapabilities = getConfiguredLlmCapabilities("chat");
 
@@ -82,17 +83,7 @@ const graph = createShoppingAssistantGraph({
     sequenceAllocator: answerStreamSequenceAllocator,
     supportsAnswerSink: routingCapabilities.supportsStructuredOutput,
   }),
-  policyAnswerSynthesizer: new LlmPolicyAnswerSynthesizer(() =>
-    llmGateway.createChatModel({
-      purpose: "chat",
-      model,
-      temperature,
-      thinkingEnabled,
-      ...(routingCapabilities.supportsStructuredOutput
-        ? { responseFormat: { type: "json_object" as const } }
-        : {}),
-    })
-  ),
+  policyAnswerSynthesizer: LlmPolicyAnswerSynthesizer.configured(settings, routingCapabilities.supportsStructuredOutput),
   audit: (eventName, payload, context) => auditLogger.record(eventName, payload, context),
 });
 

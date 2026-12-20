@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { InputForm } from '@/components/InputForm';
+import { ModelProfileContext } from '@/lib/model-profile';
 import { AgentId } from '@/types/agents';
 
 function renderForm(overrides: Partial<React.ComponentProps<typeof InputForm>> = {}) {
@@ -15,7 +16,15 @@ function renderForm(overrides: Partial<React.ComponentProps<typeof InputForm>> =
     newConversationDisabled: false,
     ...overrides,
   };
-  render(<InputForm {...props} />);
+  render(
+    <ModelProfileContext value={{ status: 'ready', models: {
+      [AgentId.CHATBOT]: 'chat-fixture',
+      [AgentId.SHOPPING_ASSISTANT]: 'shop-fixture',
+      [AgentId.DEEP_RESEARCHER]: 'research-fixture',
+    } }}>
+      <InputForm {...props} />
+    </ModelProfileContext>
+  );
   return props;
 }
 
@@ -28,12 +37,25 @@ describe('InputForm model selection', () => {
     fireEvent.keyDown(input, { key: 'Enter', shiftKey: false });
 
     expect(onSubmit).toHaveBeenCalledWith('幫我查台北今天的天氣', 'medium', []);
-    expect(screen.getAllByRole('combobox')).toHaveLength(1);
+    expect(screen.getAllByRole('combobox')).toHaveLength(2);
+    expect(screen.getByRole('combobox', { name: '模型' })).toHaveTextContent('research-fixture');
+    expect(screen.getByRole('combobox', { name: '' })).toHaveTextContent('中');
   });
 
-  it.each([AgentId.CHATBOT, AgentId.SHOPPING_ASSISTANT])('has no model selector for %s', targetAgentId => {
+  it.each([
+    [AgentId.CHATBOT, 'chat-fixture'],
+    [AgentId.SHOPPING_ASSISTANT, 'shop-fixture'],
+  ])('shows only the answer model selector for %s', (targetAgentId, model) => {
     renderForm({ targetAgentId });
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('combobox')).toHaveLength(1);
+    expect(screen.getByRole('combobox', { name: '模型' })).toHaveTextContent(model);
+  });
+
+  it('keeps the model and cancellation available during a run with history', () => {
+    const { onCancel } = renderForm({ hasHistory: true, isLoading: true });
+    expect(screen.getByRole('combobox', { name: '模型' })).toHaveTextContent('research-fixture');
+    fireEvent.click(screen.getByTestId('chat-cancel'));
+    expect(onCancel).toHaveBeenCalledOnce();
   });
 });
 
