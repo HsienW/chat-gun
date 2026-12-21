@@ -1,0 +1,64 @@
+name: Feature request
+description: Suggest a new feature or an improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem you want to solve and how you would like it improved. Non-trivial requests start with an OpenSpec change, and implementation begins once the spec is agreed.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do, and at which step do you get stuck today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the ideal flow and the expected result.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots of the current state, mockups, or examples
+      description: You can describe the need with a sample input and the reply you expect. Redact sensitive information first.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What have you tried, and what does it still not cover?
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - frontend
+        - bff
+        - Shopping assistant
+        - Deep Research
+        - Weather
+        - Knowledge base / retrieval
+        - Evaluation
+        - Agent workflow (OpenSpec / CCR / Codex / Qwen)
+        - Deployment
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched existing issues
+          required: true
+    validations:
+      required: true
