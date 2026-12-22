@@ -30,6 +30,26 @@ uv run --locked chat-gun-eval gate "$A1" "$B1" --extra-baseline "$A3" --extra-ba
 gate 只以 test 人工可回答題整體的 Recall@5 檢驗提升。標籤分層只檢驗非劣性。
 雜湊以 UTF-8、LF 計算。既有 parity 例外仍採原始檔案位元組，Windows 驗證環境需保留 Git 的 LF。
 
+## 切片配對報告
+
+`slices` 用既有 kb-eval run 檢查哪些題型的指標變動較大。以下以同策略重複執行的結果為例，請指定尚不存在的輸出目錄。
+
+```sh
+root=../backend/data/knowledge-eval/results
+uv run --locked chat-gun-eval slices \
+  --baseline "$root/kb-eval-v2-2026-12-06-r1/run-vector_only.json" \
+             "$root/kb-eval-v2-2026-12-06-r3/run-vector_only.json" \
+             "$root/kb-eval-v2-2026-12-06-r4/run-vector_only.json" \
+  --candidate "$root/kb-eval-v2-2026-12-06-r2/run-vector_only.json" \
+  --output ./slices-report
+```
+
+`slices.json` 和 `slices.md` 分別列出 dev、test 的整體、來源、標籤和來源與標籤的交集。一題可能落在多個切片。每格列出兩側有效題數、點估計、95% 區間與配對差異（候選減基準）。任一側沒有適用題目時，仍列出另一側可估計的結果。預設逐題重抽 10,000 次，可用 `--draws` 調整，或用 `--seed` 指定種子。樣本數低於 `--min-n`（預設 30）時，區間僅供參考。兩個計數參數都須為正整數。
+
+開頭的比較次數只計入有差異區間的格子，包含標記「不穩定」的格子。未做多重比較校正，切片結果僅供診斷，不構成門檻判定或提升判定。成功產生報告時結束碼固定為 0。
+
+跨策略須明列 `--mapping`，只支援 `vector_only:hybrid`、`vector_rerank:hybrid_rerank` 和 `vector_only:bm25_only`，沿用上節的基準與身分檢查。`cross_lingual` 使用未翻譯的原始問題，結果不代表線上跨語言品質。
+
 ## 指標與 parity
 
 kb-eval 的計分以 `backend/src/knowledge/evaluation/{runner,scorers,stage-latency}.ts` 為準，research-eval 與 commerce 的 chain-eval 則分別以 [research/scoring.ts](../backend/src/evaluation/research/scoring.ts) 與 [commerce/chain-scoring.ts](../backend/src/evaluation/commerce/chain-scoring.ts) 為準。Python 原始碼註明對應函式；不修改 TS 或評測結果。Research 會由 observations 重算 citation／refusal／clarify，再重算 summary；沒有執行 rerank／citation guard 時省略相應摘要。
