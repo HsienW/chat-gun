@@ -5,7 +5,10 @@ import { InputForm } from '@/components/InputForm';
 import { ModelProfileContext } from '@/lib/model-profile';
 import { AgentId } from '@/types/agents';
 
-function renderForm(overrides: Partial<React.ComponentProps<typeof InputForm>> = {}) {
+function renderForm(
+  overrides: Partial<React.ComponentProps<typeof InputForm>> = {},
+  shopModel = 'shop-fixture',
+) {
   const props: React.ComponentProps<typeof InputForm> = {
     onSubmit: vi.fn(),
     onCancel: vi.fn(),
@@ -19,7 +22,7 @@ function renderForm(overrides: Partial<React.ComponentProps<typeof InputForm>> =
   render(
     <ModelProfileContext value={{ status: 'ready', models: {
       [AgentId.CHATBOT]: 'chat-fixture',
-      [AgentId.SHOPPING_ASSISTANT]: 'shop-fixture',
+      [AgentId.SHOPPING_ASSISTANT]: shopModel,
       [AgentId.DEEP_RESEARCHER]: 'research-fixture',
     } }}>
       <InputForm {...props} />
@@ -49,6 +52,21 @@ describe('InputForm model selection', () => {
     renderForm({ targetAgentId });
     expect(screen.getAllByRole('combobox')).toHaveLength(1);
     expect(screen.getByRole('combobox', { name: '模型' })).toHaveTextContent(model);
+  });
+
+  it.each([
+    { hasHistory: false, model: 'qwen-plus' },
+    { hasHistory: true, model: 'qwen3.7-plus' },
+    { hasHistory: true, model: 'vendor-' + 'x'.repeat(110) },
+  ])('keeps the full shop model in the trigger and title (case %#)', ({ hasHistory, model }) => {
+    renderForm({ targetAgentId: AgentId.SHOPPING_ASSISTANT, hasHistory }, model);
+
+    const trigger = screen.getByRole('combobox', { name: '模型' });
+    expect(trigger.textContent).toBe(model);
+    expect(trigger).toHaveAttribute('title', model);
+    // jsdom cannot measure clipping. Guard the width rule on the single-control row.
+    expect(trigger.parentElement).toHaveClass('max-w-full');
+    expect(trigger.parentElement).not.toHaveClass('sm:max-w-[90%]');
   });
 
   it('keeps the model and cancellation available during a run with history', () => {
