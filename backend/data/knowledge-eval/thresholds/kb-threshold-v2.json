@@ -1,0 +1,48 @@
+{
+  "thresholdVersion": "kb-threshold-v2",
+  "calibratedAt": "2026-10-23",
+  "method": "Dev split only. Threshold on the top candidate score maximizing balanced accuracy (answerable passes, abstain blocks); ties broken by the largest margin from any observed score.",
+  "source": {
+    "results": "kb-eval-v1-2026-10-23-r2",
+    "datasetVersion": "kb-eval-v1",
+    "corpusVersion": "kb-v1",
+    "embeddingSpaceId": "text-embedding-v4:1024",
+    "rerankModel": "qwen3-rerank",
+    "split": "dev"
+  },
+  "vectorOnly": {
+    "score": "cosine similarity",
+    "threshold": 0.616,
+    "truePassRate": 1,
+    "trueBlockRate": 1,
+    "balancedAccuracy": 1,
+    "margin": 0.014,
+    "points": 12
+  },
+  "vectorRerank": {
+    "score": "qwen3-rerank relevance_score",
+    "threshold": 0.62,
+    "truePassRate": 1,
+    "trueBlockRate": 1,
+    "balancedAccuracy": 1,
+    "margin": 0.147,
+    "points": 12
+  },
+  "bm25Only": {
+    "threshold": 0.085,
+    "truePassRate": 0.76,
+    "trueBlockRate": 0.6,
+    "balancedAccuracy": 0.6799999999999999,
+    "margin": 0,
+    "points": 30,
+    "method": "Dev split only. Threshold on the top candidate score maximizing balanced accuracy (answerable passes, abstain blocks); ties broken by the largest margin from any observed score.",
+    "score": "BM25 / sum(IDF * (k1 + 1))",
+    "source": {
+      "datasetVersion": "kb-eval-v2",
+      "datasetSha256": "d5bbc21529c931dd6536dc0cbc842448b564bc31e3f3873e56e141c71f05af6d",
+      "split": "dev",
+      "run": "kb-eval-run-4d1cbd58-df21-40b2-a457-b56e7f624e0a",
+      "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0"
+    }
+  }
+}
