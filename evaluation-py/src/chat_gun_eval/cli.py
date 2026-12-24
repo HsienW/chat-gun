@@ -10,6 +10,7 @@ from .parity import check
 from .reader import InputError, discover, read_run
 from .repeatability import repeatability
 from .report import atomic_write, compare
+from .slices import slices
 from .statistics import statistics
 
 
@@ -59,8 +60,25 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--seed", type=int)
         command.add_argument("--draws", type=int, default=10_000)
         command.add_argument("--historical", action="store_true")
+    sliced = commands.add_parser("slices", help="Report paired kb-eval intervals by design stratum")
+    sliced.add_argument("--baseline", type=Path, nargs="+", required=True)
+    sliced.add_argument("--candidate", type=Path, nargs="+", required=True)
+    sliced.add_argument("--mapping", action="append", metavar="BASELINE:CANDIDATE")
+    sliced.add_argument("--output", type=Path, required=True, help="New report directory")
+    sliced.add_argument("--seed", type=int)
+    sliced.add_argument("--draws", type=int, default=10_000)
+    sliced.add_argument("--min-n", type=int, default=30)
     args = parser.parse_args(argv)
     try:
+        if args.command == "slices":
+            return slices(
+                args.baseline,
+                args.candidate,
+                args.output,
+                Sampling(args.draws, args.seed),
+                args.min_n,
+                args.mapping,
+            )
         if args.command in ("stats", "paired"):
             return statistics(
                 args.paths if args.command == "stats" else args.baseline,
