@@ -93,6 +93,21 @@ describe("kb-eval generation model and provenance", () => {
     expect(dependencies.createModel).not.toHaveBeenCalled();
   });
 
+  it("validates the price table before model creation and result writes", async () => {
+    vi.stubEnv("USAGE_PRICE_TABLE_JSON", "[{}]");
+    const { runKnowledgeEvaluationCli } = await import("./evaluate.cli.js");
+    await expect(runKnowledgeEvaluationCli()).rejects.toThrow("invalid_configuration:USAGE_PRICE_TABLE_JSON");
+    expect(dependencies.createModel).not.toHaveBeenCalled();
+    expect(dependencies.writeFile).not.toHaveBeenCalled();
+  });
+
+  it("persists the same price snapshot supplied to the runner", async () => {
+    vi.stubEnv("USAGE_PRICE_TABLE_JSON", "[]");
+    const provenance = await execute();
+    expect(provenance.priceTable).toMatchObject({ currency: null, entries: [], sha256: expect.stringMatching(/^[0-9a-f]{64}$/u) });
+    expect(dependencies.runEvaluation).toHaveBeenCalledWith(expect.objectContaining({ prices: provenance.priceTable }));
+  });
+
   it("keeps inspection-only input and the default dataset selection", async () => {
     dependencies.readdir.mockResolvedValue(["manual-inspection.json"]);
     await execute();

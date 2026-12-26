@@ -1,3 +1,4 @@
+import { priceSnapshot } from "../../evaluation/usage.js";
 /**
  * Runs the X42 retrieval evaluation and writes a versioned, reproducible result set.
  *
@@ -102,6 +103,7 @@ export async function runKnowledgeEvaluationCli(signal?: AbortSignal): Promise<v
 
 async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>>, outDirectory: string, date: string,
   requested: EvaluationStrategy[], calibration: boolean, bm25Threshold?: number, signal?: AbortSignal): Promise<void> {
+  const priceTable = priceSnapshot();
   const { dataset } = loaded;
   const config = readKnowledgeConfig();
   if (dataset.rejected.length > 0) {
@@ -143,7 +145,7 @@ async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>
       process.stderr.write(`Running ${strategy} over ${cases.length} cases...\n`);
       runs.push(
         await runEvaluation({
-          cases, signal, calibration, bm25Threshold,
+          prices: priceTable, cases, signal, calibration, bm25Threshold,
           strategy,
           tenantId: config.corpusTenantId,
           store: new PgKnowledgeStore(pool),
@@ -164,6 +166,7 @@ async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>
   await mkdir(outDirectory, { recursive: true });
   const inspection = readManualInspection(await readJsonIfPresent(join(outDirectory, "manual-inspection.json")));
   const provenanceFor = (split: EvaluationProvenance["split"]): EvaluationProvenance => ({
+    priceTable,
     ...observer.snapshot(),
     datasetVersion: dataset.datasetVersion,
     datasetSha256: loaded.datasetSha256,
@@ -202,8 +205,10 @@ async function evaluate(loaded: Awaited<ReturnType<typeof loadEvaluationDataset>
   await writeFile(join(outDirectory, "provenance.json"), `${JSON.stringify(provenanceFor("all"), null, 2)}\n`);
   await writeFile(join(outDirectory, "manual-inspection-template.json"), `${JSON.stringify(manualInspectionTemplate(runs), null, 2)}\n`);
 
+  // The pricing snapshot belongs to the local evaluation artifacts only.
+  const { priceTable: _localPrices, ...experiment } = provenanceFor("all");
   const publication = process.argv.includes("--opik")
-    ? await publishEvaluationToOpik(runs, dataset.cases, provenanceFor("all"))
+    ? await publishEvaluationToOpik(runs, dataset.cases, experiment)
     : { status: "skipped" as const, reason: "not_requested" };
   process.stdout.write(
     `${JSON.stringify(
