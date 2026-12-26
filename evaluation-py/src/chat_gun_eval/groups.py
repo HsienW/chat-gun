@@ -71,7 +71,18 @@ def identity(item: LoadedRun) -> dict[str, object]:
     if isinstance(run, KBRun):
         result: dict[str, object] = dict(kb_identity(item))
         result.update(
-            {k: v for k, v in fields.items() if k not in {"date", "runCount", "lexicalByStrategy"}}
+            {
+                k: v
+                for k, v in fields.items()
+                if k
+                not in {
+                    "date",
+                    "runCount",
+                    "lexicalByStrategy",
+                    "priceTable",
+                    "priceTablesByRanking",
+                }
+            }
         )
         if run.lexical:
             result.update(
