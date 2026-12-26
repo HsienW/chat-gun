@@ -16,8 +16,13 @@ it("accounts embedding and rerank separately with graph attribution outside Exec
     ? { data: [{ index: 0, embedding: new Array(64).fill(1) }], usage: { total_tokens: 6 } }
     : { output: { results: [{ index: 0, relevance_score: 0.9 }] }, usage: { total_tokens: 12 } }), { status: 200 }), () => {});
   const options = { credential: "fixture-not-a-secret", attribution: { graphId: REGISTERED_GRAPH_IDS.shoppingAssistant } };
-  await gateway.embed(["fixture"], options);
-  await gateway.rerank("fixture", ["document"], options);
+  const { UsageObservation } = await import("../platform/usage/observation.js");
+  const events: string[] = [];
+  await new UsageObservation(e => events.push(e.callKind)).run(async () => {
+    await gateway.embed(["fixture"], options);
+    await gateway.rerank("fixture", ["document"], options);
+  });
+  expect(events).toEqual(["embedding", "rerank"]);
   const { getUsageRuntime } = await import("../platform/usage/runtime.js"); const runtime = getUsageRuntime(); await runtime.writer.flush();
   const summary = await runtime.store.read(datePartition(new Date(), "UTC"));
   expect(summary).toMatchObject({ amountMicros: 18, unpricedCount: 0, currency: "USD" });
