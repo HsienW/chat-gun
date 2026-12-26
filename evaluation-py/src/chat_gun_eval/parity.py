@@ -9,6 +9,7 @@ from pydantic import JsonValue
 from . import chain, kb, research
 from .models import InputModel, JsonObject, KBRun, json_object
 from .reader import InputError, LoadedRun
+from .usage import check_usage
 
 RATIO_TOLERANCE = 1e-9
 RATIO_LEAVES = frozenset(
@@ -133,4 +134,4 @@ def check(loaded: LoadedRun) -> ParityResult:
                 )
             del actual_split[key]
             omissions.append(location)
-    return ParityResult(differences(expected, actual), tuple(omissions))
+    return ParityResult(differences(expected, actual) + check_usage(loaded), tuple(omissions))
