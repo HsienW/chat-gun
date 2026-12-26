@@ -184,7 +184,7 @@ def nearest_rank_percentile(values: Sequence[float], percentile: float) -> float
     return ordered[max(1, math.ceil(percentile / 100 * len(ordered))) - 1]
 
 
-def summarize_latency(values: Sequence[float]) -> JsonObject:
+def summarize_latency(values: Sequence[float], p95: bool = False) -> JsonObject:
     total = 0.0
     for value in values:
         total += value  # Match the left-to-right JS reduce before Math.round.
@@ -199,6 +199,7 @@ def summarize_latency(values: Sequence[float]) -> JsonObject:
         "n": len(values),
         "p50Ms": nearest_rank_percentile(values, 50),
         "p90Ms": nearest_rank_percentile(values, 90),
+        **({"p95Ms": nearest_rank_percentile(values, 95)} if p95 else {}),
         "meanMs": rounded,
     }
 
@@ -207,7 +208,9 @@ def rate(passed: int, n: int) -> JsonObject:
     return {"passed": passed, "n": n, "rate": passed / n if n else None}
 
 
-def summarize_run(observations: Sequence[Observation], scores: Sequence[Score]) -> JsonObject:
+def summarize_run(
+    observations: Sequence[Observation], scores: Sequence[Score], p95: bool = False
+) -> JsonObject:
     """TS summarizeRun: same populations, denominators and conditional key presence."""
     by_id = {score.caseId: score for score in scores}
     completed = [obs for obs in observations if obs.status == "completed"]
@@ -226,10 +229,10 @@ def summarize_run(observations: Sequence[Observation], scores: Sequence[Score]) 
     for obs in completed:
         key = f"{obs.category}:{obs.answerMode if obs.answerMode is not None else 'unknown'}"
         routing[key] = routing.get(key, 0) + 1
-    latency = {"all": summarize_latency([o.latencyMs for o in completed])}
+    latency = {"all": summarize_latency([o.latencyMs for o in completed], p95)}
     for category in CATEGORIES:
         latency[category] = summarize_latency(
-            [o.latencyMs for o in completed if o.category == category]
+            [o.latencyMs for o in completed if o.category == category], p95
         )
     summary = json_object(
         {
@@ -268,7 +271,7 @@ def summarize_run(observations: Sequence[Observation], scores: Sequence[Score]) 
             {
                 "calls": len(reranked),
                 "failed": sum(not r.ok for r in reranked),
-                "latency": summarize_latency([r.latencyMs for r in reranked]),
+                "latency": summarize_latency([r.latencyMs for r in reranked], p95),
                 "casesWithChangedSelection": rate(
                     sum((r.changedSelections or 0) > 0 for r in reranked),
                     sum(r.ok for r in reranked),
@@ -288,4 +291,8 @@ def summarize_run(observations: Sequence[Observation], scores: Sequence[Score]) 
 
 
 def rescore(run: ResearchRun) -> JsonObject:
-    return summarize_run(run.observations, [score_case(o) for o in run.observations])
+    return summarize_run(
+        run.observations,
+        [score_case(o) for o in run.observations],
+        run.summaryDefinitionVersion is not None,
+    )
