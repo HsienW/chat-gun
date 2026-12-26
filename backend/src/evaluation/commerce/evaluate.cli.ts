@@ -1,3 +1,4 @@
+import { priceSnapshot } from "../usage.js";
 /**
  * Runs the X43 commerce chain evaluation and writes a versioned result set (design §20.5, §20.7).
  *
@@ -43,9 +44,11 @@ async function main(): Promise<void> {
   const corpus = prepareCorpus(await loadRawCorpus(CORPUS_DIRECTORY));
   const orderFixture = await loadSyntheticOrderFixture();
   const orderFixtureVersion = typeof raw.orderFixtureVersion === "string" ? raw.orderFixtureVersion : "unknown";
-  const base = { cases, corpus: corpus.documents, orderFixture, datasetVersion: dataset.datasetVersion };
+  const priceTable = priceSnapshot();
+  const base = { prices: priceTable, cases, corpus: corpus.documents, orderFixture, datasetVersion: dataset.datasetVersion };
 
   const provenance: ChainEvaluationProvenance = {
+    priceTable,
     datasetVersion: dataset.datasetVersion,
     corpusVersion: dataset.corpusVersion,
     orderFixtureVersion,
