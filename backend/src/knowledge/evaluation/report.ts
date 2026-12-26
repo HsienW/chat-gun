@@ -1,3 +1,4 @@
+import { renderUsage, type PriceSnapshot } from "../../evaluation/usage.js";
 import { createHash } from "node:crypto";
 
 import { z } from "zod";
@@ -12,6 +13,7 @@ export const MANUAL_INSPECTION_MINIMUM = 10;
 export const MIN_CLAIMABLE_STRATUM_CASES = 5;
 
 export interface EvaluationProvenance extends GenerationProvenance {
+  priceTable?: PriceSnapshot;
   lexicalByStrategy?: Record<string, NonNullable<EvaluationRun["lexical"]>>;
   datasetSha256?: string;
   queryMode?: "raw_question";
@@ -310,7 +312,7 @@ export function renderComparisonMarkdown(
     "Evaluation sends the raw_question unchanged with default topK and no source-type filter. Online kb_search uses a model-assembled query and parameters, with a different answer prompt. These scores are not online end-to-end quality and do not measure query construction or tool parameter selection.",
     "cross_lingual scores use untranslated original questions against English sources; they do not establish online multilingual quality. Offline scores imply no fixed direction of online bias.",
   ];
-  return [...header, ...definitions, ...provenanceBlock, ""].join("\n");
+  return [...header, ...definitions, ...provenanceBlock, ...runs.flatMap(run => renderUsage(run.strategy, run.usageSummary, split)), ""].join("\n");
 }
 
 export function isPublishable(runs: readonly EvaluationRun[]): boolean {

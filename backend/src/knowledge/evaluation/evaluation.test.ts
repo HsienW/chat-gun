@@ -1,3 +1,4 @@
+import { recordProviderUsage } from "../../platform/usage/runtime.js";
 import { describe, expect, it, vi } from "vitest";
 
 import { calibrationArtifact, FROZEN_DATASET, readBm25Threshold } from "./hybrid-policy.js";
@@ -10,7 +11,7 @@ import { FakeKnowledgeModelGateway, testKnowledgeConfig } from "../testing-fakes
 import { parseEvalDataset, type EvalCase } from "./eval-case.js";
 import { caseScores } from "./opik-publisher.js";
 import { isPublishable, manualInspectionTemplate, readManualInspection, renderComparisonMarkdown, type EvaluationProvenance } from "./report.js";
-import { runEvaluation, type EvaluationRunInput } from "./runner.js";
+import { runEvaluation, summarize, type EvaluationRunInput } from "./runner.js";
 import { citationAccuracy, percentile, recallAtK, reciprocalRank } from "./scorers.js";
 import type { AnswerSynthesizer, FaithfulnessJudge } from "./synthesis.js";
 
@@ -241,11 +242,27 @@ describe("retrieval evaluation runner", () => {
     expect(markdown).toContain("Not publishable");
   });
 
+  it("separates the same model by call site and keeps failed attempts", async () => {
+    const input = await evaluationInput();
+    const emit = () => recordProviderUsage({ provider: "fixture", model: "shared", callKind: "chat", inputTokens: 2, outputTokens: 1 });
+    const synth = input.synthesizer;
+    input.synthesizer = { model: "shared", promptVersion: "test", synthesize: async (...args) => {
+      emit();
+      return synth.synthesize(...args);
+    } };
+    input.judge = { model: "shared", promptVersion: "test", judge: async () => { emit(); throw new Error("judge"); } };
+    const run = await runEvaluation(input);
+    expect(run.results[0]).toMatchObject({ status: "failed", usage: [{ role: "subject" }, { role: "judge" }] });
+    expect(run.results[1].usage).toEqual([]);
+    expect(run.setupUsage).toEqual([]);
+  });
+
   it("reports cancellation as failed cases instead of a partial score", async () => {
     const controller = new AbortController();
     controller.abort();
     const run = await runEvaluation(await evaluationInput({ signal: controller.signal }));
     expect(run.status).toBe("incomplete");
+    expect(run.results.map(result => result.usage)).toEqual([[], []]);
     expect(run.results.every((result) => result.status === "failed" && result.errorCode === "KB_CANCELLED")).toBe(true);
   });
 });
@@ -255,6 +272,12 @@ describe("evaluation report", () => {
     const run = await runEvaluation(await evaluationInput());
     const pending = renderComparisonMarkdown([run], PROVENANCE, readManualInspection(undefined));
     expect(pending).toContain("pending manual inspection");
+    expect(pending).toContain("run 內計量");
+    expect(pending).toContain(run.usageSummary!.priceTableSha256);
+    const original = run.results.map(({ usage, observationFailures, ...rest }) => rest);
+    expect(summarize(original)).toEqual(run.summary.all);
+    const legacy = renderComparisonMarkdown([{ ...run, usageSummary: undefined }], PROVENANCE, readManualInspection(undefined));
+    expect(legacy).not.toContain("run 內計量");
     for (const field of ["kb-eval-test", "synthetic", "text-embedding-v4", "qwen3-rerank", "kb-answer-test", "kb-threshold-v0", "runs 1", "2026-10-23"]) {
       expect(pending).toContain(field);
     }
