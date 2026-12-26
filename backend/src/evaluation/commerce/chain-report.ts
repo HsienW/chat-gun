@@ -1,3 +1,4 @@
+import { renderUsage, type PriceSnapshot } from "../usage.js";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -9,6 +10,7 @@ import { renderGenerationSummary, type GenerationProvenance } from "../generatio
  * mode does not use are null rather than omitted, so the two modes compare.
  */
 export interface ChainEvaluationProvenance extends GenerationProvenance {
+  priceTable?: PriceSnapshot;
   datasetVersion: string;
   corpusVersion: string;
   orderFixtureVersion: string;
@@ -217,5 +219,6 @@ export function renderChainReportMarkdown(run: ChainEvaluationRun, provenance: C
     "```",
     ""
   );
+  lines.push(...renderUsage(run.mode, run.usageSummary));
   return lines.join("\n");
 }
