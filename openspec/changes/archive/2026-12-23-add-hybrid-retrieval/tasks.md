@@ -37,10 +37,10 @@ evaluation-py 驗證命令：`cd evaluation-py && uv run --locked ruff format --
 ## 5. 凍結與校準（live 前置）
 
 - [x] 5.1 建立並凍結 `kb-hybrid-gate-v1`（minN=10、minRuns=3、`cross_lingual` 容差依實際 n 算成具體值，test n=5 → 0.2），記錄內容雜湊；live run 啟動時驗證凍結紀錄。必須在任何新策略 live run 之前完成。（E：kb-hybrid-gate-v1 MUST 在第一次 live run 前凍結）驗證：backend 與 evaluation-py 驗證命令，以及凍結驗證失敗時不呼叫模型的測試。
-- [ ] 5.2 執行 `bm25_only` dev 校準並發布 `kb-threshold-v2`（原樣複製 v1 條目）；校準 run 未完成時不產生門檻。需 Master 核定費用上限後才能執行 live 校準 run。（E：bm25_only 門檻 MUST 只以 dev split 校準並以新版本發布）驗證：門檻檔內容測試與 backend 驗證命令。
+- [x] 5.2 執行 `bm25_only` dev 校準並發布 `kb-threshold-v2`（原樣複製 v1 條目）；校準 run 未完成時不產生門檻。需 Master 核定費用上限後才能執行 live 校準 run。（E：bm25_only 門檻 MUST 只以 dev split 校準並以新版本發布）驗證：門檻檔內容測試與 backend 驗證命令。
 
 ## 6. Live 評測（需 Master 核定費用上限）
 
-- [ ] 6.1 對 dev 與 test 執行 migration 002 與 backfill，確認 coverage 100%。（G：Lexical backfill MUST 不呼叫模型且可續跑）驗證：backfill 輸出的 coverage 報告。
-- [ ] 6.2 依 Master 核定的費用上限與嘗試次數，`bm25_only`、`hybrid`、`hybrid_rerank` 各執行 3 輪（最多一次替補），寫入新的結果目錄。（E：評測 MUST 支援混合檢索策略並記錄 lexical provenance；E：含 lexical 降級的 run MUST NOT 發布為策略比較）驗證：各 run 的 provenance 與可發布性檢查。
-- [ ] 6.3 以明確 mapping 產生配對比較，以 `kb-hybrid-gate-v1` 判定並如實記錄 verdict（預期多數規則為 `insufficient_sample`）。（P：跨策略配對比較 MUST 使用明確 mapping；P：kb-hybrid-gate-v1 判定 MUST 沿用最小樣本數與 CI 狀態機）驗證：gate 輸出與 evaluation-py 驗證命令。
+- [x] 6.1 對 dev 與 test 執行 migration 002 與 backfill，確認 coverage 100%。（G：Lexical backfill MUST 不呼叫模型且可續跑）驗證：backfill 輸出的 coverage 報告。
+- [x] 6.2 依 Master 核定的費用上限與嘗試次數，`bm25_only`、`hybrid`、`hybrid_rerank` 各執行 3 輪（最多一次替補），寫入新的結果目錄。（E：評測 MUST 支援混合檢索策略並記錄 lexical provenance；E：含 lexical 降級的 run MUST NOT 發布為策略比較）驗證：各 run 的 provenance 與可發布性檢查。
+- [x] 6.3 以明確 mapping 產生配對比較，以 `kb-hybrid-gate-v1` 判定並如實記錄 verdict（預期多數規則為 `insufficient_sample`）。（P：跨策略配對比較 MUST 使用明確 mapping；P：kb-hybrid-gate-v1 判定 MUST 沿用最小樣本數與 CI 狀態機）驗證：gate 輸出與 evaluation-py 驗證命令。

@@ -21,7 +21,9 @@
   "composer": {
     "placeholder": "输入你的问题...",
     "effort": "Effort",
-    "model": "Model",
+    "model": "模型",
+    "modelLoading": "载入中…",
+    "modelUnavailable": "无法取得模型",
     "low": "低",
     "medium": "中",
     "high": "高",

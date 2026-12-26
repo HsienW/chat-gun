@@ -29,6 +29,7 @@ import {
 
 import { answerStreamSequenceAllocator, createAnswerStreamWiring, registerAnswerStreamGraph, type AnswerStreamWiring } from "../runtime/answer-stream/answer-stream-wiring.js";
 import { toAnswerStreamRunError } from "../platform/answer-text-sink.js";
+import { answerModelRequests } from "./answer-model.js";
 import { getBooleanEnv } from "../platform/env.js";
 import { GOVERNANCE_CANCELLED_PREFIX } from "../platform/tool-governance.js";
 import { BACKEND_ERROR_MESSAGES } from "../platform/error-messages.js";
@@ -1041,9 +1042,10 @@ const SENSITIVE_DIAGNOSTIC_KEY = /(api[-_]?key|authorization|token|password|secr
 const JSON_OBJECT_RESPONSE_FORMAT = { type: "json_object" } as const;
 
 function createResearchJsonChatModel() {
-  const capabilities = getConfiguredLlmCapabilities("research");
+  const request = answerModelRequests.deep_researcher();
+  const capabilities = getConfiguredLlmCapabilities(request.purpose);
   return llmGateway.createChatModel({
-    purpose: "research",
+    ...request,
     temperature: 0,
     ...(capabilities.supportsStructuredOutput
       ? { responseFormat: JSON_OBJECT_RESPONSE_FORMAT }
@@ -3144,7 +3146,7 @@ async function synthesizeAnswer(
           "Conversation:",
           getResearchTopic(conversationMessages(state)),
         ].join("\n\n");
-    const llm = llmGateway.createChatModel({ purpose: "research", temperature: 0.1 });
+    const llm = llmGateway.createChatModel({ ...answerModelRequests.deep_researcher(), temperature: 0.1 });
     const prepared = plan.answerMode === "research" ? await answerStream.prepare(config) : undefined;
     const streaming = prepared?.kind === "stream" ? prepared : undefined;
     const response = await llm.invoke(prompt, {

@@ -33,6 +33,7 @@ export type RequestRoute =
   | 'thread.history'
   | 'run.stream'
   | 'application.profile'
+  | 'model.profile'
   | 'unexpected';
 
 /** What the browser sent, without anything credential-like (there are none). */
@@ -344,6 +345,19 @@ export class FixtureServer {
 
     if (method === 'GET' && url.pathname.startsWith(APP_BASE)) {
       await this.serveStatic(url.pathname, request, response);
+      return;
+    }
+
+    if (method === 'GET' && url.pathname === '/api/model-profile') {
+      this.record(request, 'model.profile', response);
+      writeJson(response, 200, {
+        schemaVersion: '1',
+        assistants: {
+          chatbot: { model: 'chat-fixture' },
+          deep_researcher: { model: 'research-fixture' },
+          shopping_assistant: { model: 'shop-fixture' },
+        },
+      });
       return;
     }
 

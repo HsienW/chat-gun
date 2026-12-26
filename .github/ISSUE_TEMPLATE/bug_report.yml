@@ -1,0 +1,112 @@
+name: Bug report
+description: Something is not working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include the complete input, the steps, and evidence that reproduce the problem.
+        **Do not paste API keys, tokens, `.env` contents, or personal data.** Redact sensitive information in text, screenshots, recordings, and links first.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Describe the actual result and the expected result separately, and point out the difference.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Which page or mode did you open, and with which settings?
+        2. Paste the complete input. For a multi-turn conversation, list each turn in order.
+        3. Describe what you did next and at which step the problem appeared.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: entry
+    attributes:
+      label: Entry point / mode
+      options:
+        - Gun Chat
+        - Gun Shop (shopping assistant)
+        - Deep Research
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, recordings, or the full reply
+      description: Provide at least one piece of evidence, with sensitive information redacted.
+    validations:
+      required: true
+
+  - type: input
+    id: trace-ids
+    attributes:
+      label: threadId / runId / trace link
+      description: The identifiers from when the problem occurred, or a trace link you have confirmed is safe to share and contains no access credentials.
+
+  - type: input
+    id: model-profile
+    attributes:
+      label: Model shown in the UI
+      description: The full model name or model profile name shown in the UI at the time.
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Local development
+        - Docker Compose
+        - Demo deployment
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / stack trace
+      description: Paste only the relevant part, with credentials and personal data removed.
+      render: shell
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - frontend
+        - bff
+        - Shopping assistant
+        - Deep Research
+        - Weather
+        - Knowledge base / retrieval
+        - Evaluation
+        - Agent workflow (OpenSpec / CCR / Codex / Qwen)
+        - Deployment
+        - Other
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched existing issues
+          required: true
+        - label: My screenshots, logs, and traces contain no API keys, tokens, or personal data
+          required: true
+    validations:
+      required: true

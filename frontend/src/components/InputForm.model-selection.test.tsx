@@ -2,9 +2,13 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { InputForm } from '@/components/InputForm';
+import { ModelProfileContext } from '@/lib/model-profile';
 import { AgentId } from '@/types/agents';
 
-function renderForm(overrides: Partial<React.ComponentProps<typeof InputForm>> = {}) {
+function renderForm(
+  overrides: Partial<React.ComponentProps<typeof InputForm>> = {},
+  shopModel = 'shop-fixture',
+) {
   const props: React.ComponentProps<typeof InputForm> = {
     onSubmit: vi.fn(),
     onCancel: vi.fn(),
@@ -15,7 +19,15 @@ function renderForm(overrides: Partial<React.ComponentProps<typeof InputForm>> =
     newConversationDisabled: false,
     ...overrides,
   };
-  render(<InputForm {...props} />);
+  render(
+    <ModelProfileContext value={{ status: 'ready', models: {
+      [AgentId.CHATBOT]: 'chat-fixture',
+      [AgentId.SHOPPING_ASSISTANT]: shopModel,
+      [AgentId.DEEP_RESEARCHER]: 'research-fixture',
+    } }}>
+      <InputForm {...props} />
+    </ModelProfileContext>
+  );
   return props;
 }
 
@@ -28,12 +40,40 @@ describe('InputForm model selection', () => {
     fireEvent.keyDown(input, { key: 'Enter', shiftKey: false });
 
     expect(onSubmit).toHaveBeenCalledWith('幫我查台北今天的天氣', 'medium', []);
-    expect(screen.getAllByRole('combobox')).toHaveLength(1);
+    expect(screen.getAllByRole('combobox')).toHaveLength(2);
+    expect(screen.getByRole('combobox', { name: '模型' })).toHaveTextContent('research-fixture');
+    expect(screen.getByRole('combobox', { name: '' })).toHaveTextContent('中');
   });
 
-  it.each([AgentId.CHATBOT, AgentId.SHOPPING_ASSISTANT])('has no model selector for %s', targetAgentId => {
+  it.each([
+    [AgentId.CHATBOT, 'chat-fixture'],
+    [AgentId.SHOPPING_ASSISTANT, 'shop-fixture'],
+  ])('shows only the answer model selector for %s', (targetAgentId, model) => {
     renderForm({ targetAgentId });
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('combobox')).toHaveLength(1);
+    expect(screen.getByRole('combobox', { name: '模型' })).toHaveTextContent(model);
+  });
+
+  it.each([
+    { hasHistory: false, model: 'qwen-plus' },
+    { hasHistory: true, model: 'qwen3.7-plus' },
+    { hasHistory: true, model: 'vendor-' + 'x'.repeat(110) },
+  ])('keeps the full shop model in the trigger and title (case %#)', ({ hasHistory, model }) => {
+    renderForm({ targetAgentId: AgentId.SHOPPING_ASSISTANT, hasHistory }, model);
+
+    const trigger = screen.getByRole('combobox', { name: '模型' });
+    expect(trigger.textContent).toBe(model);
+    expect(trigger).toHaveAttribute('title', model);
+    // jsdom cannot measure clipping. Guard the width rule on the single-control row.
+    expect(trigger.parentElement).toHaveClass('max-w-full');
+    expect(trigger.parentElement).not.toHaveClass('sm:max-w-[90%]');
+  });
+
+  it('keeps the model and cancellation available during a run with history', () => {
+    const { onCancel } = renderForm({ hasHistory: true, isLoading: true });
+    expect(screen.getByRole('combobox', { name: '模型' })).toHaveTextContent('research-fixture');
+    fireEvent.click(screen.getByTestId('chat-cancel'));
+    expect(onCancel).toHaveBeenCalledOnce();
   });
 });
 

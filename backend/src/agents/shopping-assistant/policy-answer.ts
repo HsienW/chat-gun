@@ -4,7 +4,9 @@ import { z } from "zod";
 import type { KbSearchResult } from "../../knowledge/retrieval.js";
 import { decodeJsonText } from "../../platform/json-decode.js";
 import type { AnswerTextSink } from "../../platform/answer-text-sink.js";
-import type { ChatModelInvoker } from "../../platform/llm-gateway.js";
+import { answerModelRequests } from "../answer-model.js";
+import type { ShoppingAssistantModelSettings } from "./model-settings.js";
+import { llmGateway, type ChatModelInvoker } from "../../platform/llm-gateway.js";
 import type { UsageAttribution } from "../../platform/usage/attribution.js";
 
 export const SHOPPING_POLICY_ANSWER_PROMPT_VERSION = "shopping-policy-answer-v1";
@@ -76,6 +78,16 @@ function evidenceBlock(evidence: Extract<KbSearchResult, { outcome: "evidence_fo
 
 /** One attempt only: a failed or unverifiable answer is reported, never regenerated (design §4.5). */
 export class LlmPolicyAnswerSynthesizer implements PolicyAnswerSynthesizer {
+  static configured(settings: ShoppingAssistantModelSettings, supportsStructuredOutput: boolean) {
+    const request = answerModelRequests.shopping_assistant(settings);
+    return new LlmPolicyAnswerSynthesizer(() => llmGateway.createChatModel({
+      ...request,
+      temperature: settings.temperature,
+      thinkingEnabled: settings.thinkingEnabled,
+      ...(supportsStructuredOutput ? { responseFormat: { type: "json_object" as const } } : {}),
+    }));
+  }
+
   readonly promptVersion = SHOPPING_POLICY_ANSWER_PROMPT_VERSION;
 
   constructor(private readonly createModel: () => ChatModelInvoker) {}

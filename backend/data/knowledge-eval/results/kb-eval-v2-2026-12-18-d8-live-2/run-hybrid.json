@@ -1,0 +1,7515 @@
+{
+  "lexical": {
+    "configVersion": "kb-config-v2",
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75
+    },
+    "fusion": {
+      "strategy": "hybrid",
+      "method": "rrf",
+      "k": 60,
+      "vectorPool": 20,
+      "lexicalPool": 20
+    },
+    "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+    "thresholdVersion": "kb-threshold-v1",
+    "lexicalCoverage": null,
+    "lexicalDegradationCount": 0,
+    "lexicalDegradations": []
+  },
+  "datasetVersion": "kb-eval-v2",
+  "datasetSha256": "d5bbc21529c931dd6536dc0cbc842448b564bc31e3f3873e56e141c71f05af6d",
+  "strata": {
+    "dev": {
+      "origin:hand_authored": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 10,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 10,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "origin:template": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 20,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 20,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "origin:unclassified": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 0,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:adversarial": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 1,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 1,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:cross_lingual": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 5,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 5,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:cross_source": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 5,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 5,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:multi_answer": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 4,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 4,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 4,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 4,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 4,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 4,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 4,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 4,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:near_miss": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 5,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 5,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:same_series": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 5,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 5,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 5,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:sku_lookup": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 21,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 21,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 21,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 21,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 21,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 21,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 21,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 21,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      }
+    },
+    "test": {
+      "origin:hand_authored": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 20,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 20,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 20,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "origin:template": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 40,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 40,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 40,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 40,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 40,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 40,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 40,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 40,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "origin:unclassified": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 0,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:adversarial": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 1,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 1,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 1,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:cross_lingual": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 12,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 12,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 12,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 12,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 12,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 12,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 12,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 12,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:cross_source": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 10,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 10,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 10,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:multi_answer": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 11,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 11,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:near_miss": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 11,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 11,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 11,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:same_series": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 14,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 14,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 14,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 14,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 14,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 14,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 14,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 14,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:sku_lookup": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 38,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 38,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 38,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 38,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 38,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 38,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 38,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 38,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      }
+    },
+    "all": {
+      "origin:hand_authored": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 30,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 30,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 30,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 30,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 30,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 30,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 30,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 30,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "origin:template": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 60,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 60,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 60,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 60,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 60,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 60,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 60,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 60,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "origin:unclassified": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 0,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:adversarial": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 2,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 2,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 2,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 2,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 2,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 2,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 2,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 2,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:cross_lingual": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 17,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 17,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 17,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 17,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 17,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 17,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 17,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 17,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:cross_source": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 15,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 15,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:multi_answer": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 15,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 15,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 15,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:near_miss": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 16,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 16,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 16,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 16,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 16,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 16,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 16,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 16,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:same_series": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 19,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 19,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 19,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 19,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 19,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 19,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 19,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 19,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      },
+      "tag:sku_lookup": {
+        "stageLatency": {
+          "embedding": {
+            "completed": 0,
+            "failed": 59,
+            "notRun": 0,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 59,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "lexical_recall": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 59,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "fusion": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 59,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "rerank": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 59,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "generation": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 59,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          },
+          "judge": {
+            "completed": 0,
+            "failed": 0,
+            "notRun": 59,
+            "unmeasured": 0,
+            "p50Ms": null,
+            "p95Ms": null
+          }
+        },
+        "retrievalP50Ms": null,
+        "retrievalP95Ms": null,
+        "degradedCases": 0,
+        "cases": 59,
+        "answerableCases": 0,
+        "abstainCases": 0,
+        "recallAt5": null,
+        "mrr": null,
+        "citationAccuracy": null,
+        "faithfulness": null,
+        "abstentionAccuracy": null,
+        "falseAbstentionRate": null,
+        "latencyP50Ms": null,
+        "latencyP95Ms": null
+      }
+    }
+  },
+  "strategy": "hybrid",
+  "evaluationRunId": "kb-eval-run-500ec5e4-4424-4031-85ed-96ba4fe1008e",
+  "status": "incomplete",
+  "failedCases": [
+    "kb-eval-v2-template-dev-series-0",
+    "kb-eval-v2-template-dev-series-1",
+    "kb-eval-v2-template-dev-series-2",
+    "kb-eval-v2-template-dev-multi-0",
+    "kb-eval-v2-template-dev-multi-1",
+    "kb-eval-v2-template-dev-near-0",
+    "kb-eval-v2-template-dev-near-1",
+    "kb-eval-v2-template-dev-cross-0",
+    "kb-eval-v2-template-dev-cross-1",
+    "kb-eval-v2-template-dev-sku-0",
+    "kb-eval-v2-template-dev-sku-1",
+    "kb-eval-v2-template-dev-sku-2",
+    "kb-eval-v2-template-dev-sku-3",
+    "kb-eval-v2-template-dev-sku-4",
+    "kb-eval-v2-template-dev-sku-5",
+    "kb-eval-v2-template-dev-sku-6",
+    "kb-eval-v2-template-dev-sku-7",
+    "kb-eval-v2-template-dev-sku-8",
+    "kb-eval-v2-template-dev-sku-9",
+    "kb-eval-v2-template-dev-sku-10",
+    "kb-eval-v2-template-test-series-0",
+    "kb-eval-v2-template-test-series-1",
+    "kb-eval-v2-template-test-series-2",
+    "kb-eval-v2-template-test-series-3",
+    "kb-eval-v2-template-test-series-4",
+    "kb-eval-v2-template-test-series-5",
+    "kb-eval-v2-template-test-series-6",
+    "kb-eval-v2-template-test-series-7",
+    "kb-eval-v2-template-test-series-8",
+    "kb-eval-v2-template-test-multi-0",
+    "kb-eval-v2-template-test-multi-1",
+    "kb-eval-v2-template-test-multi-2",
+    "kb-eval-v2-template-test-multi-3",
+    "kb-eval-v2-template-test-multi-4",
+    "kb-eval-v2-template-test-multi-5",
+    "kb-eval-v2-template-test-near-0",
+    "kb-eval-v2-template-test-near-1",
+    "kb-eval-v2-template-test-near-2",
+    "kb-eval-v2-template-test-near-3",
+    "kb-eval-v2-template-test-near-4",
+    "kb-eval-v2-template-test-near-5",
+    "kb-eval-v2-template-test-cross-0",
+    "kb-eval-v2-template-test-cross-1",
+    "kb-eval-v2-template-test-cross-2",
+    "kb-eval-v2-template-test-cross-3",
+    "kb-eval-v2-template-test-cross-4",
+    "kb-eval-v2-template-test-sku-0",
+    "kb-eval-v2-template-test-sku-1",
+    "kb-eval-v2-template-test-sku-2",
+    "kb-eval-v2-template-test-sku-3",
+    "kb-eval-v2-template-test-sku-4",
+    "kb-eval-v2-template-test-sku-5",
+    "kb-eval-v2-template-test-sku-6",
+    "kb-eval-v2-template-test-sku-7",
+    "kb-eval-v2-template-test-sku-8",
+    "kb-eval-v2-template-test-sku-9",
+    "kb-eval-v2-template-test-sku-10",
+    "kb-eval-v2-template-test-sku-11",
+    "kb-eval-v2-template-test-sku-12",
+    "kb-eval-v2-template-test-sku-13",
+    "kb-eval-v2-hand-1",
+    "kb-eval-v2-hand-2",
+    "kb-eval-v2-hand-3",
+    "kb-eval-v2-hand-4",
+    "kb-eval-v2-hand-5",
+    "kb-eval-v2-hand-6",
+    "kb-eval-v2-hand-7",
+    "kb-eval-v2-hand-8",
+    "kb-eval-v2-hand-9",
+    "kb-eval-v2-hand-10",
+    "kb-eval-v2-hand-11",
+    "kb-eval-v2-hand-12",
+    "kb-eval-v2-hand-13",
+    "kb-eval-v2-hand-14",
+    "kb-eval-v2-hand-15",
+    "kb-eval-v2-hand-16",
+    "kb-eval-v2-hand-17",
+    "kb-eval-v2-hand-18",
+    "kb-eval-v2-hand-19",
+    "kb-eval-v2-hand-20",
+    "kb-eval-v2-hand-21",
+    "kb-eval-v2-hand-22",
+    "kb-eval-v2-hand-23",
+    "kb-eval-v2-hand-24",
+    "kb-eval-v2-hand-25",
+    "kb-eval-v2-hand-26",
+    "kb-eval-v2-hand-27",
+    "kb-eval-v2-hand-28",
+    "kb-eval-v2-hand-29",
+    "kb-eval-v2-hand-30"
+  ],
+  "results": [
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-series-0",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-6848484c-b680-4d0a-a671-e0dd1c77c5a3",
+      "tags": [
+        "same_series",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 25
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 27
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-series-1",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-6fec2b23-b62b-4a4c-9185-b2d7e7abac26",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 6
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 7
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-series-2",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-b4491810-089e-4a19-baf0-0db669b4da9c",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 7
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 9
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-multi-0",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-4b6362f9-e25c-460c-a113-9853f496788b",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 9
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 9
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-multi-1",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-c3b394f1-4e06-4293-ada4-17f6db5662c5",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 4
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 5
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-near-0",
+      "split": "dev",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-495a3724-201b-4d0b-a9e4-f8a9215b3a13",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 6
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-near-1",
+      "split": "dev",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-131cf641-f1b1-4be6-87aa-c448572bdb99",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 7
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 8
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-cross-0",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-1d37d9f7-6740-446e-ac95-3fad4b7a68ea",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 8
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 10
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-cross-1",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-2a30d792-d94b-42c6-b54d-5734b5cf8202",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 10
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 11
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-0",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-f9c96be7-5e5c-41ae-8e1d-4fc52ac09f78",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 5
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-1",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-94f15e09-54f0-4841-ae05-fe2a06f4ee55",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 3
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-2",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-a4ed874d-fd61-48b3-98ab-ad5320cb5bc2",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 6
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-3",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-75e53038-4e69-4ef3-a5f5-b174f8199d7b",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 4
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 6
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-4",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-50c621ab-a30b-464b-833d-530b9893d5fe",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 7
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 8
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-5",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-7a3a7bd6-93ef-4b8b-b232-2bf64d517835",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 6
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 7
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-6",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-63ae32f2-9793-4c99-a1fd-7a1fd7e35cf1",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 7
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-7",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-40f06989-04df-4008-b61a-021c79f0edd7",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 6
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 7
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-8",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-3d941633-574f-4538-95c0-cad43f823852",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 8
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 9
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-9",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-dab2bb2d-a910-4f9c-b9df-7e8e753ef283",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 4
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 5
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-dev-sku-10",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-eaa373e1-6bcb-4543-98b7-bab7bfaf5982",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 7
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-0",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-65bf2548-b3e0-491d-bab3-f62b0eafa582",
+      "tags": [
+        "same_series",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 6
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 6
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-1",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-a2474c6b-d21c-4389-9c34-e81bca39be01",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 5
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-2",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-f09e2353-375f-4a13-bacc-68b22af18d37",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 6
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-3",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-8c0830f3-1be3-4222-8962-df4d3513888e",
+      "tags": [
+        "same_series",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 7
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-4",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-41cd963d-b60b-4c6c-a4db-e88be85777d9",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 6
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-5",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-9e3c83f9-80be-4382-890a-5e2c74e97546",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 4
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 5
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-6",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-07a8b9cf-c4dc-4f02-9442-1d3088a315dd",
+      "tags": [
+        "same_series",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 6
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 6
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-7",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-a3e40bc9-22fa-4d90-b6a2-728a60ecc1d0",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 4
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-series-8",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-33f597bd-72cc-415e-804c-0855aade966d",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 5
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-multi-0",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-d553248e-29e3-4191-9389-a09bbbde3194",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 6
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 7
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-multi-1",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-c330f4e7-88ca-4526-84d5-079f48052667",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 6
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-multi-2",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-d1464304-a792-47ff-a26e-dcbef824f0d0",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 4
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 4
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-multi-3",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-20f80f73-8f84-4839-8eeb-4d254baf1d5a",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 3
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-multi-4",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-db4b441c-4dbe-456c-a84d-5d5de4cf69f7",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-multi-5",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-236f1249-5416-420b-9a7a-d03a6d5872bd",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 2
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 3
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-near-0",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-87ecf193-5e30-4cd6-92af-7394079a7255",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 4
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-near-1",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-61c12079-95d9-4d37-8169-27f558adf3a3",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 5
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 5
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-near-2",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-505fc7c0-e999-48bd-8517-c1db5e975957",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 3
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-near-3",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-b6394bb6-5f63-445d-b639-afd0e3fdc097",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 4
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 4
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-near-4",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-d93293bd-1dda-4398-8778-d092b8655a6e",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 3
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-near-5",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-c4ad1678-a600-4315-9def-59e7f42eea81",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 6
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 7
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-cross-0",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-90ed3352-4508-48d9-84b4-d0ffb9e5ffd7",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 4
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-cross-1",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-6dcb1b67-8f85-4127-b6c5-f26fc54eee85",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 4
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-cross-2",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-4208dcd6-6828-4138-acb5-c90d45379783",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 4
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 5
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-cross-3",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-aa7c6fd2-22af-4d54-a039-9b95382f3e08",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 2
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 3
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-cross-4",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-f7e7b70f-4257-48e1-9eb5-2027e2c683fb",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-0",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-22964a63-0e57-4f48-9997-f6c4f9118471",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 2
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-1",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-aaafe72a-5e74-4703-a7fb-4f19ba22deb4",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-2",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-b3a6de99-2804-40db-b3c7-57580f901987",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-3",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-4052411a-231e-45ce-83d1-d155eaa8e933",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 2
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-4",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-d5d9dc7b-198d-4b2e-bd35-ef99967b4ace",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 2
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 2
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-5",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-cd16aebf-ef10-445a-9569-443e29d4cc35",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 2
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 2
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-6",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-c7320320-0acd-42c2-9d2d-c0a690996c2b",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-7",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-89b7b7d4-15f7-4312-bd25-3c2ce46c2e80",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-8",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-735b6900-6af0-4b9c-bd55-c7e88c2a9e84",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-9",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-e19b67f7-ad2b-426d-aa59-9099dae9d9c7",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-10",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-47913e3d-31de-41d7-83fa-a5250dda3786",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-11",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-078aa65a-0196-428f-ae82-5aba3e130047",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 2
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-12",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-23427741-1cdd-4025-aff2-d9fbd1ff4b05",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-template-test-sku-13",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-0ec0c4d3-f5e0-4c5a-83cc-f4779a960a25",
+      "tags": [
+        "sku_lookup"
+      ],
+      "origin": "template",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-1",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-e615d8ff-896e-402c-a002-cd580eb43526",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-2",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-1f4238e6-d39f-4038-aeb7-4ae18c2db6d0",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-3",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-c50e97f4-fd21-45c3-a4b1-170264146a0e",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 2
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 2
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-4",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-52f66ffb-5a08-4962-b595-4d55d6e33c48",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-5",
+      "split": "dev",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-8747ab89-b28c-4a1d-b68e-a89fce7fc26e",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-6",
+      "split": "dev",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-2742cd34-9391-4d7b-8462-d5a6717afd16",
+      "tags": [
+        "near_miss",
+        "adversarial"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-7",
+      "split": "dev",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-f17662a1-31ce-46f7-b527-ac62cdf2ecac",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-8",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-fa510d74-d168-4645-82df-c69b5a285124",
+      "tags": [
+        "cross_source",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-9",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-d3dfbab2-447d-4698-8a03-d52d3b2bfb74",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-10",
+      "split": "dev",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-31e80fca-df05-4466-b3c8-b3d9eb609a3f",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-11",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-f3aa13ed-2395-4301-bcd2-6cd988574544",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-12",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-1fafa673-7384-49a1-a3d0-4cf13322023c",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-13",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-4efe6151-71c8-4528-85f1-5ba2f03ade79",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 2
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-14",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-a80ed89c-4065-4948-9e90-b45f564287da",
+      "tags": [
+        "same_series",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-15",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-fc071f6b-2f14-465f-a5bc-dc7cd7418fd1",
+      "tags": [
+        "same_series",
+        "sku_lookup"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-16",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-08dcd829-68dd-4658-8a2d-f1a6a0cf1ec1",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-17",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-a932ab44-fe6c-40d1-84cc-c98d903223ac",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-18",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-99b84562-dcf0-4d88-9aa8-e18d7ff71c61",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-19",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-1982d057-d357-449c-bf87-6a386b134fd3",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-20",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-b562d2a9-f695-410d-82f2-050ea1128f57",
+      "tags": [
+        "multi_answer"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-21",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-198a4782-e41f-476b-9a5d-a8aec2059f39",
+      "tags": [
+        "near_miss",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 2
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 2
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-22",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-2fb30da2-c0b7-4622-9f68-ae3ea4ff8bbe",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-23",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-d55cdc2b-bb27-447f-bb10-7833c9466712",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-24",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-93c4e150-6267-4d86-907a-f292e0e10250",
+      "tags": [
+        "near_miss",
+        "adversarial"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-25",
+      "split": "test",
+      "expectedKind": "abstain",
+      "requestId": "kb-eval-req-82b2e412-0133-44da-842e-41d6c2c9fde7",
+      "tags": [
+        "near_miss"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-26",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-1ca4facb-bcf5-4fc2-a804-e68a4245b7a4",
+      "tags": [
+        "cross_source",
+        "sku_lookup",
+        "cross_lingual"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-27",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-b6320d21-8adb-463c-909a-438a9248ae4f",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-28",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-c5e9a86d-c948-4abd-bbdb-f53ea62517db",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 0
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 0
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-29",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-dcd7cd1b-f920-4a58-b6c4-0661ba4105b0",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 3
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 3
+    },
+    {
+      "lexical": {
+        "configVersion": "kb-config-v2",
+        "bm25": {
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "fusion": {
+          "strategy": "hybrid",
+          "method": "rrf",
+          "k": 60,
+          "vectorPool": 20,
+          "lexicalPool": 20
+        },
+        "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+        "thresholdVersion": "kb-threshold-v1",
+        "lexicalCoverage": null
+      },
+      "caseId": "kb-eval-v2-hand-30",
+      "split": "test",
+      "expectedKind": "answerable",
+      "requestId": "kb-eval-req-1c6e108f-2eaa-4ead-ac69-8e2f8596b573",
+      "tags": [
+        "cross_source",
+        "sku_lookup"
+      ],
+      "origin": "hand_authored",
+      "authoredBy": "agent:codex",
+      "stageLatency": {
+        "lexical_recall": {
+          "status": "not_run"
+        },
+        "fusion": {
+          "status": "not_run"
+        },
+        "embedding": {
+          "status": "failed",
+          "ms": 1
+        },
+        "recall": {
+          "status": "not_run"
+        },
+        "rerank": {
+          "status": "not_run"
+        },
+        "generation": {
+          "status": "not_run"
+        },
+        "judge": {
+          "status": "not_run"
+        }
+      },
+      "status": "failed",
+      "errorCode": "EGRESS_DENIED",
+      "latencyMs": 1
+    }
+  ],
+  "summary": {
+    "dev": {
+      "stageLatency": {
+        "embedding": {
+          "completed": 0,
+          "failed": 30,
+          "notRun": 0,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "recall": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 30,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "lexical_recall": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 30,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "fusion": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 30,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "rerank": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 30,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "generation": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 30,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "judge": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 30,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        }
+      },
+      "retrievalP50Ms": null,
+      "retrievalP95Ms": null,
+      "degradedCases": 0,
+      "cases": 30,
+      "answerableCases": 0,
+      "abstainCases": 0,
+      "recallAt5": null,
+      "mrr": null,
+      "citationAccuracy": null,
+      "faithfulness": null,
+      "abstentionAccuracy": null,
+      "falseAbstentionRate": null,
+      "latencyP50Ms": null,
+      "latencyP95Ms": null
+    },
+    "test": {
+      "stageLatency": {
+        "embedding": {
+          "completed": 0,
+          "failed": 60,
+          "notRun": 0,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "recall": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 60,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "lexical_recall": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 60,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "fusion": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 60,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "rerank": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 60,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "generation": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 60,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "judge": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 60,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        }
+      },
+      "retrievalP50Ms": null,
+      "retrievalP95Ms": null,
+      "degradedCases": 0,
+      "cases": 60,
+      "answerableCases": 0,
+      "abstainCases": 0,
+      "recallAt5": null,
+      "mrr": null,
+      "citationAccuracy": null,
+      "faithfulness": null,
+      "abstentionAccuracy": null,
+      "falseAbstentionRate": null,
+      "latencyP50Ms": null,
+      "latencyP95Ms": null
+    },
+    "all": {
+      "stageLatency": {
+        "embedding": {
+          "completed": 0,
+          "failed": 90,
+          "notRun": 0,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "recall": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 90,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "lexical_recall": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 90,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "fusion": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 90,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "rerank": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 90,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "generation": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 90,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        },
+        "judge": {
+          "completed": 0,
+          "failed": 0,
+          "notRun": 90,
+          "unmeasured": 0,
+          "p50Ms": null,
+          "p95Ms": null
+        }
+      },
+      "retrievalP50Ms": null,
+      "retrievalP95Ms": null,
+      "degradedCases": 0,
+      "cases": 90,
+      "answerableCases": 0,
+      "abstainCases": 0,
+      "recallAt5": null,
+      "mrr": null,
+      "citationAccuracy": null,
+      "faithfulness": null,
+      "abstentionAccuracy": null,
+      "falseAbstentionRate": null,
+      "latencyP50Ms": null,
+      "latencyP95Ms": null
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "generationModels": {
+    "chat": "qwen3.7-plus"
+  },
+  "observedProviderModels": [
+    "qwen3.7-plus"
+  ],
+  "observedProviderModelsStatus": "reported",
+  "thinkingEnabled": false,
+  "llmProvider": "qwen",
+  "llmEndpointHost": "dashscope.aliyuncs.com",
+  "datasetVersion": "kb-eval-v2",
+  "datasetSha256": "d5bbc21529c931dd6536dc0cbc842448b564bc31e3f3873e56e141c71f05af6d",
+  "queryMode": "raw_question",
+  "corpusVersion": "kb-v1",
+  "split": "all",
+  "embeddingModel": "text-embedding-v4",
+  "embeddingSpaceId": "text-embedding-v4:1024",
+  "rerankModel": "qwen3-rerank",
+  "generationModel": "qwen3.7-plus",
+  "judgeModel": null,
+  "answerPromptVersion": "kb-answer-v1",
+  "judgePromptVersion": null,
+  "thresholdVersion": "kb-threshold-v1",
+  "configVersion": "kb-config-v2",
+  "lexicalByStrategy": {
+    "hybrid": {
+      "configVersion": "kb-config-v2",
+      "bm25": {
+        "k1": 1.2,
+        "b": 0.75
+      },
+      "fusion": {
+        "strategy": "hybrid",
+        "method": "rrf",
+        "k": 60,
+        "vectorPool": 20,
+        "lexicalPool": 20
+      },
+      "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+      "thresholdVersion": "kb-threshold-v1",
+      "lexicalCoverage": 1,
+      "lexicalDegradationCount": 0,
+      "lexicalDegradations": []
+    },
+    "hybrid_rerank": {
+      "configVersion": "kb-config-v2",
+      "bm25": {
+        "k1": 1.2,
+        "b": 0.75
+      },
+      "fusion": {
+        "strategy": "hybrid_rerank",
+        "method": "rrf",
+        "k": 60,
+        "vectorPool": 20,
+        "lexicalPool": 20
+      },
+      "tokenizerVersion": "kb-tokenizer-v1+icu-78.2+unicode-17.0",
+      "thresholdVersion": "kb-threshold-v1",
+      "lexicalCoverage": null,
+      "lexicalDegradationCount": 0,
+      "lexicalDegradations": []
+    }
+  },
+  "runCount": 1,
+  "date": "2026-12-23",
+  "synthetic": true
+}

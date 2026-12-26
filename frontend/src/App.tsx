@@ -14,6 +14,7 @@ import {
 
 import { House } from 'lucide-react';
 
+import { fetchModelProfile, ModelProfileContext, type ModelProfileState } from '@/lib/model-profile';
 import { WelcomeScreen } from '@/components/WelcomeScreen';
 import { ChatMessagesView } from '@/components/ChatMessagesView';
 import { ChatSettings } from '@/components/ChatSettings';
@@ -21,6 +22,7 @@ import { AdmissionNotice } from '@/components/AdmissionNotice';
 import { createAdmissionTransport, parseAdmissionFailure, type AdmissionFailure } from '@/lib/admission-error';
 import { HomeScreen } from '@/components/HomeScreen';
 import { LeaveConfirmDialog } from '@/components/LeaveConfirmDialog';
+import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 import { ModeSwitcher } from '@/components/ModeSwitcher';
 import {
   getEntryDefinition,
@@ -275,6 +277,7 @@ export default function App() {
   return (
     <div className="flex h-screen bg-background text-foreground font-sans antialiased">
       <main className="flex-1 flex flex-col max-w-4xl mx-auto w-full min-h-0 pb-16">
+        <LocaleSwitcher />
         <ChatSettings
           identityFailure={identityFailure}
           accountStatus={identityFailure?.code === 'IDENTITY_ACCOUNT_SUSPENDED'
@@ -805,6 +808,15 @@ function ChatWorkspace({
     ]
   );
 
+  const [modelProfile, setModelProfile] = useState<ModelProfileState>({ status: 'loading' });
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchModelProfile(fetch, controller.signal).then(profile => {
+      if (!controller.signal.aborted) setModelProfile(profile);
+    });
+    return () => controller.abort();
+  }, []);
+
   // Disconnect recovery comes from the BFF profile through the single recovery table (design D12).
   const [applicationProfile, setApplicationProfile] = useState<ApplicationProfile>(FALLBACK_APPLICATION_PROFILE);
   useEffect(() => {
@@ -1012,7 +1024,7 @@ function ChatWorkspace({
     : undefined;
 
   return (
-    <>
+    <ModelProfileContext value={modelProfile}>
       <div className="fixed top-4 left-4 z-50 flex items-center gap-2">
         <ModeSwitcher current={entry} locked={isRunActive} onSelect={requestNavigation} />
         <button
@@ -1079,6 +1091,6 @@ function ChatWorkspace({
           />
         )}
       </div>
-    </>
+    </ModelProfileContext>
   );
 }

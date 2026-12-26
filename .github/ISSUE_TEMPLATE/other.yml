@@ -1,0 +1,17 @@
+name: Other
+description: Anything that is not a bug report or a feature request
+title: "[Other]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If something is not working as expected, use "Bug report". To suggest a new feature or an improvement, use "Feature request".
+        **Do not disclose security vulnerability details in a public issue.** To report a security issue, open an issue that only says "Requesting a private security report", with no reproduction steps, endpoints, or credentials. A maintainer will follow up with a private contact method.
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What is this about?
+      description: Describe the background, the relevant context, and what you would like the maintainers to help with.
+    validations:
+      required: true

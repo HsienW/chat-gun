@@ -11,6 +11,23 @@ import { getIncidentProjectionIndex } from "./incident-query.js";
 describe("operations HTTP app", () => {
   beforeEach(() => setMetricsCollector(createMetricsCollector()));
 
+  it.each(["", "   ", "x".repeat(129), "a\nb", "a\u0080b", null])("fails closed on invalid model or resolver error (%j)", async model => {
+    const app = createOperationsHttpApp({
+      healthProbe: () => { throw new Error("unexpected health check"); },
+      answerModels: () => {
+        if (model === null) throw new Error("QWEN_API_KEY private-fixture http://provider.fixture.test");
+        return { chatbot: "valid", deep_researcher: model, shopping_assistant: "valid" };
+      },
+    });
+    const response = await app.request("/internal/model-profile");
+    expect(response.status).toBe(503);
+    expect(await response.json()).toStrictEqual({ code: "model_profile_unavailable" });
+  });
+
+  it.each(["POST", "HEAD", "DELETE"])("rejects %s for the internal model profile", async method => {
+    expect((await operationsHttpApp.request("/internal/model-profile", { method })).status).toBe(405);
+  });
+
   it("preserves the existing JSON snapshot route", async () => {
     const response = await operationsHttpApp.request("/metrics");
     expect(response.status).toBe(200);

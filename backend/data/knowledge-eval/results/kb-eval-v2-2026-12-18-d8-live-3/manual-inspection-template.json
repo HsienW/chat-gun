@@ -1,0 +1,6 @@
+{
+  "inspector": "",
+  "inspectedAt": "",
+  "instructions": "For each item, read the question, the answer and the evidence. Set humanAgrees to true when judgeScore and unsupportedClaims correctly describe which answer claims the evidence supports, false otherwise, and explain disagreements in note.",
+  "items": []
+}

@@ -1,5 +1,6 @@
 import type { Message } from '@langchain/langgraph-sdk';
 import { setLocale } from './i18n';
+import { chooseLanguage } from './test-locale-select';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -155,7 +156,9 @@ describe('App cancel handling', () => {
     mocks.thread.isLoading = true;
     renderApp();
     try {
-      await act(() => setLocale('en'));
+      expect(screen.getByRole('combobox', { name: '介面語言' })).toBeEnabled();
+      await chooseLanguage('介面語言', 'English');
+      expect(await screen.findByRole('combobox', { name: 'Interface language' })).toBeEnabled();
       expect(mocks.thread.submit).not.toHaveBeenCalled();
       expect(mocks.thread.stop).not.toHaveBeenCalled();
       expect(screen.getByText('partial')).toBeVisible();
@@ -164,8 +167,11 @@ describe('App cancel handling', () => {
       expect(mocks.thread.stop).toHaveBeenCalledTimes(1);
       expect(mocks.thread.submit).toHaveBeenCalledTimes(1);
       expect(screen.getByText('This response was cancelled.')).toBeVisible();
-      await act(() => setLocale('zh-TW'));
-      expect(screen.getByText('已取消本次回覆。')).toBeVisible();
+      expect(screen.getByText('Question')).toBeVisible();
+      await chooseLanguage('Interface language', '繁體中文');
+      expect(await screen.findByText('已取消本次回覆。')).toBeVisible();
+      expect(screen.queryByText('This response was cancelled.')).not.toBeInTheDocument();
+      expect(screen.getByText('Question')).toBeVisible();
       expect(screen.getByText('partial')).toBeVisible();
     } finally { await act(() => setLocale('zh-TW')); }
   });

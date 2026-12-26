@@ -22,6 +22,7 @@ import { kbSearchInputSchema } from "../../tools/kb-search.js";
 import { emitCardEvents } from "./card-events.js";
 import { createShoppingAssistantGraph, type ShoppingAssistantGraphDependencies } from "./graph.js";
 import type { ShoppingIntentRouteResult, ShoppingIntentRouter } from "./intent-router.js";
+import { checkProfile, configureProfile, profileCases } from "../answer-model.fixtures.js";
 import { PolicyAnswerOutputError, type PolicyAnswerSynthesizer } from "./policy-answer.js";
 import { buildProductCards } from "./product-results.js";
 
@@ -440,6 +441,39 @@ describe("shopping assistant policy answers", () => {
   };
   const policyKb = () => JSON.stringify(policyEvidence);
   const policyCall = [{ name: "kb_search", id: "call-kb-policy", args: { query: "return window", sourceTypes: ["policy", "faq"] } }];
+
+  it.each(profileCases)("policy_answer matches the internal profile / $label", async (profile) => {
+    try {
+      configureProfile(profile);
+      vi.resetModules();
+      const provider = vi.fn(async (_url: unknown, _init?: RequestInit) => Response.json({
+        choices: [{ message: { content: JSON.stringify({ answer: "30 days [c1].", abstained: false }) } }],
+      }));
+      vi.stubGlobal("fetch", provider);
+      const { LlmPolicyAnswerSynthesizer } = await import("./policy-answer.js");
+      const { readShoppingAssistantModelSettings } = await import("./model-settings.js");
+      const { getConfiguredLlmCapabilities } = await import("../../platform/llm-gateway.js");
+      const answer = LlmPolicyAnswerSynthesizer.configured(
+        readShoppingAssistantModelSettings(), getConfiguredLlmCapabilities("chat").supportsStructuredOutput,
+      );
+      const { graph } = setup(policyRoute, {
+        kbOutput: policyKb, toolCalls: policyCall, synthesize: answer.synthesize.bind(answer),
+      });
+      const state = await graph.invoke({ messages: [new HumanMessage("Returns?")] }, runConfig("profile"));
+      expect(lastText(state.messages)).toBe("30 days [c1].");
+      const assistants = await checkProfile(profile);
+      expect(provider).toHaveBeenCalledOnce();
+      const [url, init] = provider.mock.calls[0];
+      expect(String(url)).toContain("provider.fixture.test");
+      expect(JSON.parse(String(init?.body))).toMatchObject({
+        model: assistants.shopping_assistant.model, enable_thinking: false, temperature: 0,
+      });
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+      vi.resetModules();
+    }
+  }, 60_000);
 
   it("answers with citations that resolve to this turn's evidence", async () => {
     const { graph, kb, synthesize, model } = setup(policyRoute, {

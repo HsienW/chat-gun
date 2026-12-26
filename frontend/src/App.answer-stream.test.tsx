@@ -1,5 +1,5 @@
 import type { Message } from '@langchain/langgraph-sdk';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FRONTEND_ERROR_MESSAGES } from '@/lib/error-messages';
@@ -161,7 +161,7 @@ describe('App answer text streaming (Task 6)', () => {
     act(() => mocks.options?.onError?.(runError('answer_stream_interrupted', 'answer_stream_idle_timeout')));
 
     expect(screen.getByTestId('message-msg-1').textContent).toContain('partial answer');
-    expect(screen.getByRole('status').textContent).toBe(FRONTEND_ERROR_MESSAGES.answerStream.timeout);
+    expect(within(screen.getByTestId('message-msg-1')).getByRole('status').textContent).toBe(FRONTEND_ERROR_MESSAGES.answerStream.timeout);
     expect(screen.queryByTestId('message-stream-error')).toBeNull();
     // Late fragments after the terminal error never reopen the bubble.
     emitAnswer(14, ' late');
@@ -176,7 +176,7 @@ describe('App answer text streaming (Task 6)', () => {
 
     act(() => mocks.options?.onError?.(runError('answer_stream_interrupted', 'provider_unavailable')));
 
-    expect(screen.getByRole('status').textContent).toBe(FRONTEND_ERROR_MESSAGES.answerStream.interrupted);
+    expect(within(screen.getByTestId('message-msg-1')).getByRole('status').textContent).toBe(FRONTEND_ERROR_MESSAGES.answerStream.interrupted);
   });
 
   it('shows the catalog copy as the error bubble when the run fails before any text', () => {
@@ -205,7 +205,7 @@ describe('App answer text streaming (Task 6)', () => {
     mocks.thread.isLoading = false;
     mocks.thread.submit.mockClear();
 
-    expect(screen.getByRole('status').textContent).toBe(FRONTEND_ERROR_MESSAGES.answerStream.interrupted);
+    expect(within(screen.getByTestId('message-msg-1')).getByRole('status').textContent).toBe(FRONTEND_ERROR_MESSAGES.answerStream.interrupted);
     fireEvent.click(screen.getByText('regenerate'));
 
     expect(mocks.thread.submit).toHaveBeenCalledTimes(1);

@@ -4,6 +4,7 @@ import http, { type IncomingMessage, type ServerResponse } from "node:http";
 import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
 
+import { requestModelProfile } from "./model-profile.js";
 import { loadConfig, type BffConfig } from "./config.js";
 import { ADMISSION_ERRORS, ALLOW_ALL, PRINCIPAL_SUBJECT_RESOLVER, requestsForRun, validateAdmissionDecision, type RunAdmissionPolicy, type RunLease, type RateLimitSubjectResolver } from "./run-admission.js";
 import { HeldRunLifecycle } from "./run-lifecycle.js";
@@ -1640,6 +1641,18 @@ export function createServer(
         { error: BFF_ERROR_MESSAGES.rateLimit.exceeded, retryAfter },
         ctx.requestId
       );
+      return;
+    }
+
+    if (reqUrl.pathname === "/api/model-profile") {
+      if (res.destroyed) return;
+      res.setHeader("cache-control", "no-store");
+      if (req.method !== "GET" && req.method !== "HEAD") {
+        sendJson(res, 405, { error: "Method not allowed" }, ctx.requestId);
+        return;
+      }
+      const profile = await requestModelProfile(config, ctx.requestId, res);
+      if (profile && !res.destroyed) sendJson(res, profile.status, profile.body, ctx.requestId);
       return;
     }
 
