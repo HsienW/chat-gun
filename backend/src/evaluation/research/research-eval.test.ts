@@ -1,3 +1,4 @@
+import { recordProviderUsage } from "../../platform/usage/runtime.js";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -163,7 +164,9 @@ describe("research-eval runner", () => {
     expect(run.summary.refusal).toMatchObject({ passed: 0, n: 1 });
     expect(run.summary.clarify).toEqual({ passed: 1, n: 1, rate: 1 });
     expect(run.summary.fetchedUsable).toEqual({ passed: 2, n: 3, rate: 2 / 3 });
-    expect(run.summary.latency.all).toMatchObject({ n: 2, p50Ms: 1_000, p90Ms: 3_000 });
+    expect(run.summaryDefinitionVersion).toBe("research-summary@2");
+    expect(run.summary.latency.all).toMatchObject({ n: 2, p50Ms: 1_000, p90Ms: 3_000, p95Ms: 3_000 });
+    expect(run.usageSummary?.groups.all.judge.amountMicros).toBe(0);
 
     const report = renderReport([run], {
       datasetVersion: run.datasetVersion,
@@ -215,6 +218,28 @@ describe("research-eval runner", () => {
       { ranking: "guard" }
     );
     expect(run.summary.citationGuard).toEqual({ answersModified: { passed: 1, n: 2, rate: 0.5 }, removedMarkers: 2, removedUrls: 2 });
+  });
+
+  it("attributes work draining after timeout to the original case", async () => {
+    let release!: () => void;
+    const resume = new Promise<void>(resolve => { release = resolve; });
+    let drained: Promise<void> | undefined;
+    const run = await runResearchEvaluation(dataset(), async (item, signal) => {
+      const emit = () => recordProviderUsage({ provider: "fixture", model: item.caseId, callKind: "chat", inputTokens: 1, outputTokens: 2 });
+      emit();
+      if (item.caseId === "ans-01") {
+        drained = resume.then(emit);
+        await new Promise<void>((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)));
+      }
+      release();
+      await drained;
+      return { queries: [], searchResultCount: 0, rankedUrls: [], sources: [], answer: "" };
+    }, { ranking: "rule", perCaseTimeoutMs: 10 });
+    expect(run.observations[0]).toMatchObject({ status: "timeout", usage: [
+      { model: "ans-01", late: false }, { model: "ans-01", late: true },
+    ] });
+    expect(run.usageSummary?.lateCalls).toBe(1);
+    expect(run.observations.slice(1).map(row => row.usage?.length)).toEqual([1, 1]);
   });
 
   it("marks a case that exceeds its timeout", async () => {
