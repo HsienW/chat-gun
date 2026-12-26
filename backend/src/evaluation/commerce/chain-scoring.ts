@@ -1,3 +1,4 @@
+import type { CaseUsage, RunUsage } from "../usage.js";
 import {
   SHOPPING_INTENTS,
   type OrderOperationRecord,
@@ -97,7 +98,7 @@ export interface TurnScore {
   passed: boolean;
 }
 
-export type ChainCaseResult =
+export type ChainCaseResult = Partial<CaseUsage> & (
   | {
       caseId: string;
       split: "dev" | "test";
@@ -113,7 +114,7 @@ export type ChainCaseResult =
       status: "failed";
       errorCode: string;
       latencyMs: number;
-    };
+    });
 
 export type RoutingSummary =
   | { status: "not_measured"; reason: "scripted_routing" }
@@ -147,7 +148,7 @@ export interface ChainSplitSummary {
   latencyP95Ms: number | null;
 }
 
-export interface ChainEvaluationRun {
+export interface ChainEvaluationRun extends Partial<RunUsage> {
   metricDefinitionVersion: typeof CHAIN_METRIC_VERSION;
   mode: ChainEvaluationMode;
   evaluationRunId: string;
