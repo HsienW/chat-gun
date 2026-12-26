@@ -1,3 +1,4 @@
+import { EvaluationUsage, type PriceSnapshot, type RunUsage, type CaseUsage } from "../../evaluation/usage.js";
 import { randomUUID } from "node:crypto";
 
 import type { KnowledgeConfig } from "../config.js";
@@ -30,7 +31,7 @@ export interface EvidenceBlock {
   content: string;
 }
 
-interface CaseMetadata {
+interface CaseMetadata extends Partial<CaseUsage> {
   lexical?: LexicalEvidence;
   stageLatency?: StageLatency;
   tags?: string[];
@@ -78,6 +79,7 @@ export type CaseResult = CaseMetadata & (
     });
 
 export interface EvaluationRunInput {
+  prices?: PriceSnapshot;
   cases: readonly EvalCase[];
   strategy: EvaluationStrategy;
   bm25Threshold?: number;
@@ -220,7 +222,7 @@ export type LexicalProvenance = Omit<LexicalEvidence, "lexicalDegradation"> & {
   lexicalDegradations: string[];
 };
 
-export interface EvaluationRun {
+export interface EvaluationRun extends Partial<RunUsage> {
   lexical?: LexicalProvenance;
   calibration?: boolean;
   datasetVersion?: string;
@@ -268,15 +270,27 @@ export async function runEvaluation(rawInput: EvaluationRunInput): Promise<Evalu
   if (rawInput.calibration && (rawInput.strategy !== "bm25_only" || rawInput.cases.some(c => c.split !== "dev"))) {
     throw new Error("EVAL_CALIBRATION_DEV_ONLY");
   }
+  const usage = new EvaluationUsage(rawInput.prices);
+  return usage.run(() => evaluateCases(rawInput, usage));
+}
+
+async function evaluateCases(rawInput: EvaluationRunInput, usage: EvaluationUsage): Promise<EvaluationRun> {
   const evaluationRunId = rawInput.evaluationRunId ?? `kb-eval-run-${randomUUID()}`;
   const input = { ...rawInput, evaluationRunId };
   const results: CaseResult[] = [];
   for (const item of input.cases) {
-    if (input.signal?.aborted) {
-      results.push({ caseId: item.caseId, split: item.split, expectedKind: item.expected.kind, tags: [...item.tags], origin: readCaseOrigin(item), stageLatency: createStageLatency(), status: "failed", errorCode: "KB_CANCELLED", latencyMs: 0 });
-      continue;
-    }
-    results.push(await evaluateCase(input, item));
+    results.push(await usage.track<CaseResult>(async judgeScope => {
+      if (input.signal?.aborted) {
+        return { caseId: item.caseId, split: item.split, expectedKind: item.expected.kind, tags: [...item.tags], origin: readCaseOrigin(item), stageLatency: createStageLatency(), status: "failed", errorCode: "KB_CANCELLED", latencyMs: 0 };
+      }
+      const judge = input.judge;
+      return evaluateCase(judge ? {
+        ...input, judge: {
+          model: judge.model, promptVersion: judge.promptVersion,
+          judge: (...args) => judgeScope.run(() => judge.judge(...args)),
+        },
+      } : input, item);
+    }, input.signal));
   }
   const failedCases = results.filter((result) => result.status === "failed").map((result) => result.caseId);
   const reasons = results.flatMap(r => r.lexical?.lexicalDegradation ?? []);
