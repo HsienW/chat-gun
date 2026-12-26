@@ -1,3 +1,4 @@
+import { recordProviderUsage } from "../../platform/usage/runtime.js";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -54,6 +55,7 @@ function modelLikeFakes(cases: readonly ChainEvalCase[]) {
   const intentRouter: ShoppingIntentRouter = {
     promptVersion: "model-like-router",
     route: async (message) => {
+      recordProviderUsage({ provider: "fixture", model: turnOf(message).item.caseId, callKind: "chat", inputTokens: 1, outputTokens: 1 });
       routed.push(message);
       return scriptedRoute(turnOf(message).expectation);
     },
@@ -100,6 +102,7 @@ function inMemoryKnowledge(corpus: PreparedCorpus, options: { failIngestion?: bo
   const purgedTenants: string[] = [];
   const knowledge: LiveChainKnowledge = {
     ingest: async (tenantId) => {
+      recordProviderUsage({ provider: "fixture", model: "import", callKind: "embedding", inputTokens: 3, outputTokens: 0 });
       ingestedTenants.push(tenantId);
       if (options.failIngestion) return { status: "failed", errorCode: "KB_PROVIDER_ERROR" };
       const result = await ingestCorpus({ runId: `kb-run-${randomUUID()}`, tenantId, corpus, store, gateway, credential: "test-credential", config });
@@ -188,6 +191,11 @@ describePostgres("live chain evaluation harness against the Postgres runtime (de
 
     const result = await run(selected, evaluationRunId, knowledge.knowledge, models, audit);
 
+    expect(result.setupUsage).toMatchObject([{ role: "setup", model: "import" }]);
+    for (const row of result.results) {
+      expect(row.usage?.length).toBeGreaterThan(0);
+      expect(row.usage?.every(call => call.role === "subject" && call.model === row.caseId)).toBe(true);
+    }
     const tenant = liveTenantId(evaluationRunId);
     expect(knowledge.ingestedTenants).toEqual([tenant]);
     expect(knowledge.recalledTenants.length).toBeGreaterThan(0);
