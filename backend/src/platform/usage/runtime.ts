@@ -1,3 +1,4 @@
+import { UsageObservation } from "./observation.js";
 import { Redis } from "ioredis";
 import { recordMetric } from "../observability.js";
 import { MemoryUsageLedgerStore, UsageLedgerWriter, datePartition, parseLedgerWriteTimeout } from "./ledger.js";
@@ -68,4 +69,5 @@ export function getUsageRuntime(): ReturnType<typeof createUsageRuntime> { retur
 /** Called once per actual provider response, before cancellation/format validation. */
 export function recordProviderUsage(usage: ProviderUsage, attribution?: UsageAttribution): void {
   getUsageRuntime().writer.record(usage, attribution);
+  UsageObservation.record(usage);
 }
