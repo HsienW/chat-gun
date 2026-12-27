@@ -1,3 +1,4 @@
+import { EvaluationUsage, type PriceSnapshot } from "../usage.js";
 import { randomUUID } from "node:crypto";
 
 import { AIMessage, HumanMessage, isAIMessage, isHumanMessage } from "@langchain/core/messages";
@@ -64,6 +65,7 @@ export const DEFAULT_LIVE_CASE_TIMEOUT_MS = 300_000;
 const CONFIRMATION_TIMEOUT_ENV = "TOOL_AUTHORIZATION_CONFIRMATION_TIMEOUT_MS";
 
 interface ChainEvaluationInputBase {
+  prices?: PriceSnapshot;
   /** An isolated Postgres; every row the run writes is scoped to its own tenants and removed afterwards. */
   pool: Pool;
   cases: readonly ChainEvalCase[];
@@ -261,6 +263,11 @@ export async function runLiveChainEvaluation(input: LiveChainEvaluationInput): P
 }
 
 async function runChainEvaluation(input: ChainEvaluationInputBase, evaluationRunId: string, layer: ChainLayer): Promise<ChainEvaluationRun> {
+  const usage = new EvaluationUsage(input.prices);
+  return usage.run(() => executeChain(input, evaluationRunId, layer, usage));
+}
+
+async function executeChain(input: ChainEvaluationInputBase, evaluationRunId: string, layer: ChainLayer, usage: EvaluationUsage): Promise<ChainEvaluationRun> {
   const now = input.now ?? (() => Date.now());
   const tenantPrefix = `${evaluationRunId}-`;
   const runPrefix = `run-${evaluationRunId}-`;
@@ -615,17 +622,19 @@ async function runChainEvaluation(input: ChainEvaluationInputBase, evaluationRun
     knowledgeImport = prepared;
     if (prepared?.status === "failed") {
       for (const item of input.cases) {
-        results.push({ caseId: item.caseId, split: item.split, status: "failed", errorCode: "CHAIN_LIVE_KNOWLEDGE_IMPORT_FAILED", latencyMs: 0 });
+        results.push(await usage.track<ChainCaseResult>(async () => ({ caseId: item.caseId, split: item.split, status: "failed", errorCode: "CHAIN_LIVE_KNOWLEDGE_IMPORT_FAILED", latencyMs: 0 })));
       }
     } else {
       for (const [caseIndex, item] of input.cases.entries()) {
-        const startedAt = now();
-        try {
-          const observations = await withTimeout(runCase(item, caseIndex), layer.caseTimeoutMs);
-          results.push(scoreChainCase(item, observations, now() - startedAt));
-        } catch (error) {
-          results.push({ caseId: item.caseId, split: item.split, status: "failed", errorCode: errorCodeOf(error), latencyMs: now() - startedAt });
-        }
+        results.push(await usage.track<ChainCaseResult>(async judge => {
+          const startedAt = now();
+          try {
+            const observations = await withTimeout(runCase(item, caseIndex), layer.caseTimeoutMs);
+            return judge.run(() => scoreChainCase(item, observations, now() - startedAt));
+          } catch (error) {
+            return { caseId: item.caseId, split: item.split, status: "failed", errorCode: errorCodeOf(error), latencyMs: now() - startedAt };
+          }
+        }));
       }
     }
   } finally {

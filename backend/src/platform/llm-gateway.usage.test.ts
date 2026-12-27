@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { datePartition } from "./usage/ledger.js";
 
+async function observe<T>(work: () => Promise<T>) {
+  const { UsageObservation } = await import("./usage/observation.js");
+  const events: import("./usage/price-table.js").ProviderUsage[] = [];
+  const result = await new UsageObservation(event => events.push(event)).run(work);
+  return { result, events };
+}
+
 function configureUsage() {
   vi.stubEnv("LLM_PROVIDER", "qwen");
   vi.stubEnv("QWEN_BASE_URL", "http://provider.fixture.test/v1");
@@ -53,6 +60,18 @@ describe("LLM provider response accounting", () => {
     });
   }
 
+  it("preserves the answer and ledger when the usage observer throws", async () => {
+    configureUsage();
+    vi.stubGlobal("fetch", vi.fn(async () => response("answer")));
+    const { llmGateway } = await import("./llm-gateway.js");
+    const { UsageObservation } = await import("./usage/observation.js");
+    const scope = new UsageObservation(() => { throw new Error("observer"); });
+    const answer = await scope.run(() => llmGateway.createChatModel({ model: "usage-fixture" }).invoke("fixture"));
+    expect(answer.content).toBe("answer");
+    expect(scope.failures).toBe(1);
+    expect(await ledger()).toMatchObject({ amountMicros: 7 });
+  });
+
   it("accounts repair attempts while preserving the last visible usage_metadata", async () => {
     configureUsage();
     vi.stubEnv("LLM_FALLBACK_ENABLED", "true");
@@ -61,8 +80,9 @@ describe("LLM provider response accounting", () => {
     vi.stubEnv("LLM_REPAIR_STRATEGY", "retry_with_hint");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(response("not-json")).mockResolvedValueOnce(response('{"ok":true}', 5, 4)));
     const { llmGateway } = await import("./llm-gateway.js");
-    const answer = await llmGateway.createChatModelWithFallback({ model: "usage-fixture", maxRetries: 0, responseFormat: { type: "json_object" } })
-      .invoke("fixture", { attribution: { graphId: "chatbot" } });
+    const { result: answer, events } = await observe(() => llmGateway.createChatModelWithFallback({ model: "usage-fixture", maxRetries: 0, responseFormat: { type: "json_object" } })
+      .invoke("fixture", { attribution: { graphId: "chatbot" } }));
+    expect(events.map(e => e.inputTokens)).toEqual([3, 5]);
     expect(answer).toMatchObject({ usage_metadata: { input_tokens: 5, output_tokens: 4, total_tokens: 9 } });
     expect(await ledger()).toMatchObject({ amountMicros: 20 });
   });
@@ -98,7 +118,8 @@ describe("LLM provider response accounting", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(response("failure", 3, 2, 502)).mockResolvedValueOnce(response("success")));
     const { llmGateway } = await import("./llm-gateway.js");
     const model = llmGateway.createChatModelWithFallback({ model: "usage-fixture", maxRetries: 0 });
-    const answer = await model.invoke("fixture", { attribution: { graphId: "deep_researcher" } });
+    const { result: answer, events } = await observe(() => model.invoke("fixture", { attribution: { graphId: "deep_researcher" } }));
+    expect(events.map(e => e.provider)).toEqual(["qwen", "openai-compatible"]);
     expect(answer.content).toBe("success");
     const summary = await ledger(); expect(summary).toMatchObject({ amountMicros: 14, unpricedCount: 0 });
     expect(Object.values(summary.byGraphAndKind)).toEqual([{ graphId: "deep_researcher", callKind: "chat", amountMicros: 14, unpricedCount: 0 }]);

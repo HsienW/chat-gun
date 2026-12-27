@@ -1,9 +1,12 @@
+import { renderUsage, type PriceSnapshot } from "../usage.js";
 import { z } from "zod";
 
 import type { ResearchRun } from "./runner.js";
 import type { LatencySummary, Rate } from "./scoring.js";
 
 export interface ResearchEvalProvenance {
+  priceTable?: PriceSnapshot;
+  priceTablesByRanking?: Record<string, PriceSnapshot>;
   datasetVersion: string;
   datasetSha256: string;
   runnerVersion: string;
@@ -57,7 +60,7 @@ function seconds(value: number | null): string {
 }
 
 function latency(value: LatencySummary | undefined): string {
-  return value ? `${seconds(value.p50Ms)} / ${seconds(value.p90Ms)} (n=${value.n})` : "n/a";
+  return value ? `${seconds(value.p50Ms)} / ${seconds(value.p90Ms)}${value.p95Ms === undefined ? "" : ` / ${seconds(value.p95Ms)}`} (n=${value.n})` : "n/a";
 }
 
 export const METRIC_DEFINITIONS = [
@@ -76,6 +79,8 @@ export function renderReport(
   provenance: ResearchEvalProvenance,
   manualInspections: readonly unknown[] = []
 ): string {
+  const hasP95 = runs.some(run => run.summaryDefinitionVersion);
+  const ranks = hasP95 ? "P50 / P90 / P95" : "P50 / P90";
   const lines: string[] = [
     `# Deep Researcher evaluation — ${provenance.datasetVersion}`,
     "",
@@ -85,7 +90,7 @@ export function renderReport(
     "",
     "## Metric definitions",
     "",
-    ...METRIC_DEFINITIONS,
+    ...METRIC_DEFINITIONS.map(line => line.replace("P50 / P90", ranks)),
     "",
     "## Summary",
     "",
@@ -103,13 +108,13 @@ export function renderReport(
   row("No-source stub effective (0 usable)", (run) => `${run.summary.refusal.stubEffective}/${run.summary.refusal.n}`);
   row("Clarify rate", (run) => pct(run.summary.clarify));
   row("Fetched usable ratio (answerable)", (run) => pct(run.summary.fetchedUsable));
-  row("Latency P50 / P90 — all", (run) => latency(run.summary.latency.all));
-  row("Latency P50 / P90 — answerable", (run) => latency(run.summary.latency.answerable));
-  row("Latency P50 / P90 — no_source", (run) => latency(run.summary.latency.no_source));
-  row("Latency P50 / P90 — clarify", (run) => latency(run.summary.latency.clarify));
+  row(`Latency ${ranks} — all`, (run) => latency(run.summary.latency.all));
+  row(`Latency ${ranks} — answerable`, (run) => latency(run.summary.latency.answerable));
+  row(`Latency ${ranks} — no_source`, (run) => latency(run.summary.latency.no_source));
+  row(`Latency ${ranks} — clarify`, (run) => latency(run.summary.latency.clarify));
   if (runs.some((run) => run.summary.rerank)) {
     row("Rerank calls (failed → rule fallback)", (run) => (run.summary.rerank ? `${run.summary.rerank.calls} (${run.summary.rerank.failed})` : "-"));
-    row("Rerank call latency P50 / P90", (run) => (run.summary.rerank ? latency(run.summary.rerank.latency) : "-"));
+    row(`Rerank call latency ${ranks}`, (run) => (run.summary.rerank ? latency(run.summary.rerank.latency) : "-"));
     row("Cases where rerank changed the fetched top-N", (run) => (run.summary.rerank ? pct(run.summary.rerank.casesWithChangedSelection) : "-"));
   }
   if (runs.some((run) => run.summary.citationGuard)) {
@@ -118,6 +123,7 @@ export function renderReport(
   }
 
   for (const run of runs) {
+    lines.push(...renderUsage(run.ranking, run.usageSummary));
     lines.push("", `## Cases — ${run.ranking}`, "", "| Case | Status | Mode | Latency | Usable/Fetched | Cited | Unresolved | Result |", "|---|---|---|---|---|---|---|---|");
     for (const observation of run.observations) {
       const score = run.scores.find((candidate) => candidate.caseId === observation.caseId)!;

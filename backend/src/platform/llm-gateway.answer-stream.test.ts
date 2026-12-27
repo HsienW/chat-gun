@@ -50,6 +50,7 @@ async function loadGateway(
   responses: Array<Response | ((init?: RequestInit) => Promise<Response>)>,
   env: Record<string, string> = {},
 ) {
+  vi.stubEnv("USAGE_LEDGER_REDIS_URI", "");
   vi.stubEnv("LLM_PROVIDER", "qwen");
   vi.stubEnv("QWEN_BASE_URL", "http://qwen.internal/v1");
   vi.stubEnv("LLM_FALLBACK_ENABLED", "false");
@@ -59,7 +60,10 @@ async function loadGateway(
   const harness: Harness = { usage: [], metrics: [], fragments: [], fetchMock: vi.fn() };
   vi.doMock("./usage/runtime.js", async (importOriginal) => {
     const actual = await importOriginal<typeof import("./usage/runtime.js")>();
-    return { ...actual, recordProviderUsage: (usage: ProviderUsage) => void harness.usage.push(usage) };
+    return { ...actual, recordProviderUsage: (usage: ProviderUsage) => {
+      harness.usage.push(usage);
+      actual.recordProviderUsage(usage);
+    } };
   });
   vi.doMock("./observability.js", async (importOriginal) => {
     const actual = await importOriginal<typeof import("./observability.js")>();
@@ -191,8 +195,11 @@ describe("OpenAI-compatible answer streaming", () => {
   it("records usage_frame_missing when the stream completes without a usage frame", async () => {
     const { llmGateway, harness, sink } = await loadGateway([sseResponse([delta("ok"), finish(), "data: [DONE]\n\n"])]);
 
-    await llmGateway.createChatModel({ maxRetries: 0 }).invoke("hi", { answerTextSink: sink });
-
+    const { UsageObservation } = await import("./usage/observation.js");
+    const events: ProviderUsage[] = [];
+    await new UsageObservation(e => events.push(e)).run(() =>
+      llmGateway.createChatModel({ maxRetries: 0 }).invoke("hi", { answerTextSink: sink }));
+    expect(events).toEqual(harness.usage);
     expect(harness.usage).toEqual([
       expect.objectContaining({ inputTokens: null, outputTokens: null, usageMissingReason: "usage_frame_missing" }),
     ]);

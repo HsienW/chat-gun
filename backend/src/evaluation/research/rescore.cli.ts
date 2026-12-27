@@ -13,7 +13,7 @@ import { pathToFileURL } from "node:url";
 
 import { renderReport, type ResearchEvalProvenance } from "./report.js";
 import type { ResearchRun } from "./runner.js";
-import { scoreCase, summarizeRun } from "./scoring.js";
+import { SUMMARY_VERSION, scoreCase, summarizeRun } from "./scoring.js";
 
 async function readJson(file: string): Promise<unknown> {
   try {
@@ -34,7 +34,7 @@ export async function rescoreResultsDir(dir: string): Promise<ResearchRun[]> {
   for (const file of (await readdir(dir)).filter((name) => /^run-.+\.json$/u.test(name)).sort()) {
     const run = JSON.parse(await readFile(join(dir, file), "utf8")) as ResearchRun;
     const scores = run.observations.map(scoreCase);
-    const rescored = { ...run, scores, summary: summarizeRun(run.observations, scores) };
+    const rescored: ResearchRun = { ...run, scores, summaryDefinitionVersion: SUMMARY_VERSION, summary: summarizeRun(run.observations, scores, SUMMARY_VERSION) };
     await writeFile(join(dir, file), `${JSON.stringify(rescored, null, 2)}\n`);
     runs.push(rescored);
   }

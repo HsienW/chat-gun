@@ -13,6 +13,32 @@ uv run --locked chat-gun-eval compare ../backend/data/knowledge-eval/results/kb-
 
 比較至少兩份同類型 run，第一份是基準。datasetVersion 不同（kb 另檢查 corpusVersion）會拒絕；只有明確使用 `--allow-cross-version` 才允許，標題會標示「跨資料集版本」。報告包含 summary 全部葉節點、差異、各指標樣本數及已知 provenance 欄位；缺少欄位顯示「未記錄」，不推測模型或設定。時間只取自 provenance，沒有執行時間戳。報告不含逐題 question、answer 或 evidence。範例為同一 kb 資料集的 retrieval 策略比較，不代表統計顯著或線上產品品質。
 
+## Pareto 前沿
+
+`pareto` **只報告不判定**。合法輸入一律回傳 0，不依前沿結果決定是否上線。以下指令用兩筆已錄的舊 run 重現 [Markdown](examples/kb-pareto/pareto.md) 與 [JSON](examples/kb-pareto/pareto.json) 範例。
+
+```sh
+uv run --locked chat-gun-eval pareto --definition examples/kb-pareto-v1.json --config vector ../backend/data/knowledge-eval/results/kb-eval-v2-2026-12-06-r1/run-vector_only.json --config rerank ../backend/data/knowledge-eval/results/kb-eval-v2-2026-12-06-r1/run-vector_rerank.json --output examples/kb-pareto --seed 42
+```
+
+每個 `--config` 後接唯一標籤和一個以上的 run 檔或目錄。至少提供兩個配置，同一筆 run 只能使用一次。每組的重複 run 必須有相同的執行身分。各配置必須使用相同評測類型、資料集版本、內容雜湊與題目分組，且所有 run 都須可發布並通過 `parity`。輸入錯誤會以非零結束碼退出，保留原有輸出。
+
+[前沿定義範例](examples/kb-pareto-v1.json) 遵循 [JSON Schema](src/chat_gun_eval/pareto-v1.schema.json)。所有欄位必填，不接受其他鍵。
+
+| 欄位 | 意義 |
+|---|---|
+| `version` | 固定為 `pareto@1` |
+| `evaluation` | `kb`、`chain` 或 `research` |
+| `split` | `dev`、`test` 或 `all`。research 只支援 `all` |
+| `quality` | `stats` 可計算信賴區間的比率路徑，如 `test.recallAt5` 或 research 的 `citation.answerPassRate.rate` |
+| `direction` | `higher_is_better` 或 `lower_is_better`，由定義明示 |
+
+品質沿用 `stats` 的重複 run 點估計與 95% bootstrap 區間。可用 `--seed` 固定種子。延遲先計算各 run 已完成題目的 P95，成本先計算各 run 每題平均受測系統費用。這兩維都取各次結果的 nearest-rank 中位數，越低越好。區間或範圍不重疊才標示超出雜訊。N 小於 3 時提醒重複不足，任一側只有一次時不評估延遲與成本雜訊。
+
+只有全部 run 都記錄用量、該分組每題受測系統成本完整，且單價表 SHA-256 相同，才納入成本。若指定 `--price-table prices.json`，檔案內容須為與 `USAGE_PRICE_TABLE_JSON` 同格式的單價陣列，所有 run 會用它重新計價。缺少 token 不採用估算值。任一配置不完整時，整份報告改用品質與延遲，並列出涉及的配置與 run。沒有呼叫的題目計為零，舊 run 未記錄用量則不補零。
+
+費用來自 run 內計量（provider 回報 token × 單價表），金額以單一幣別的百萬分之一表示。評分 judge 與準備用量各自列在 run 摘要，不計入前沿成本。thinking、快取、折扣和免費額度都可能造成帳單差異，請以 console 實際費用為準。
+
 ## 混合檢索配對
 
 跨策略分析使用 `paired` 或 `gate`，每組策略都要明確指定 `--mapping 基準:候選`。

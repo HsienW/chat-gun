@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .bootstrap import Sampling
 from .gate import DEFAULT_THRESHOLDS, gate
+from .pareto import pareto
 from .parity import check
 from .reader import InputError, discover, read_run
 from .repeatability import repeatability
@@ -60,6 +61,14 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--seed", type=int)
         command.add_argument("--draws", type=int, default=10_000)
         command.add_argument("--historical", action="store_true")
+    frontier = commands.add_parser("pareto", help="Report the quality, latency and cost frontier")
+    frontier.add_argument(
+        "--config", nargs="+", action="append", required=True, metavar="LABEL_OR_RUN"
+    )
+    frontier.add_argument("--definition", type=Path, required=True)
+    frontier.add_argument("--output", type=Path, required=True)
+    frontier.add_argument("--price-table", type=Path)
+    frontier.add_argument("--seed", type=int)
     sliced = commands.add_parser("slices", help="Report paired kb-eval intervals by design stratum")
     sliced.add_argument("--baseline", type=Path, nargs="+", required=True)
     sliced.add_argument("--candidate", type=Path, nargs="+", required=True)
@@ -70,6 +79,14 @@ def main(argv: list[str] | None = None) -> int:
     sliced.add_argument("--min-n", type=int, default=30)
     args = parser.parse_args(argv)
     try:
+        if args.command == "pareto":
+            return pareto(
+                args.config,
+                args.definition,
+                args.output,
+                Sampling(seed=args.seed),
+                args.price_table,
+            )
         if args.command == "slices":
             return slices(
                 args.baseline,

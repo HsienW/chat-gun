@@ -1,0 +1,198 @@
+{
+  "priceTable": {
+    "entries": [
+      {
+        "provider": "fixture",
+        "model": "one",
+        "callKind": "chat",
+        "inputPerMillion": "0.1",
+        "outputPerMillion": "0.2",
+        "currency": "USD",
+        "source": "https://fixture.test",
+        "verifiedAt": "2026-01-01",
+        "missingUsageEstimateMicros": 123
+      }
+    ],
+    "currency": "USD",
+    "sha256": "9925ef49e919348a92b6309d5271e1277c2eed1fa780ad008c9d9e9e6a2c2b2f"
+  },
+  "results": [
+    {
+      "split": "dev",
+      "usage": [
+        {
+          "role": "subject",
+          "provider": "fixture",
+          "model": "one",
+          "callKind": "chat",
+          "inputTokens": 2,
+          "outputTokens": 1,
+          "late": false,
+          "status": "priced",
+          "amountMicros": 1
+        },
+        {
+          "role": "judge",
+          "provider": "fixture",
+          "model": "other",
+          "callKind": "chat",
+          "inputTokens": 2,
+          "outputTokens": 1,
+          "late": false,
+          "status": "unpriced",
+          "amountMicros": null
+        }
+      ],
+      "observationFailures": {
+        "subject": 0,
+        "judge": 0
+      }
+    },
+    {
+      "split": "dev",
+      "usage": [],
+      "observationFailures": {
+        "subject": 0,
+        "judge": 0
+      }
+    },
+    {
+      "split": "test",
+      "usage": [
+        {
+          "role": "subject",
+          "provider": "fixture",
+          "model": "other",
+          "callKind": "chat",
+          "inputTokens": 2,
+          "outputTokens": 1,
+          "late": false,
+          "status": "unpriced",
+          "amountMicros": null
+        },
+        {
+          "role": "subject",
+          "provider": "fixture",
+          "model": "one",
+          "callKind": "chat",
+          "inputTokens": 2,
+          "outputTokens": null,
+          "usageMissingReason": "stream_aborted",
+          "late": true,
+          "status": "unmeasured",
+          "amountMicros": null
+        }
+      ],
+      "observationFailures": {
+        "subject": 0,
+        "judge": 0
+      }
+    }
+  ],
+  "setupUsage": [
+    {
+      "role": "setup",
+      "provider": "fixture",
+      "model": "one",
+      "callKind": "chat",
+      "inputTokens": 2,
+      "outputTokens": 1,
+      "late": false,
+      "status": "priced",
+      "amountMicros": 1
+    }
+  ],
+  "setupObservationFailures": 0,
+  "usageSummary": {
+    "version": "evaluation-usage@1",
+    "currency": "USD",
+    "priceTableSha256": "9925ef49e919348a92b6309d5271e1277c2eed1fa780ad008c9d9e9e6a2c2b2f",
+    "setup": {
+      "calls": 1,
+      "observationFailures": 0,
+      "unmeasured": 0,
+      "unpriced": 0,
+      "inputTokens": 2,
+      "outputTokens": 1,
+      "amountMicros": 1
+    },
+    "lateCalls": 1,
+    "groups": {
+      "dev": {
+        "cases": 2,
+        "completeCases": 2,
+        "subject": {
+          "calls": 1,
+          "observationFailures": 0,
+          "unmeasured": 0,
+          "unpriced": 0,
+          "inputTokens": 2,
+          "outputTokens": 1,
+          "amountMicros": 1,
+          "meanMicros": 0.5,
+          "p50Micros": 0,
+          "p95Micros": 1
+        },
+        "judge": {
+          "calls": 1,
+          "observationFailures": 0,
+          "unmeasured": 0,
+          "unpriced": 1,
+          "inputTokens": 2,
+          "outputTokens": 1,
+          "amountMicros": 0
+        }
+      },
+      "test": {
+        "cases": 1,
+        "completeCases": 0,
+        "subject": {
+          "calls": 2,
+          "observationFailures": 0,
+          "unmeasured": 1,
+          "unpriced": 1,
+          "inputTokens": 4,
+          "outputTokens": 1,
+          "amountMicros": 0,
+          "meanMicros": null,
+          "p50Micros": null,
+          "p95Micros": null
+        },
+        "judge": {
+          "calls": 0,
+          "observationFailures": 0,
+          "unmeasured": 0,
+          "unpriced": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "amountMicros": 0
+        }
+      },
+      "all": {
+        "cases": 3,
+        "completeCases": 2,
+        "subject": {
+          "calls": 3,
+          "observationFailures": 0,
+          "unmeasured": 1,
+          "unpriced": 1,
+          "inputTokens": 6,
+          "outputTokens": 2,
+          "amountMicros": 1,
+          "meanMicros": null,
+          "p50Micros": null,
+          "p95Micros": null
+        },
+        "judge": {
+          "calls": 1,
+          "observationFailures": 0,
+          "unmeasured": 0,
+          "unpriced": 1,
+          "inputTokens": 2,
+          "outputTokens": 1,
+          "amountMicros": 0
+        }
+      }
+    }
+  }
+}

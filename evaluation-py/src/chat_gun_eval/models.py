@@ -13,6 +13,8 @@ from pydantic import (
     model_validator,
 )
 
+from .usage_models import Call, Count, Failures, OptionalUsage, Snapshot, UsageSummary
+
 INPUT_MODEL_VERSION = "evaluation-analysis@1"
 type Split = Literal["dev", "test"]
 type ExpectedKind = Literal["answerable", "abstain"]
@@ -87,7 +89,18 @@ class LexicalProvenance(LexicalEvidence):
     lexicalDegradations: list[LexicalReason]
 
 
-class KBCaseBase(InputModel):
+class MeteredCase(InputModel, OptionalUsage):
+    usage: list[Call] | None = None
+    observationFailures: Failures | None = None
+
+
+class MeteredRun(InputModel, OptionalUsage):
+    setupUsage: list[Call] | None = None
+    setupObservationFailures: Count | None = None
+    usageSummary: UsageSummary | None = None
+
+
+class KBCaseBase(MeteredCase):
     lexical: LexicalEvidence | None = None
     origin: str | None = None
     tags: list[str] = Field(default_factory=list)
@@ -185,7 +198,7 @@ class KBSummaries(InputModel):
     all: KBSummary
 
 
-class KBRun(InputModel):
+class KBRun(MeteredRun):
     lexical: LexicalProvenance | None = None
     calibration: bool = False
     strategy: Strategy
@@ -216,7 +229,7 @@ class CitationGuard(InputModel):
     removedUrls: int
 
 
-class Observation(InputModel):
+class Observation(MeteredCase):
     caseId: Name
     category: Category
     status: ResearchStatus
@@ -288,6 +301,7 @@ class LatencySummary(InputModel):
     n: int
     p50Ms: Number | None
     p90Ms: Number | None
+    p95Ms: Number | None = None
     meanMs: Number | None
 
 
@@ -325,7 +339,8 @@ class ResearchSummary(InputModel):
     citationGuard: GuardSummary | None = None
 
 
-class ResearchRun(InputModel):
+class ResearchRun(MeteredRun):
+    summaryDefinitionVersion: Literal["research-summary@2"] | None = None
     runnerVersion: Name
     datasetVersion: Name
     ranking: Ranking
@@ -334,7 +349,9 @@ class ResearchRun(InputModel):
     summary: ResearchSummary
 
 
-class Provenance(InputModel):
+class Provenance(InputModel, OptionalUsage):
+    priceTable: Snapshot | None = None
+    priceTablesByRanking: dict[str, Snapshot] | None = None
     lexicalByStrategy: dict[Strategy, LexicalProvenance] = Field(default_factory=dict)
     llmEndpointHost: str | None = None
     observedProviderModels: list[str] | None = None

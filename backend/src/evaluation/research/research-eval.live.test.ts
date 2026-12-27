@@ -1,3 +1,4 @@
+import { priceSnapshot } from "../usage.js";
 /**
  * Opt-in live Deep Researcher evaluation (research-eval-v1).
  *
@@ -227,7 +228,9 @@ describe.runIf(liveEnabled)("deep researcher live evaluation", () => {
 
       const loaded = await loadResearchDataset(join(DATA_DIR, "research-eval-v1.json"));
       const caseIds = process.env.RESEARCH_EVAL_CASES?.split(",").map((id) => id.trim()).filter(Boolean);
+      const priceTable = priceSnapshot();
       const run = await runResearchEvaluation(loaded, agent, {
+        prices: priceTable,
         ranking,
         caseIds,
         onCase: (observation, index, total) =>
@@ -270,7 +273,13 @@ describe.runIf(liveEnabled)("deep researcher live evaluation", () => {
         }
       }
       commits[ranking] = execSync("git rev-parse --short HEAD", { cwd: BACKEND_ROOT }).toString().trim();
+      const priceTablesByRanking: NonNullable<ResearchEvalProvenance["priceTablesByRanking"]> = {};
+      if (isRecord(previous) && isRecord(previous.priceTablesByRanking)) {
+        Object.assign(priceTablesByRanking, previous.priceTablesByRanking);
+      }
+      priceTablesByRanking[ranking] = priceTable;
       const provenance: ResearchEvalProvenance = {
+        priceTable, priceTablesByRanking,
         datasetVersion: loaded.dataset.datasetVersion,
         datasetSha256: loaded.sha256,
         runnerVersion: run.runnerVersion,

@@ -1,0 +1,81 @@
+{
+  "notice": "只報告不判定。費用來源為 run 內計量（provider 回報 token × 單價表），不取代 console 實際費用。",
+  "noise": "品質比較 95% bootstrap 區間，P95 延遲與成本比較各次最小至最大值。區間不重疊才標示超出雜訊。任一側 N=1 時延遲與成本雜訊未評估。",
+  "priceTables": {},
+  "repriced": false,
+  "costIncluded": false,
+  "costExclusions": [
+    "vector / kb-eval-v2-2026-12-06-r1/run-vector_only.json 未記錄用量",
+    "rerank / kb-eval-v2-2026-12-06-r1/run-vector_rerank.json 未記錄用量"
+  ],
+  "definition": {
+    "version": "pareto@1",
+    "evaluation": "kb",
+    "split": "test",
+    "quality": "test.recallAt5",
+    "direction": "higher_is_better"
+  },
+  "datasetVersion": "kb-eval-v2",
+  "datasetSha256": "d5bbc21529c931dd6536dc0cbc842448b564bc31e3f3873e56e141c71f05af6d",
+  "bootstrapDraws": 10000,
+  "configurations": [
+    {
+      "label": "vector",
+      "runs": [
+        "kb-eval-v2-2026-12-06-r1/run-vector_only.json"
+      ],
+      "N": 1,
+      "repetition": "單次或重複不足",
+      "dimensions": {
+        "quality": {
+          "point": 0.29829931972789114,
+          "bounds": [
+            0.200354609929078,
+            0.4003472222222222
+          ]
+        },
+        "latencyP95Ms": {
+          "point": 3221.0,
+          "bounds": [
+            3221.0,
+            3221.0
+          ]
+        }
+      },
+      "bootstrapSeed": 42,
+      "dominatedBy": {},
+      "ties": [],
+      "onFrontier": true,
+      "status": "前沿"
+    },
+    {
+      "label": "rerank",
+      "runs": [
+        "kb-eval-v2-2026-12-06-r1/run-vector_rerank.json"
+      ],
+      "N": 1,
+      "repetition": "單次或重複不足",
+      "dimensions": {
+        "quality": {
+          "point": 0.7136054421768708,
+          "bounds": [
+            0.6020408163265306,
+            0.8184397163120568
+          ]
+        },
+        "latencyP95Ms": {
+          "point": 5214.0,
+          "bounds": [
+            5214.0,
+            5214.0
+          ]
+        }
+      },
+      "bootstrapSeed": 42,
+      "dominatedBy": {},
+      "ties": [],
+      "onFrontier": true,
+      "status": "前沿"
+    }
+  ]
+}

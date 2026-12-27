@@ -1,0 +1,7 @@
+{
+  "version": "pareto@1",
+  "evaluation": "kb",
+  "split": "test",
+  "quality": "test.recallAt5",
+  "direction": "higher_is_better"
+}

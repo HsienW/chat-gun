@@ -1,3 +1,4 @@
+import type { CaseUsage } from "../usage.js";
 import type { ResearchEvalCategory, ResearchEvalStub } from "./dataset.js";
 
 /**
@@ -24,7 +25,7 @@ export interface ObservedSource {
 
 export type CaseStatus = "completed" | "failed" | "timeout";
 
-export interface CaseObservation {
+export interface CaseObservation extends Partial<CaseUsage> {
   caseId: string;
   category: ResearchEvalCategory;
   stub?: ResearchEvalStub;
@@ -188,18 +189,22 @@ export function nearestRankPercentile(values: readonly number[], percentile: num
   return sorted[rank - 1];
 }
 
+export const SUMMARY_VERSION = "research-summary@2";
+
 export interface LatencySummary {
   n: number;
   p50Ms: number | null;
   p90Ms: number | null;
+  p95Ms?: number | null;
   meanMs: number | null;
 }
 
-export function summarizeLatency(values: readonly number[]): LatencySummary {
+export function summarizeLatency(values: readonly number[], version?: typeof SUMMARY_VERSION): LatencySummary {
   return {
     n: values.length,
     p50Ms: nearestRankPercentile(values, 50),
     p90Ms: nearestRankPercentile(values, 90),
+    ...(version ? { p95Ms: nearestRankPercentile(values, 95) } : {}),
     meanMs: values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : null,
   };
 }
@@ -248,7 +253,7 @@ export interface RunSummary {
   };
 }
 
-export function summarizeRun(observations: readonly CaseObservation[], scores: readonly CaseScore[]): RunSummary {
+export function summarizeRun(observations: readonly CaseObservation[], scores: readonly CaseScore[], version?: typeof SUMMARY_VERSION): RunSummary {
   const scoreById = new Map(scores.map((score) => [score.caseId, score]));
   const completed = observations.filter((observation) => observation.status === "completed");
   const answerable = completed.filter((observation) => observation.category === "answerable");
@@ -267,10 +272,10 @@ export function summarizeRun(observations: readonly CaseObservation[], scores: r
     routing[key] = (routing[key] ?? 0) + 1;
   }
 
-  const latency: RunSummary["latency"] = { all: summarizeLatency(completed.map((observation) => observation.latencyMs)) };
+  const latency: RunSummary["latency"] = { all: summarizeLatency(completed.map((observation) => observation.latencyMs), version) };
   for (const category of ["answerable", "no_source", "clarify"] as const) {
     latency[category] = summarizeLatency(
-      completed.filter((observation) => observation.category === category).map((observation) => observation.latencyMs)
+      completed.filter((observation) => observation.category === category).map((observation) => observation.latencyMs), version
     );
   }
 
@@ -279,7 +284,7 @@ export function summarizeRun(observations: readonly CaseObservation[], scores: r
     ? {
         calls: reranked.length,
         failed: reranked.filter((observation) => !observation.rerank!.ok).length,
-        latency: summarizeLatency(reranked.map((observation) => observation.rerank!.latencyMs)),
+        latency: summarizeLatency(reranked.map((observation) => observation.rerank!.latencyMs), version),
         casesWithChangedSelection: rate(
           reranked.filter((observation) => (observation.rerank!.changedSelections ?? 0) > 0).length,
           reranked.filter((observation) => observation.rerank!.ok).length

@@ -11,6 +11,8 @@ from .models import (
     InputModel,
     JsonObject,
     KBRunStatus,
+    MeteredCase,
+    MeteredRun,
     Milliseconds,
     Name,
     Number,
@@ -137,7 +139,7 @@ class Observation(InputModel):
     cardTypes: list[str]
 
 
-class Case(InputModel):
+class Case(MeteredCase):
     caseId: Name
     split: Split
     latencyMs: Milliseconds
@@ -213,7 +215,7 @@ class Failure(InputModel):
     errorCode: Name
 
 
-class ChainRun(InputModel):
+class ChainRun(MeteredRun):
     metricDefinitionVersion: MetricVersion = "chain-metric-v1"
     mode: Mode
     evaluationRunId: Name
