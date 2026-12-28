@@ -13,6 +13,19 @@ uv run --locked chat-gun-eval compare ../backend/data/knowledge-eval/results/kb-
 
 比較至少兩份同類型 run，第一份是基準。datasetVersion 不同（kb 另檢查 corpusVersion）會拒絕；只有明確使用 `--allow-cross-version` 才允許，標題會標示「跨資料集版本」。報告包含 summary 全部葉節點、差異、各指標樣本數及已知 provenance 欄位；缺少欄位顯示「未記錄」，不推測模型或設定。時間只取自 provenance，沒有執行時間戳。報告不含逐題 question、answer 或 evidence。範例為同一 kb 資料集的 retrieval 策略比較，不代表統計顯著或線上產品品質。
 
+## 重複執行的波動
+
+[評測總覽](../docs/evaluation.md)整理了資料集、歷史判定與實驗限制。以下用三次同設定的有效執行重建 [KB v2 波動報告](../backend/data/knowledge-eval/repeatability/kb-eval-v2-2026-12-06/report.json)，輸出到新的目錄。r2 的 `vector_rerank` 有一題未完成，因此整組比較採 r1、r3、r4。
+
+```sh
+root=../backend/data/knowledge-eval/results
+uv run --locked chat-gun-eval repeatability \
+  "$root/kb-eval-v2-2026-12-06-r1" "$root/kb-eval-v2-2026-12-06-r3" "$root/kb-eval-v2-2026-12-06-r4" \
+  --thresholds src/chat_gun_eval/c1-threshold-v1.json --output ./kb-repeatability
+```
+
+`kb-repeatability/report.json` 列出各策略的指標範圍與不穩定題目。三次執行只反映觀察到的波動，不能推定未來變異上限。
+
 ## Pareto 前沿
 
 `pareto` **只報告不判定**。合法輸入一律回傳 0，不依前沿結果決定是否上線。以下指令用兩筆已錄的舊 run 重現 [Markdown](examples/kb-pareto/pareto.md) 與 [JSON](examples/kb-pareto/pareto.json) 範例。

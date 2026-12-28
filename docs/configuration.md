@@ -78,6 +78,8 @@ KNOWLEDGE_DATABASE_URL=postgresql://postgres:postgres@localhost:5434/knowledge
 
 評測另有兩個變數指定使用的模型：`KB_EVAL_GENERATION_MODEL`（回答生成）與 `KB_EVAL_JUDGE_MODEL`（模型輔助評分）。
 
+評測可透過 `USAGE_PRICE_TABLE_JSON` 提供單一幣別的 JSON 單價陣列。每筆以 `provider`、`model`、`callKind` 辨識，`inputPerMillion` 與 `outputPerMillion` 為十進位字串，另附 `currency`、`source` 與 `verifiedAt`。詳見[單價格式](../backend/src/platform/usage/price-table.ts)與[成本比較](../evaluation-py/README.md#pareto-前沿)。缺少用量的舊結果不補零。
+
 檢索為 tenant 範圍內查詢，tenant 只由 Server 端 context 決定，不接受來自模型輸出或客戶端的宣稱。來源文件刪除時，其片段與索引項目會一併移除。
 
 ## BFF

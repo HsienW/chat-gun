@@ -21,7 +21,7 @@
   <a href="https://brave.com/search/api/"><img src="https://img.shields.io/badge/Brave_Search-MCP-FB542B" alt="Brave Search" /></a>
   <a href="https://opentelemetry.io/"><img src="https://img.shields.io/badge/OpenTelemetry-Observability-8A7600" alt="OpenTelemetry" /></a>
   <a href="https://github.com/comet-ml/opik"><img src="https://img.shields.io/badge/Opik-Tracing_%26_Evaluation-6F4CFF" alt="Opik" /></a>
-  <a href="https://www.alibabacloud.com/help/en/model-studio/models"><img src="https://img.shields.io/badge/qwen--plus-Generation-1E3A8A" alt="qwen-plus" /></a>
+  <a href="https://www.alibabacloud.com/help/en/model-studio/models"><img src="https://img.shields.io/badge/qwen3.5--flash-Generation_Default-1E3A8A" alt="qwen3.5-flash" /></a>
   <a href="https://www.alibabacloud.com/help/en/model-studio/models"><img src="https://img.shields.io/badge/text--embedding--v4-Embedding-0EA5E9" alt="text-embedding-v4" /></a>
   <a href="https://www.alibabacloud.com/help/en/model-studio/models"><img src="https://img.shields.io/badge/qwen3--rerank-Rerank-0EA5E9" alt="qwen3-rerank" /></a>
   <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-16-336791" alt="PostgreSQL" /></a>
@@ -88,7 +88,7 @@ Chat Gun 是一套由 Frontend、BFF 與 LangGraph Runtime 組成的全端 Agent
 - **副作用**：外部狀態變更須先取得可持久化的人工核准，模型只能請求、不能記錄核准。見[Gun Shop 流程走查](./docs/gun-shop.md#gun-shop-流程走查)。
 - **冪等與結果**：冪等鍵由業務操作推導，並行重複送出只生效一次。詳細見[並行與回歸驗證](./docs/gun-shop.md#並行與回歸驗證)。
 - **可信邊界**： BFF 將 API key 映射為可信身分，集中處理 CORS、限流、逾時與取消傳遞，並拒絕客戶端直接寫入對話 state。見 [BFF](./docs/bff.md#對話-state-的寫入防護)。
-- **觀測與評測**： 提供 Metrics、OpenTelemetry 與 Opik tracing；評測分 deterministic（驗證 runtime 保證）與 live（衡量模型品質）兩層，各自記錄資料集、模型與 prompt 版本。模型評分經 10 題人工複核，評審詳細信息見[評測](./docs/evaluation.md)。
+- **觀測與評測**：提供 Metrics、OpenTelemetry 與 Opik tracing。評測涵蓋知識庫檢索、購物流程與 Deep Researcher，支援離線重算與配對分析。
 
 ### 業務場景：Gun Shop AI 智能客服
 
@@ -228,22 +228,20 @@ flowchart LR
 
 ## 評測
 
-**檢索品質（平台能力）：** 
-- 資料集 `kb-eval-v1`（40 題，含拒答題）、語料 `kb-v1`（合成）、Embedding `text-embedding-v4`（1024 維）、Rerank `qwen3-rerank`、回答生成 `qwen-plus`。
+**目前能力** 預設檢索使用向量搜尋與 rerank。購物流程以 deterministic 測試驗證核准、取消與冪等性，以 live 評測衡量模型表現。
 
-以下僅列 **test split**
+**混合檢索實驗** 下表列出 `kb-eval-v2`（90 題）中 test split 的 15 題人工可回答題，每個策略各有 3 次有效執行。
 
-| 配置 | Recall@5 | MRR | 引用準確率 | 正確拒答率 | 誤拒率 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `vector_only` | 0.863 | 0.796 | 1.000 | 1.000 | 0.300 |
-| `vector_rerank` | 1.000 | 0.917 | 1.000 | 1.000 | 0.100 |
+| 策略比較 | Recall@5 | 差異 (95% CI) | 整體判定 |
+| --- | ---: | ---: | --- |
+| `vector_only` → `hybrid` | 0.394 → 0.672 | +0.278 [0.067, 0.500] | INCONCLUSIVE |
+| `vector_rerank` → `hybrid_rerank` | 0.811 → 0.911 | +0.100 [0.000, 0.267] | INCONCLUSIVE |
 
-**流程評測（業務實作）**： 
-  - deterministic test 10 / 10；live test 10 / 10、意圖路由準確率 1.000、禁止結果 0。
+部分分層只有 5 題，低於門檻 10 題。兩組實驗都因證據不足而無法判定，`kb_search` 維持原預設。
 
-**已知限制**： 訂單請求 Golden 大致上通過；live 引用準確率約 0.380。
+**歷史模型評測** 依原門檻，Flash 的流程評測通過，知識庫評測未通過，團隊例外接受了 Plus 備援方案。事後套用統計門檻，三組比較都因樣本不足而無法判定。詳見[評測方法與歷史結果](./docs/evaluation.md)。
 
-完整結果、執行次數、dev split、延遲、指標定義、忠實度未發布的原因、方法學與重跑方式見[評測](./docs/evaluation.md)。生成模型品質 gate 的 chain-eval 已通過（PASS），kb-eval 採 Master 例外決策，詳見[生成模型品質 gate](./docs/evaluation.md#生成模型品質-gatec1-threshold-v1)。
+[離線分析工具](./evaluation-py/README.md)可重算指標、檢查重跑波動，並比較品質、P95 延遲及資料完整時的成本。
 
 **CI 範圍：** [Backend CI](https://github.com/HsienW/chat-gun/actions/workflows/backend-ci.yml?query=branch%3Amaster_next+event%3Apush) 徽章只代表 backend 的 lint、預設測試與 build，包含 deterministic Weather Golden Eval、評分器單元測試與 mock integration；不包含需要資料庫或模型的整合測試與 live 評測，不涵蓋 frontend 與 BFF，也不代表本章節的評測數字。
 
