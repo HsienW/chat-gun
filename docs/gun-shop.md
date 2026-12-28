@@ -42,7 +42,7 @@ Chat Gun 是一套以 React、TypeScript 與 LangGraph JS 建構的全端 Agent 
 
 首頁只會曝露 `chatbot`、`deep_researcher` 與 `shopping_assistant`；`math_agent` 與 `mcp_agent` 仍可註冊與直接呼叫，但不出現在介面上。
 
-Frontend 的模型選單提供 `qwen-plus`、`qwen-max` 與 `qwen-turbo`，預設選用 `qwen-plus`。Backend 可針對不同 Agent 指定模型。
+輸入區的模型選單只顯示目前的回答模型，使用者無法在此切換模型。模型由 Backend 設定。[歷史評測](./evaluation.md#歷史基準與決策)列出的模型僅對應各次執行。
 
 ## Gun Shop 流程走查
 
