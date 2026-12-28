@@ -21,7 +21,7 @@
   <a href="https://brave.com/search/api/"><img src="https://img.shields.io/badge/Brave_Search-MCP-FB542B" alt="Brave Search" /></a>
   <a href="https://opentelemetry.io/"><img src="https://img.shields.io/badge/OpenTelemetry-Observability-8A7600" alt="OpenTelemetry" /></a>
   <a href="https://github.com/comet-ml/opik"><img src="https://img.shields.io/badge/Opik-Tracing_%26_Evaluation-6F4CFF" alt="Opik" /></a>
-  <a href="https://www.alibabacloud.com/help/en/model-studio/models"><img src="https://img.shields.io/badge/qwen--plus-Generation-1E3A8A" alt="qwen-plus" /></a>
+  <a href="https://www.alibabacloud.com/help/en/model-studio/models"><img src="https://img.shields.io/badge/qwen3.5--flash-Generation_Default-1E3A8A" alt="qwen3.5-flash" /></a>
   <a href="https://www.alibabacloud.com/help/en/model-studio/models"><img src="https://img.shields.io/badge/text--embedding--v4-Embedding-0EA5E9" alt="text-embedding-v4" /></a>
   <a href="https://www.alibabacloud.com/help/en/model-studio/models"><img src="https://img.shields.io/badge/qwen3--rerank-Rerank-0EA5E9" alt="qwen3-rerank" /></a>
   <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-16-336791" alt="PostgreSQL" /></a>
@@ -88,7 +88,7 @@ Screens for other operations are in [Operation Screens](./docs/gun-shop.md#操�
 - **Side effects:** external state changes require persistable human approval first; the model can request approval but cannot record it. See the [Gun Shop flow walkthrough](./docs/gun-shop.md#gun-shop-流程走查) (Traditional Chinese).
 - **Idempotency and outcomes:** the idempotency key is derived from the business operation, and concurrent duplicate submissions take effect only once. For details, see [concurrency and regression verification](./docs/gun-shop.md#並行與回歸驗證) (Traditional Chinese).
 - **Trust boundary:** the BFF maps API keys to trusted identities, centralizes CORS, rate limiting, timeouts, and cancellation propagation, and rejects direct client writes to conversation state. See [BFF](./docs/bff.md#對話-state-的寫入防護) (Traditional Chinese).
-- **Observability and evaluation:** provides Metrics, OpenTelemetry, and Opik tracing; evaluation has two layers, deterministic (verifying runtime guarantees) and live (measuring model quality), each recording its dataset, model, and prompt versions. Human reviewers checked the model's scores on 10 questions. For details on the review, see [Evaluation](./docs/evaluation.md) (Traditional Chinese).
+- **Observability and evaluation:** Metrics, OpenTelemetry and Opik tracing cover runtime activity. Offline tools recompute scores and compare paired runs for retrieval, shopping workflows and Deep Researcher.
 
 ### Business Scenario: Gun Shop AI Customer Service
 
@@ -228,22 +228,20 @@ For how entry points map to Graphs, see [Entry Points and Agents](./docs/gun-sho
 
 ## Evaluation
 
-**Retrieval quality (platform capability):**
-- Dataset `kb-eval-v1` (40 questions, including refusal questions), corpus `kb-v1` (synthetic), Embedding `text-embedding-v4` (1024 dimensions), Rerank `qwen3-rerank`, answer generation `qwen-plus`.
+**Current capabilities** Default retrieval uses vector search and reranking. Deterministic shopping tests verify approval, cancellation and idempotency. Live evaluations measure model behavior.
 
-Only the **test split** is listed below
+**Hybrid retrieval experiment** The table covers 15 hand-authored, answerable test questions from the 90 cases in `kb-eval-v2`, with 3 valid runs per strategy.
 
-| Configuration | Recall@5 | MRR | Citation accuracy | Correct refusal rate | False refusal rate |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `vector_only` | 0.863 | 0.796 | 1.000 | 1.000 | 0.300 |
-| `vector_rerank` | 1.000 | 0.917 | 1.000 | 1.000 | 0.100 |
+| Strategy comparison | Recall@5 | Difference (95% CI) | Overall verdict |
+| --- | ---: | ---: | --- |
+| `vector_only` → `hybrid` | 0.394 → 0.672 | +0.278 [0.067, 0.500] | INCONCLUSIVE |
+| `vector_rerank` → `hybrid_rerank` | 0.811 → 0.911 | +0.100 [0.000, 0.267] | INCONCLUSIVE |
 
-**Flow evaluation (business implementation):**
-- Deterministic test 10 / 10; live test 10 / 10, intent routing accuracy 1.000, prohibited outcomes 0.
+Some slices had only 5 questions against a minimum of 10. Both comparisons remain inconclusive. The `kb_search` default remains unchanged.
 
-**Known limitations:** the order request Golden largely passes; live citation accuracy is about 0.380.
+**Historical model evaluations** Flash passed the original workflow gate and failed the knowledge base gate. The team accepted the Plus fallback by exception. All three comparisons had insufficient samples under the later statistical criteria. See [methods and historical results](./docs/evaluation.md).
 
-For full results, run counts, the dev split, latency, metric definitions, why faithfulness is not published, methodology, and how to rerun, see [Evaluation](./docs/evaluation.md) (Traditional Chinese).
+[Offline analysis tools](./evaluation-py/README.md) recompute metrics, measure run-to-run variation and compare quality, P95 latency and cost when usage data is complete. Both guides are in Traditional Chinese.
 
 **CI scope:** the [Backend CI](https://github.com/HsienW/chat-gun/actions/workflows/backend-ci.yml?query=branch%3Amaster_next+event%3Apush) badge covers only backend lint, default tests, and build, including the deterministic Weather Golden Eval, scorer unit tests, and mock integration; it excludes integration tests that need a database or model and live evaluations, does not cover frontend or BFF, and does not represent the evaluation numbers in this section.
 
