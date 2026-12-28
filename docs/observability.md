@@ -2,7 +2,7 @@
 
 # 可觀測性
 
-- **Observability & Evaluation**：提供 Metrics 與 OpenTelemetry，並可啟用 Opik tracing。另附可重跑的檢索評測與流程評測，結果連同資料集版本、模型識別與日期一併記錄。
+- **Observability & Evaluation**：提供 Metrics 與 OpenTelemetry，並可啟用 Opik tracing。另附可重跑的檢索、購物流程與 Deep Researcher 評測，結果連同資料集版本、模型識別與日期一併記錄。
 
 ## Observability
 
@@ -38,7 +38,7 @@ cd backend
 npm run eval:opik
 ```
 
-知識庫的 embedding 與 rerank 呼叫會發出用量事件，可供後續的成本歸集使用；此版本尚未將它們彙總為帳務紀錄。
+評測會記錄模型用量，依 provider 回報的 token 與[單價設定](./configuration.md#知識庫)計算費用。受測系統、評審與準備作業分開彙總，只有受測系統的成本納入 [Pareto 比較](./evaluation.md#離線分析與成本)。快取、折扣與免費額度可能造成差異，實際費用以供應商帳單為準。
 
 ## 評測與架構
 
